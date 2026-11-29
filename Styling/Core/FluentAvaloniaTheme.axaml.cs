@@ -29,12 +29,6 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
     }
 
     /// <summary>
-    /// High Contrast Theme
-    /// </summary>
-    public static readonly ThemeVariant HighContrastTheme = new ThemeVariant(HighContrastModeString,
-        ThemeVariant.Light);
-
-    /// <summary>
     /// Gets or sets whether the system font should be used on Windows. Value only applies at startup
     /// </summary>
     /// <remarks>
@@ -166,13 +160,6 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
         // explicitly disabled to enable setting the theme manually
         ResolveThemeAndInitializeSystemResources();
 
-        if (OperatingSystem.IsWindows())
-        {
-            // Load this in all cases since with ThemeDictionaries, we always have a ref to the 
-            // HighContrast dictionary
-            TryLoadHighContrastThemeColors();
-        }
-
         SetTextAlignmentOverrides();
 
         _hasLoaded = true;
@@ -219,25 +206,10 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
 
     private void OnPlatformColorValuesChanged(object sender, PlatformColorValues e)
     {
-        if (OperatingSystem.IsWindows())
-        {
-            TryLoadHighContrastThemeColors();
-        }
-
         if (PreferSystemTheme)
         {
-            ThemeVariant theme;
-            if (e.ContrastPreference == ColorContrastPreference.High)
-            {
-                theme = HighContrastTheme;
-            }
-            else
-            {
-                theme = e.ThemeVariant == PlatformThemeVariant.Light ?
-                    ThemeVariant.Light : ThemeVariant.Dark;
-            }
-
-            Application.Current.RequestedThemeVariant = theme;
+            Application.Current.RequestedThemeVariant = e.ThemeVariant == PlatformThemeVariant.Light ?
+                ThemeVariant.Light : ThemeVariant.Dark;
         }
 
         if (!CustomAccentColor.HasValue && PreferUserAccentColor)
@@ -279,20 +251,8 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
         return theme;
     }
 
-    private ThemeVariant GetThemeFromIPlatformSettings(IPlatformSettings platformSettings)
-    {
-        var platformColors = platformSettings.GetColorValues();
-        bool isSystemInHighContrast = platformColors.ContrastPreference == ColorContrastPreference.High;
-        if (!isSystemInHighContrast)
-        {
-            return platformColors.ThemeVariant == PlatformThemeVariant.Light ?
-                 ThemeVariant.Light : ThemeVariant.Dark;
-        }
-        else
-        {
-            return HighContrastTheme;
-        }
-    }
+    private static ThemeVariant GetThemeFromIPlatformSettings(IPlatformSettings platformSettings) =>
+        platformSettings.GetColorValues().ThemeVariant == PlatformThemeVariant.Light ? ThemeVariant.Light : ThemeVariant.Dark;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void SetTextAlignmentOverrides()
@@ -471,5 +431,4 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
 
     public const string LightModeString = "Light";
     public const string DarkModeString = "Dark";
-    public const string HighContrastModeString = "HighContrast";
 }

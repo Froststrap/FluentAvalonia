@@ -13,7 +13,6 @@
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TextBoxStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ScrollBarStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ScrollViewerStyles.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/EmbeddableControlRootStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/LabelStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ItemsControlStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/OverlayPopupHostStyles.axaml" />
@@ -23,13 +22,11 @@
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ContentControlStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ButtonSpinnerStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/RepeatButtonStyles.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/GridSplitterStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ComboBoxStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/DropDownButtonStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/CaptionButtonStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/CheckBoxStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ListBoxStyles.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/MenuStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/MenuItemStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/NotificationCardStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ProgressBarStyles.axaml" />
@@ -37,11 +34,9 @@
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/SliderStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/SplitViewStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TabControlStyles.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TabStripStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ToggleSwitchStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/NumericUpDownStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ExpanderStyles.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ManagedFileChooserStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/FlyoutPresenterStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TitleBarStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TransitioningContentControlStyles.axaml" />

@@ -67,33 +67,6 @@ public partial class FluentAvaloniaTheme
         return theme;
     }
 
-    private void TryLoadHighContrastThemeColors()
-    {
-        void TryAddResource(string resKey, SYS_COLOR_INDEX systemColor)
-        {
-            try
-            {
-                var color = Win32Interop.GetSystemColor(systemColor);
-                var res = Resources.MergedDictionaries[0] as ResourceDictionary;
-                (res.ThemeDictionaries[HighContrastTheme] as ResourceDictionary)[resKey] = color;
-            }
-            catch
-            {
-                Logger.TryGet(LogEventLevel.Information, "FluentAvaloniaTheme")?
-                .Log("FluentAvaloniaTheme", $"Loading high contrast theme resources failed. Unable to load {resKey} resource");
-            }
-        }
-
-        TryAddResource("SystemColorWindowTextColor", SYS_COLOR_INDEX.COLOR_WINDOWTEXT);
-        TryAddResource("SystemColorGrayTextColor", SYS_COLOR_INDEX.COLOR_GRAYTEXT);
-        TryAddResource("SystemColorButtonFaceColor", SYS_COLOR_INDEX.COLOR_BTNFACE);
-        TryAddResource("SystemColorWindowColor", SYS_COLOR_INDEX.COLOR_WINDOW);
-        TryAddResource("SystemColorButtonTextColor", SYS_COLOR_INDEX.COLOR_BTNTEXT);
-        TryAddResource("SystemColorHighlightColor", SYS_COLOR_INDEX.COLOR_HIGHLIGHT);
-        TryAddResource("SystemColorHighlightTextColor", SYS_COLOR_INDEX.COLOR_HIGHLIGHTTEXT);
-        TryAddResource("SystemColorHotlightColor", SYS_COLOR_INDEX.COLOR_HOTLIGHT);
-    }
-
     [SupportedOSPlatform("windows")]
     private void TryLoadWindowsAccentColor()
     {
