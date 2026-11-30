@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 
 namespace FluentAvalonia.Core;
 
@@ -13,15 +13,5 @@ public static class FAThicknessExtensions
     public static double Vertical(this Thickness t)
     {
         return t.Top + t.Bottom;
-    }
-
-    /// <summary>
-    /// Retrieves the total horizontal thickness (left + right)
-    /// </summary>
-    /// <param name="t"></param>
-    /// <returns></returns>
-    public static double Horizontal(this Thickness t)
-    {
-        return t.Left + t.Right;
     }
 }

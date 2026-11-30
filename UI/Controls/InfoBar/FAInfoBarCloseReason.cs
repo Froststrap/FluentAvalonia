@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// Defines constants that indicate the cause of the InfoBar closure.

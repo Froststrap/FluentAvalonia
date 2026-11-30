@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
@@ -708,25 +708,6 @@ internal class FlowLayoutAlgorithm : IOrientationBasedMeasures
             // the first item
             Debug.Assert(_lastExtent.X == 0 && _lastExtent.Y == 0);
         }
-    }
-
-    internal Control GetElementIfRealized(int dataIndex)
-    {
-        if (_elementManager.IsDataIndexRealized(dataIndex))
-            return _elementManager.GetRealizedElement(dataIndex);
-
-        return null;
-    }
-
-    internal bool TryAddElement0(Control element)
-    {
-        if (_elementManager.GetRealizedElementCount() == 0)
-        {
-            _elementManager.Add(element, 0);
-            return true;
-        }
-
-        return false;
     }
 
     private bool IsVirtualizingContext()

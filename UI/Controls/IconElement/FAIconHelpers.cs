@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls.Documents;
 using Avalonia.Data;
 using FluentAvalonia.Core;
@@ -153,21 +153,6 @@ public static class FAIconHelpers
         }
 
         return null;
-    }
-
-    /// <summary>
-    /// Registers a <see cref="FAIconElement"/> creation factory for custom <see cref="FAIconSource"/> types
-    /// </summary>
-    /// <remarks>
-    /// When creating a custom IconSource, you will also need to create a matching FAIconElement type that
-    /// will actually be used for display. Just as the built-in icons do, you will need to handle the mapping
-    /// between the custom IconSource and related FAIconElement.
-    /// </remarks>
-    public static void RegisterCustomIconSourceFactory(Type typeOfIconSource, Func<FAIconSource, FAIconElement> factory)
-    {
-        _customConverters ??= new Dictionary<Type, Func<FAIconSource, FAIconElement>>();
-
-        _customConverters.Add(typeOfIconSource, factory);
     }
 
     private static Dictionary<Type, Func<FAIconSource, FAIconElement>> _customConverters;

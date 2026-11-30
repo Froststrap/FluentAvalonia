@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
@@ -12,49 +12,6 @@ namespace FluentAvalonia.UI.Controls;
 
 public partial class FANavigationView : HeaderedContentControl
 {
-    //Con't logic for pane arrow key navigation
-    private bool VerifyInPane(Visual focus, Visual parent)
-    {
-        if (parent == null)
-            return false;
-
-        //First test the back button, close button, and panetogglebutton
-        //since they don't reside in the content grids
-        if (_backButton != null && focus == _backButton)
-            return true;
-
-        if (_closeButton != null && focus == _closeButton)
-            return true;
-
-        if (_paneToggleButton != null && focus == _paneToggleButton)
-            return true;
-
-        while (focus != null)
-        {
-            if (focus == parent)
-                return true;
-
-            focus = focus.GetVisualParent();
-        }
-        return false;
-    }
-
-    private Control SearchTreeForLowestFocusItem(FANavigationViewItem start)
-    {
-        if (DoesNavigationViewItemHaveChildren(start) && start.IsExpanded)
-        {
-            var ct = start.GetRepeater.ItemsSourceView.Count;
-            for (int j = ct - 1; j >= 0; j--)
-            {
-                if (start.GetRepeater.TryGetElement(j) is FANavigationViewItem nvi)
-                {
-                    return SearchTreeForLowestFocusItem(nvi);
-                }
-            }
-        }
-
-        return start;
-    }
 
     //Helpers
 
@@ -289,17 +246,6 @@ public partial class FANavigationView : HeaderedContentControl
         return null;
     }
 
-    private Control ContainerFromMenuItem(object item)
-    {
-        return NavigationViewItemBaseOrSettingsContentFromData(item);
-    }
-
-    private int GetNavigationViewItemCountInPrimaryList =>
-        _topDataProvider?.NavigationViewItemCountInPrimaryList ?? 0;
-
-    private int GetNavigationViewItemCountInTopNav =>
-        _topDataProvider?.NavigationViewItemCountInTopNav ?? 0;
-
     private bool IsSettingsItem(object item)
     {
         if (item != null && _settingsItem != null)
@@ -325,8 +271,6 @@ public partial class FANavigationView : HeaderedContentControl
     {
         TemplateSettings.OverflowButtonVisibility = vis;
     }
-
-    private bool NeedTopPadding() => false;//TitleBar stuff
 
     private int GetContainerCountInRepeater(FAItemsRepeater ir)
     {
@@ -447,16 +391,6 @@ public partial class FANavigationView : HeaderedContentControl
     private IEnumerable GetChildren(FANavigationViewItem nvi)
     {
         return nvi.MenuItems.Count > 0 ? nvi.MenuItems : nvi.MenuItemsSource;
-    }
-
-    private FAItemsRepeater GetChildRepeaterForIndexPath(IndexPath ip)
-    {
-        if (GetContainerForIndexPath(ip) is FANavigationViewItem nvi)
-        {
-            return nvi.GetRepeater;
-        }
-
-        return null;
     }
 
     private NavigationRecommendedTransitionDirection GetRecommendedTransitionDirection(Control prev, Control next)
@@ -732,10 +666,7 @@ public partial class FANavigationView : HeaderedContentControl
 
     private const int _backButtonHeight = 40;
     private const int _backButtonWidth = 40;
-    private const int _paneToggleButtonHeight = 40;
-    private const int _paneToggleButtonWidth = 40;
     private const int _backButtonRowDefinition = 1;
-    private const float paneElevationTranslationZ = 32;
     private const int c_toggleButtonHeightWithNoBackButton = 56;
 
     private const int _mainMenuBlockIndex = 0;

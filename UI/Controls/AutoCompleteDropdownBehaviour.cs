@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System.Collections;
 using System.ComponentModel;
@@ -307,10 +307,5 @@ public static class AutoCompleteDropdownBehaviourAttacher
                 Interaction.GetBehaviors(box).Add(new AutoCompleteDropdownBehaviour());
         });
     }
-
-    public static void SetIsEnabled(AutoCompleteBox box, bool value) => box.SetValue(IsEnabledProperty, value);
-    public static bool GetIsEnabled(AutoCompleteBox box) => box.GetValue(IsEnabledProperty);
-
-    public static void SetLoadMoreCommand(AutoCompleteBox box, ICommand? value) => box.SetValue(LoadMoreCommandProperty, value!);
     public static ICommand? GetLoadMoreCommand(AutoCompleteBox box) => box.GetValue(LoadMoreCommandProperty);
 }

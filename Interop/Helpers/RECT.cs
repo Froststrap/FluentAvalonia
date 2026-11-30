@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.Interop.Win32;
+namespace FluentAvalonia.Interop.Win32;
 
 internal struct RECT
 {

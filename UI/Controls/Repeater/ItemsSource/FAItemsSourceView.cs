@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Specialized;
 using Avalonia.Collections;
 using FluentAvalonia.Core;
@@ -63,12 +63,6 @@ public class FAItemsSourceView
     /// </summary>
     public string KeyFromIndex(int index) =>
         KeyFromIndexCore(index);
-
-    /// <summary>
-    /// Retrieves the index of the item that has the specified unique identifier (key).
-    /// </summary>
-    public int IndexFromKey(string id) =>
-        IndexFromKeyCore(id);
 
     /// <summary>
     /// Retrieves the index of the specified item.
@@ -137,17 +131,6 @@ public class FAItemsSourceView
     }
 
     /// <summary>
-    /// Gets the Index from the specified key
-    /// </summary>
-    protected virtual int IndexFromKeyCore(string id)
-    {
-        if (_uniqueIdMapping != null)
-            return _uniqueIdMapping.IndexFromKey(id);
-
-        throw new NotImplementedException();
-    }
-
-    /// <summary>
     /// Queries the underlying collection for the item at the specified index
     /// </summary>
     protected virtual int IndexOfCore(object value)
@@ -163,12 +146,6 @@ public class FAItemsSourceView
         }
 
         return index;
-    }
-
-    private void UnListenToCollectionChanges()
-    {
-        _eventToken?.Dispose();
-        _eventToken = null;
     }
 
     private void ListenToCollectionChanges()

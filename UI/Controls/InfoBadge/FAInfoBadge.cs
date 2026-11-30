@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using FluentAvalonia.Core;
@@ -13,11 +13,6 @@ namespace FluentAvalonia.UI.Controls;
 /// </summary>
 public partial class FAInfoBadge : TemplatedControl
 {
-    public FAInfoBadge()
-    {
-        TemplateSettings = new FAInfoBadgeTemplateSettings();
-        SizeChanged += HandleSizeChanged;
-    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -81,19 +76,6 @@ public partial class FAInfoBadge : TemplatedControl
             PseudoClasses.Set(s_pcValue, false);
             PseudoClasses.Set(s_pcFontIcon, false);
             PseudoClasses.Set(FASharedPseudoclasses.s_pcIcon, false);
-        }
-    }
-
-    private void HandleSizeChanged(object sender, SizeChangedEventArgs args)
-    {
-        var cornerRadiusValue = args.NewSize.Height * 0.5;
-        if (!IsSet(CornerRadiusProperty))
-        {
-            TemplateSettings.InfoBadgeCornerRadius = new CornerRadius(cornerRadiusValue);
-        }
-        else
-        {
-            TemplateSettings.InfoBadgeCornerRadius = new CornerRadius();
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Collections;
@@ -127,25 +127,6 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
     public AvaloniaList<IResourceDictionary> MergedDictionaries { get; }
 
     bool IResourceNode.HasResources => true;
-
-    /// <inheritdoc />
-    public new bool TryGetResource(object key, ThemeVariant theme, out object value)
-    {
-        // Github build failing with this not being set, even tho it passes locally
-        value = null;
-
-        // We also search the app level resources so resources can be overridden.
-        // Do not search App level styles though as we'll have to iterate over them
-        // to skip the FluentAvaloniaTheme instance or we'll stack overflow
-        if (Application.Current?.Resources.TryGetResource(key, theme, out value) == true)
-            return true;
-
-        if (base.TryGetResource(key, theme, out value) == true)
-            return true;
-
-        value = null;
-        return false;
-    }
 
     bool IResourceNode.TryGetResource(object key, ThemeVariant theme, out object value) =>
         this.TryGetResource(key, theme, out value);
@@ -428,7 +409,4 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
     private bool _preferUserAccentColor;
     private ResourceDictionary _accentColorsDictionary;
     private IPlatformSettings _platformSettings;
-
-    public const string LightModeString = "Light";
-    public const string DarkModeString = "Dark";
 }

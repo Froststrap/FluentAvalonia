@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// Defines constants that indicate the criticality of the InfoBar that is shown.

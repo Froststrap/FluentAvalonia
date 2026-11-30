@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Platform;
 using SkiaSharp;
 
@@ -33,15 +33,6 @@ public class FABitmapIconSource : FAIconSource, IDisposable
     {
         get => GetValue(UriSourceProperty);
         set => SetValue(UriSourceProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets a value that indicates whether the bitmap is shown in a single color.
-    /// </summary>
-    public bool ShowAsMonochrome
-    {
-        get => GetValue(ShowAsMonochromeProperty);
-        set => SetValue(ShowAsMonochromeProperty, value);
     }
 
     public Size Size => _originalSize;

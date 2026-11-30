@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 // Ignore NavigationViewShoulderNavigationEnabled - xbox only
 // Removed NavigationViewOverflowLabelMode - deprecated
@@ -32,12 +32,4 @@ internal enum NavigationViewRepeaterPosition
     TopOverflow,
     LeftFooter,
     TopFooter
-}
-
-internal enum NavigationViewPropagateTarget
-{
-    LeftListView,
-    TopListView,
-    OverflowListView,
-    All
 }

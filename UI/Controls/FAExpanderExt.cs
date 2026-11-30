@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -28,18 +28,6 @@ public sealed class FAExpanderExt : AvaloniaObject
 
     private static readonly AttachedProperty<ExpanderInfo> ExpanderAnimationInfoProperty =
         AvaloniaProperty.RegisterAttached<FAExpanderExt, Expander, ExpanderInfo>("ExpanderAnimationInfo");
-
-    /// <summary>
-    /// Gets the current value of the <see cref="ExpanderAnimationTypeProperty"/>
-    /// </summary>
-    public static string GetExpanderAnimationType(Expander exp) =>
-        exp.GetValue(ExpanderAnimationTypeProperty);
-
-    /// <summary>
-    /// Sets the current value of the <see cref="ExpanderAnimationTypeProperty"/>
-    /// </summary>
-    public static void SetExpanderAnimationType(Expander exp, string value) =>
-        exp.SetValue(ExpanderAnimationTypeProperty, value);
 
     private static void HandleExpanderAnimationTypeChanged(AvaloniaPropertyChangedEventArgs args)
     {

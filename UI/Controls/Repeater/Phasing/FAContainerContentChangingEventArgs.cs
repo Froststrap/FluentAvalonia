@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls;
+using Avalonia.Controls;
 using FluentAvalonia.Core;
 
 namespace FluentAvalonia.UI.Controls;
@@ -52,16 +52,6 @@ public class FAContainerContentChangingEventArgs : EventArgs
     /// 
     /// </summary>
     public int Phase { get; private set; }
-
-    public void RegisterUpdateCallback(
-        TypedEventHandler<FAItemsRepeater, FAContainerContentChangingEventArgs> callback)
-    {
-        _phaser.PhaseElement(ItemContainer, _virtInfo, new FAContainerContentChangingEventArgs(
-            ItemIndex, Item, ItemContainer, _virtInfo, Phase + 1, _phaser)
-        { callback = callback });
-    }
-
-    internal TypedEventHandler<FAItemsRepeater, FAContainerContentChangingEventArgs> callback;
 
     private VirtualizationInfo _virtInfo;
     private readonly Phaser _phaser;

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Specialized;
 using System.Diagnostics;
 using Avalonia.Controls;
@@ -221,24 +221,6 @@ internal class SelectionNode : IDisposable
         return ConvertToNullableBool(state);
     }
 
-    public int SelectedIndex()
-    {
-        return SelectedCount > 0 ? SelectedIndices()[0] : -1;
-    }
-
-    public void SelectedIndex(int value)
-    {
-        if (IsValidIndex(value) && (SelectedCount != -1 || !IsSelected(value)))
-        {
-            ClearSelection();
-
-            if (value != -1)
-            {
-                Select(value, true);
-            }
-        }
-    }
-
     public List<int> SelectedIndices()
     {
         if (!_selectedIndicesCacheIsValid)
@@ -268,45 +250,9 @@ internal class SelectionNode : IDisposable
         return Select(index, select, true /* raiseOnSelectionChanged */);
     }
 
-    public bool ToggleSelect(int index)
-    {
-        return Select(index, !IsSelected(index));
-    }
-
-    public void SelectAll()
-    {
-        if (_dataSource != null)
-        {
-            var count = _dataSource.Count;
-            if (count > 0)
-            {
-                SelectRange(new IndexRange(0, count - 1), true /*select*/);
-            }
-        }
-    }
-
     public void Clear()
     {
         ClearSelection();
-    }
-
-    public bool SelectRange(IndexRange range, bool select)
-    {
-        if (IsValidIndex(range.Begin) && IsValidIndex(range.End))
-        {
-            if (select)
-            {
-                AddRange(range, true /* raiseOnSelectionChanged */);
-            }
-            else
-            {
-                RemoveRange(range, true /* raiseOnSelectionChanged */);
-            }
-
-            return true;
-        }
-
-        return false;
     }
 
     public void Dispose()

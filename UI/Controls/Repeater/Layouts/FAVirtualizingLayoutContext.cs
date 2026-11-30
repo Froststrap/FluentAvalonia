@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 
 namespace FluentAvalonia.UI.Controls;
@@ -12,12 +12,6 @@ public abstract class FAVirtualizingLayoutContext : FALayoutContext
     /// Gets the number of items in the data.
     /// </summary>
     public int ItemCount => ItemCountCore();
-
-    /// <summary>
-    /// Retrieves the data item in the source found at the specified index.
-    /// </summary>
-    public object GetItemAt(int index) =>
-        GetItemAtCore(index);
 
     /// <summary>
     /// Retrieves a UIElement that represents the data item in the source found at the specified index.By default, if an element already exists, it is returned; otherwise, a new element is created.

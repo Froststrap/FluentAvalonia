@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
@@ -256,10 +256,6 @@ internal class SelectionModel : INotifyPropertyChanged, IDisposable
     public event EventHandler<SelectionModelSelectionChangedEventArgs> SelectionChanged;
     public event PropertyChangedEventHandler PropertyChanged;
 
-    public void SetAnchorIndex(int index) => AnchorIndex = new IndexPath(index);
-
-    public void SetAnchorIndex(int groupIndex, int itemIndex) => new IndexPath(groupIndex, itemIndex);
-
     public void Select(int index)
     {
         SelectImpl(index, true /* select */);
@@ -273,16 +269,6 @@ internal class SelectionModel : INotifyPropertyChanged, IDisposable
     public void SelectAt(IndexPath index)
     {
         SelectWithPathImpl(index, true /* select */, true /* raiseSelectionChanged */);
-    }
-
-    public void Deselect(int index)
-    {
-        SelectImpl(index, false /* select */);
-    }
-
-    public void Deselect(int groupIndex, int itemIndex)
-    {
-        SelectWithGroupImpl(groupIndex, itemIndex, false /* select */);
     }
 
     public void DeselectAt(IndexPath index)
@@ -343,60 +329,6 @@ internal class SelectionModel : INotifyPropertyChanged, IDisposable
         return isSelected;
     }
 
-    public void SelectRangeFromAnchor(int index)
-    {
-        SelectRangeFromAnchorImpl(index, true);
-    }
-
-    public void SelectRangeFromAnchor(int endGroupIndex, int endItemIndex)
-    {
-        SelectRangeFromAnchorWithGroupImpl(endGroupIndex, endItemIndex, true);
-    }
-
-    public void SelectRangeFromAnchorTo(IndexPath index)
-    {
-        SelectRangeImpl(AnchorIndex, index, true);
-    }
-
-    public void DeselectRangeFromAnchor(int index)
-    {
-        SelectRangeFromAnchorImpl(index, false);
-    }
-
-    public void DeselectRangeFromAnchor(int endGroupIndex, int endItemIndex)
-    {
-        SelectRangeFromAnchorWithGroupImpl(endGroupIndex, endItemIndex, false);
-    }
-
-    public void DeselectRangeFromAnchorTo(IndexPath index)
-    {
-        SelectRangeImpl(AnchorIndex, index, false);
-    }
-
-    public void SelectRange(IndexPath start, IndexPath end)
-    {
-        SelectRangeImpl(start, end, true);
-    }
-
-    public void DeselectRange(IndexPath start, IndexPath end)
-    {
-        SelectRangeImpl(start, end, false);
-    }
-
-    public void SelectAll()
-    {
-        SelectionTreeHelper.Traverse(_rootNode, true,
-            info =>
-            {
-                if (info.Node.DataCount > 0)
-                {
-                    info.Node.SelectAll();
-                }
-            });
-
-        OnSelectionChanged();
-    }
-
     public void ClearSelection()
     {
         ClearSelection(true, true);
@@ -409,13 +341,6 @@ internal class SelectionModel : INotifyPropertyChanged, IDisposable
         SharedLeafNode = null;
         _selectedIndicesCached = null;
         _selectedItemsCached = null;
-    }
-
-    // Skip ICustomPropertyProvider...
-
-    private void OnPropertyChanged(string propertyName = null) // Needed??
-    {
-        RaisePropertyChanged(propertyName);
     }
 
     private void RaisePropertyChanged([CallerMemberName] string propertyName = null)
@@ -612,88 +537,6 @@ internal class SelectionModel : INotifyPropertyChanged, IDisposable
                 OnSelectionChanged();
             }
         }
-    }
-
-    private void SelectRangeFromAnchorImpl(int index, bool select)
-    {
-        int anchorIndex = 0;
-        var anchor = AnchorIndex;
-        if (anchor != IndexPath.Unselected)
-        {
-            Debug.Assert(anchor.GetSize() == 1);
-            anchorIndex = anchor.GetAt(0);
-        }
-
-        bool selected = _rootNode.SelectRange(new IndexRange(anchorIndex, index), select);
-        if (selected)
-        {
-            OnSelectionChanged();
-        }
-    }
-
-    private void SelectRangeFromAnchorWithGroupImpl(int endGroupIndex, int endItemIndex, bool select)
-    {
-        int startGroupIndex = 0;
-        int startItemIndex = 0;
-        var anchorIndex = AnchorIndex;
-        if (anchorIndex != IndexPath.Unselected)
-        {
-            Debug.Assert(anchorIndex.GetSize() == 2);
-            startGroupIndex = anchorIndex.GetAt(0);
-            startItemIndex = anchorIndex.GetAt(1);
-        }
-
-        // make sure start > end
-        if (startGroupIndex > endGroupIndex ||
-            (startGroupIndex == endGroupIndex && startItemIndex > endItemIndex))
-        {
-            int temp = startGroupIndex;
-            startGroupIndex = endGroupIndex;
-            endGroupIndex = temp;
-            temp = startItemIndex;
-            startItemIndex = endItemIndex;
-            endItemIndex = temp;
-        }
-
-        bool selected = false;
-        for (int groupIdx = startGroupIndex; groupIdx <= endGroupIndex; groupIdx++)
-        {
-            var groupNode = _rootNode.GetAt(groupIdx, true);
-            var startIndex = groupIdx == startGroupIndex ? startItemIndex : 0;
-            var endIndex = groupIdx == endGroupIndex ? endItemIndex : groupNode.DataCount - 1;
-            selected |= groupNode.SelectRange(new IndexRange(startIndex, endIndex), select);
-        }
-
-        if (selected)
-        {
-            OnSelectionChanged();
-        }
-    }
-
-    private void SelectRangeImpl(IndexPath start, IndexPath end, bool select)
-    {
-        var winrtStart = start;
-        var winrtEnd = end;
-
-        // Make sure start <= end
-        if (winrtEnd.CompareTo(winrtStart) == -1)
-        {
-            var temp = winrtStart;
-            winrtStart = winrtEnd;
-            winrtEnd = temp;
-        }
-
-        // Note: Since we do not know the depth of the tree, we have to walk to each leaf
-        SelectionTreeHelper.TraverseRangeRealizeChildren(_rootNode, winrtStart, winrtEnd,
-            info =>
-            {
-                if (info.Node.DataCount == 0)
-                {
-                    info.ParentNode.Select(info.Path.GetAt(info.Path.GetSize() - 1), select);
-                }
-            });
-
-        OnSelectionChanged();
     }
 
 

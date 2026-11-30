@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using FluentAvalonia.Core;
 
@@ -37,18 +37,6 @@ internal class LayoutContextAdapter : FAVirtualizingLayoutContext
     }
 
     protected override void RecycleElementCore(Control element) { }
-
-    private int GetElementIndexCore(Control element)
-    {
-        int idx = -1;
-        if (_nonVirtualizingContext != null)
-        {
-            var children = _nonVirtualizingContext.Children;
-            idx = children.IndexOf(element);
-        }
-
-        return idx;
-    }
 
     protected override Rect VisibleRectCore() =>
         new Rect(0, 0, double.PositiveInfinity, double.PositiveInfinity);

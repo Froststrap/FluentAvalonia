@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls.Documents;
 using Avalonia.Media;
 
@@ -47,35 +47,6 @@ public class FAFontIconSource : FAIconSource
     {
         get => GetValue(FontFamilyProperty);
         set => SetValue(FontFamilyProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the font size to use when rendering the glyph
-    /// </summary>
-    public double FontSize
-    {
-        get => GetValue(FontSizeProperty);
-        set => SetValue(FontSizeProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the <see cref="Avalonia.Media.FontWeight"/> to use 
-    /// when rendering the glyph
-    /// </summary>
-    public FontWeight FontWeight
-    {
-        get => GetValue(FontWeightProperty);
-        set => SetValue(FontWeightProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the <see cref="Avalonia.Media.FontStyle"/> to use 
-    /// when rendering the glyph
-    /// </summary>
-    public FontStyle FontStyle
-    {
-        get => GetValue(FontStyleProperty);
-        set => SetValue(FontStyleProperty, value);
     }
 
     /// <summary>

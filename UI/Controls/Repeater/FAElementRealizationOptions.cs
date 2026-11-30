@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// Defines constants that specify whether to suppress automatic recycling of the retrieved element or force creation of a new element.

@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 
 namespace FluentAvalonia.UI.Controls;
 
@@ -35,9 +35,6 @@ internal class VirtualizationInfo
     public Rect ArrangeBounds { get; set; }
 
     public string UniqueId => _uniqueId;
-
-    public object Data => _data == null ? null :
-        _data.TryGetTarget(out var target) ? target : null;
 
     internal void UpdatePhasingInfo(object data)
     {
@@ -122,8 +119,6 @@ internal class VirtualizationInfo
     private ElementOwner _owner;
 
     private WeakReference<object> _data;
-
-    internal const int PhaseReachedEnd = -1;
 
     public enum ElementOwner
     {

@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.Interop;
+namespace FluentAvalonia.Interop;
 
 /// <summary>
 /// Helper allowed to detect OS - keeping the IsWindows11 helper method here, all other

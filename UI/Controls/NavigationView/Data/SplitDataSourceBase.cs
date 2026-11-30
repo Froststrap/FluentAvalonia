@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Avalonia.Collections;
@@ -91,21 +91,6 @@ internal abstract class SplitDataSourceBase<T, TVectorID, AttachedDataType>
     protected abstract TVectorID DefaultVectorIDOnInsert { get; }
     protected abstract AttachedDataType DefaultAttachedData { get; }
 
-    protected int IndexOfImpl(T value, TVectorID vectorID)
-    {
-        int indexInOriginalVector = IndexOf(value);
-        int index = -1;
-        if (indexInOriginalVector != -1)
-        {
-            var vector = GetVectorForItem(indexInOriginalVector);
-            if (vector != null && vector.GetVectorIDForItem().Equals(vectorID))
-            {
-                index = vector.IndexFromIndexInOriginalVector(indexInOriginalVector);
-            }
-        }
-        return index;
-    }
-
     protected void InitializeSplitVectors(params SplitVector<T, TVectorID>[] vectors)
     {
         foreach (var vector in vectors)
@@ -180,16 +165,6 @@ internal abstract class SplitDataSourceBase<T, TVectorID, AttachedDataType>
         }
         flags.RemoveAt(index);
         _attachedData.RemoveAt(index);
-    }
-
-    private void OnReplace(int index)
-    {
-        var splitVector = GetVectorForItem(index);
-        if (splitVector != null)
-        {
-            var value = GetAt(index);
-            splitVector.Replace(index, value);
-        }
     }
 
     private void OnInsertAt(int index)
@@ -290,16 +265,6 @@ internal class SplitVector<T, TVectorId>
         Debug.Assert(indexInOriginalVector >= 0);
         vector.Insert(preferIndex, value);
         indicesInOriginalVector.Insert(preferIndex, indexInOriginalVector);
-    }
-
-    public void Replace(int indexInOriginalVector, T value)
-    {
-        Debug.Assert(indexInOriginalVector >= 0);
-
-        var index = IndexFromIndexInOriginalVector(indexInOriginalVector);
-        var vect = vector;
-        vect.RemoveAt(index);
-        vect.Insert(index, value);
     }
 
     public void Clear()

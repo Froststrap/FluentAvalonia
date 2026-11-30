@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
@@ -184,8 +184,6 @@ public partial class FANavigationViewItem
     //HELPER PROPERTIES
 
     internal Control SelectionIndicator => _presenter?.SelectionIndicator;
-
-    internal FANavigationViewItemPresenter NVIPresenter => _presenter;
 
     private bool HasChildren =>
         (MenuItems != null && MenuItems.Count() > 0) ||

@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 
 namespace FluentAvalonia.UI.Controls;
 
@@ -66,12 +66,6 @@ internal static class OrientationBasedMeasuresExt
     public static double MinorEnd(this IOrientationBasedMeasures m, Rect rect) =>
         m.ScrollOrientation == ScrollOrientation.Vertical ?
             rect.X + rect.Width : rect.Y + rect.Height;
-
-    public static Rect MinorMajorRect(this IOrientationBasedMeasures m,
-        double minor, double major, double minorSize, double majorSize) =>
-        m.ScrollOrientation == ScrollOrientation.Vertical ?
-            new Rect(minor, major, minorSize, majorSize) :
-            new Rect(major, minor, majorSize, minorSize);
 
     public static Point MinorMajorPoint(this IOrientationBasedMeasures m, double minor, double major) =>
         m.ScrollOrientation == ScrollOrientation.Vertical ?

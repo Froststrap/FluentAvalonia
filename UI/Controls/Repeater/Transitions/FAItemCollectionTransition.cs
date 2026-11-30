@@ -1,4 +1,4 @@
-﻿#pragma warning disable
+#pragma warning disable
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
@@ -42,15 +42,6 @@ public class FAItemCollectionTransition
     public bool HasStarted => _progress != null;
 
     public FAItemCollectionTransitionOperation Operation => _operation;
-
-    public FAItemCollectionTransitionTriggers Triggers => _triggers;
-
-    public FAItemCollectionTransitionProgress Start()
-    {
-        _progress ??= new FAItemCollectionTransitionProgress(this);
-
-        return _progress;
-    }
 
     private WeakReference<FAItemCollectionTransitionProvider> _owningProvider;
     private Control _element;

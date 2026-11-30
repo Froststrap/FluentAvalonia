@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -2112,16 +2112,6 @@ public partial class FANavigationView : HeaderedContentControl
         e.Handled = true;
     }
 
-    private void Expand(FANavigationViewItem nvi)
-    {
-        ChangeIsExpandedNavigationViewItem(nvi, true);
-    }
-
-    private void Collapse(FANavigationViewItem nvi)
-    {
-        ChangeIsExpandedNavigationViewItem(nvi, false);
-    }
-
     private void ToggleIsExpandedNavigationViewItem(FANavigationViewItem nvi)
     {
         ChangeIsExpandedNavigationViewItem(nvi, !nvi.IsExpanded);
@@ -2158,30 +2148,6 @@ public partial class FANavigationView : HeaderedContentControl
         }
 
         nvi.RotateExpandCollapseChevron(nvi.IsExpanded);
-    }
-
-    private void CollapseTopLevelMenuItems(FANavigationViewPaneDisplayMode oldDMode)
-    {
-        if (oldDMode == FANavigationViewPaneDisplayMode.Top)
-        {
-            CollapseMenuItemsInRepeater(_topNavRepeater);
-            CollapseMenuItemsInRepeater(_topNavRepeaterOverflowView);
-        }
-        else
-        {
-            CollapseMenuItemsInRepeater(_leftNavRepeater);
-        }
-    }
-
-    private void CollapseMenuItemsInRepeater(FAItemsRepeater ir)
-    {
-        for (int i = 0; i < GetContainerCountInRepeater(ir); i++)
-        {
-            if (ir.TryGetElement(i) is FANavigationViewItem nvi)
-            {
-                ChangeIsExpandedNavigationViewItem(nvi, false);
-            }
-        }
     }
 
     private void RaiseExpandingEvent(FANavigationViewItemBase nvib)
@@ -3646,14 +3612,6 @@ public partial class FANavigationView : HeaderedContentControl
             }
         }
         return null;
-    }
-
-    private void OnSettingsInvoked()
-    {
-        if (_settingsItem != null)
-        {
-            OnNavigationViewItemInvoked(_settingsItem);
-        }
     }
 
     internal void TopNavigationViewItemContentChanged()

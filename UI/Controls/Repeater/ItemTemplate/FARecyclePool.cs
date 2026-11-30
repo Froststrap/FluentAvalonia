@@ -1,4 +1,4 @@
-﻿#pragma warning disable
+#pragma warning disable
 // Note this class has no documentation yet from Microsoft - disabling the warnings around
 // public APIs with no documentation
 using Avalonia;
@@ -14,12 +14,6 @@ public class FARecyclePool
 
     public static readonly AttachedProperty<string> ReuseKeyProperty =
         AvaloniaProperty.RegisterAttached<FARecyclePool, Control, string>("ReuseKey");
-
-    public static string GetReuseKey(Control element) =>
-        element.GetValue(ReuseKeyProperty);
-
-    public static void SetReuseKey(Control element, string key) =>
-        element.SetValue(ReuseKeyProperty, key);
 
     public void PutElement(Control element, string key) =>
         PutElementCore(element, key, null /* owner */);

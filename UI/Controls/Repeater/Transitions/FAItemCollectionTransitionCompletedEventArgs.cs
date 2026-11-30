@@ -1,4 +1,4 @@
-﻿#pragma warning disable
+#pragma warning disable
 using Avalonia.Controls;
 
 namespace FluentAvalonia.UI.Controls;

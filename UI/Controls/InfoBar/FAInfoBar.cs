@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -288,17 +288,6 @@ public partial class FAInfoBar : ContentControl
         var ab = ActionButton;
         PseudoClasses.Set(s_pcNoBannerContent, string.IsNullOrEmpty(title) &&
             string.IsNullOrEmpty(message) && ab == null);
-    }
-
-    private static string GetSeverityLevelResourceName(FAInfoBarSeverity severity)
-    {
-        return severity switch
-        {
-            FAInfoBarSeverity.Success => SR_InfoBarSeveritySuccessName,
-            FAInfoBarSeverity.Warning => SR_InfoBarSeverityWarningName,
-            FAInfoBarSeverity.Error => SR_InfoBarSeverityErrorName,
-            _ => SR_InfoBarSeverityInformationalName,
-        };
     }
 
     private static string GetIconSeverityLevelResourceName(FAInfoBarSeverity severity)

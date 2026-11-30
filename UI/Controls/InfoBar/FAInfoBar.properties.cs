@@ -1,4 +1,4 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
@@ -212,10 +212,6 @@ public partial class FAInfoBar : ContentControl
     private const string SR_InfoBarCloseButtonName = "InfoBarCloseButtonName";
     private const string SR_InfoBarOpenedNotification = "InfoBarOpenedNotification";
     private const string SR_InfoBarClosedNotification = "InfoBarClosedNotification";
-    private const string SR_InfoBarSeverityInformationalName = "InfoBarSeverityInformationalName";
-    private const string SR_InfoBarSeveritySuccessName = "InfoBarSeveritySuccessName";
-    private const string SR_InfoBarSeverityWarningName = "InfoBarSeverityWarningName";
-    private const string SR_InfoBarSeverityErrorName = "InfoBarSeverityErrorName";
     private const string SR_InfoBarIconSeverityInformationalName = "InfoBarIconSeverityInformationalName";
     private const string SR_InfoBarIconSeveritySuccessName = "InfoBarIconSeveritySuccessName";
     private const string SR_InfoBarIconSeverityWarningName = "InfoBarIconSeverityWarningName";

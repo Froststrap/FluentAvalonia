@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 //Replaced with bool
 //public enum NavigationViewBackButtonVisible

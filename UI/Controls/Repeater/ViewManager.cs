@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
@@ -18,10 +18,6 @@ internal class ViewManager
         _pinnedPool = new List<PinnedElementInfo>();
         // ItemsRepeater is not fully constructed yet. Don't interact with it.
     }
-
-    internal int FirstRealizedIndex => _firstRealizedElementIndexHeldByLayout;
-
-    internal int LastRealizedIndex => _lastRealizedElementIndexHeldByLayout;
 
     public Control GetElement(int index, bool forceCreate, bool suppressAutoRecycle)
     {

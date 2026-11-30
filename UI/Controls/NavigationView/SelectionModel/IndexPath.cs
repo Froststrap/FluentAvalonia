@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 internal struct IndexPath : IComparable<IndexPath>, IEquatable<IndexPath>
 {
@@ -24,16 +24,6 @@ internal struct IndexPath : IComparable<IndexPath>, IEquatable<IndexPath>
     public IndexPath(IEnumerable<int> indices)
     {
         _path = indices != null ? new List<int>(indices) : new List<int>();
-    }
-
-    public static IndexPath CreateFrom(int index)
-    {
-        return new IndexPath(index);
-    }
-
-    public static IndexPath CreateFrom(int groupIndex, int itemIndex)
-    {
-        return new IndexPath(groupIndex, itemIndex);
     }
 
     public static IndexPath CreateFromIndices(IList<int> indices)

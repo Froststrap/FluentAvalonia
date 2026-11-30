@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls;
+using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Controls.Templates;
 using FluentAvalonia.UI.Controls;
@@ -15,18 +15,6 @@ public class FAItemTemplateWrapper : IFAElementFactory
     public FAItemTemplateWrapper(FADataTemplateSelector selector)
     {
         _dataTemplateSelector = selector;
-    }
-
-    public IDataTemplate Template
-    {
-        get => _dataTemplate;
-        set => _dataTemplate = value;
-    }
-
-    public FADataTemplateSelector TemplateSelector
-    {
-        get => _dataTemplateSelector;
-        set => _dataTemplateSelector = value;
     }
 
     public Control GetElement(FAElementFactoryGetArgs args)

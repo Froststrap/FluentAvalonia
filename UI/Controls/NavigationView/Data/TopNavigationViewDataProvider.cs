@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Specialized;
 using Avalonia.Controls;
 
@@ -161,38 +161,6 @@ internal class TopNavigationViewDataProvider : SplitDataSourceBase<object, Navig
 
     public int PrimaryListSize => GetPrimaryItems().Count;
 
-    public int NavigationViewItemCountInPrimaryList
-    {
-        get
-        {
-            int count = 0;
-            for (int i = 0; i < Size; i++)
-            {
-                if (IsItemInPrimaryList(i) && IsContainerNavigationViewItem(i))
-                {
-                    count++;
-                }
-            }
-            return count;
-        }
-    }
-
-    public int NavigationViewItemCountInTopNav
-    {
-        get
-        {
-            int count = 0;
-            for (int i = 0; i < Size; i++)
-            {
-                if (IsContainerNavigationViewItem(i))
-                {
-                    count++;
-                }
-            }
-            return count;
-        }
-    }
-
     public void UpdateWidthForPrimaryItem(int indexInPrimary, double width)
     {
         var vector = GetVector(NavigationViewSplitVectorID.PrimaryList);
@@ -260,12 +228,6 @@ internal class TopNavigationViewDataProvider : SplitDataSourceBase<object, Navig
     {
         get => _overflowButtonCachedWidth;
         set => _overflowButtonCachedWidth = value;
-    }
-
-    public bool IsItemSelectableInPrimaryList(object value)
-    {
-        int index = IndexOf(value);
-        return (index != -1);
     }
 
     public void OnDataSourceChanged(object sender, NotifyCollectionChangedEventArgs args)
@@ -341,26 +303,6 @@ internal class TopNavigationViewDataProvider : SplitDataSourceBase<object, Navig
     public bool IsItemInPrimaryList(int index)
     {
         return GetVectorIDForItem(index) == NavigationViewSplitVectorID.PrimaryList;
-    }
-
-    public bool IsContainerNavigationViewItem(int index)
-    {
-        var item = GetAt(index);
-        if (item is FANavigationViewItemHeader || item is FANavigationViewItemSeparator)
-        {
-            return false;
-        }
-        return true;
-    }
-
-    public bool IsContainerNavigationViewHeader(int index)
-    {
-        var item = GetAt(index);
-        if (item is FANavigationViewItemHeader)
-        {
-            return true;
-        }
-        return false;
     }
 
     public void MoveItemsToPrimaryList(IList<int> indexes)

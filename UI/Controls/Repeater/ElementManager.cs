@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
@@ -17,11 +17,6 @@ internal class ElementManager
     {
         _useLayoutBounds = useLayoutBounds;
     }
-
-    public int FirstRealizedIndex => _firstRealizedDataIndex;
-
-    public int LastRealizedIndex =>
-        _firstRealizedDataIndex + _realizedElements.Count - 1;
 
     public void SetContext(FAVirtualizingLayoutContext virtualContext)
     {
@@ -341,15 +336,6 @@ internal class ElementManager
                 OnItemsAdded(args.NewStartingIndex, size);
                 break;
         }
-    }
-
-    public int GetElementDataIndex(Control suggestedAnchor)
-    {
-        Debug.Assert(suggestedAnchor != null);
-        var idx = _realizedElements.IndexOf(suggestedAnchor);
-        return idx != -1 ?
-            GetDataIndexFromRealizedRangeIndex(idx) :
-            -1;
     }
 
     public int GetDataIndexFromRealizedRangeIndex(int rangeIndex)

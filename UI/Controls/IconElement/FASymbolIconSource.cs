@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls.Documents;
 
 namespace FluentAvalonia.UI.Controls;
@@ -27,14 +27,5 @@ public class FASymbolIconSource : FAIconSource
     {
         get => GetValue(SymbolProperty);
         set => SetValue(SymbolProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the font size this icon uses when rendering
-    /// </summary>
-    public double FontSize
-    {
-        get => GetValue(FontSizeProperty);
-        set => SetValue(FontSizeProperty, value);
     }
 }

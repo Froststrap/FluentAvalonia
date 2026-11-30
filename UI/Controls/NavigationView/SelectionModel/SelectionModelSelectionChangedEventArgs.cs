@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 internal class SelectionModelSelectionChangedEventArgs : EventArgs
 {

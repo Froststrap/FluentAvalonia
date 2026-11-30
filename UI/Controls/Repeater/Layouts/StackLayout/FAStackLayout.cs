@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
@@ -32,16 +32,6 @@ public class FAStackLayout : FAVirtualizingLayout, IFlowLayoutAlgorithmDelegates
         StackPanel.OrientationProperty.AddOwner<FAStackLayout>(
             new StyledPropertyMetadata<Orientation>(
                 defaultValue: Orientation.Vertical));
-
-    /// <summary>
-    /// Gets or sets a uniform distance (in pixels) between stacked items. It is applied
-    /// in the direction of the StackLayout's Orientation
-    /// </summary>
-    public double Spacing
-    {
-        get => GetValue(SpacingProperty);
-        set => SetValue(SpacingProperty, value);
-    }
 
     /// <summary>
     /// Gets or sets the dimension by which child elements are stacked

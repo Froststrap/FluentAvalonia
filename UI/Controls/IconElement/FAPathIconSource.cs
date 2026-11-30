@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Media;
 
 namespace FluentAvalonia.UI.Controls;
@@ -37,26 +37,8 @@ public class FAPathIconSource : FAIconSource
         FAPathIcon.StretchProperty.AddOwner<FAPathIcon>();
 
     /// <summary>
-    /// Gets or sets a <see cref="Stretch"/> enumeration value that describes how the shape fills its allocated space.
-    /// </summary>
-    public Stretch Stretch
-    {
-        get => GetValue(StretchProperty);
-        set => SetValue(StretchProperty, value);
-    }
-
-    /// <summary>
     /// Defines the <see cref="StretchDirection"/> property.
     /// </summary>
     public static readonly StyledProperty<StretchDirection> StretchDirectionProperty =
         FAPathIcon.StretchDirectionProperty.AddOwner<Avalonia.Controls.PathIcon>();
-
-    /// <summary>
-    /// Gets or sets a value controlling in what direction contents will be stretched.
-    /// </summary>
-    public StretchDirection StretchDirection
-    {
-        get => GetValue(StretchDirectionProperty);
-        set => SetValue(StretchDirectionProperty, value);
-    }
 }

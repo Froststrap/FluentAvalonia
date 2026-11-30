@@ -1,4 +1,4 @@
-﻿using System.Runtime.Versioning;
+using System.Runtime.Versioning;
 using Avalonia.Controls;
 using Avalonia.Logging;
 using Avalonia.Media;

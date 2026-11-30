@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using FluentAvalonia.Core;

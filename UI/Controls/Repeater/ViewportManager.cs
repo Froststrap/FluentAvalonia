@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
@@ -79,21 +79,6 @@ internal class ViewportManager
     public Control MadeAnchor => _makeAnchorElement;
 
     private bool HasScroller => _scroller != null;
-
-    public Rect GetLayoutVisibleWindowDiscardAnchor()
-    {
-        var visibleWindow = _visibleWindow;
-
-        if (HasScroller)
-        {
-            visibleWindow = visibleWindow.WithX(
-                visibleWindow.X + _layoutExtent.X + _expectedViewportShift.X + _unshiftableShift.X)
-                .WithY(
-                visibleWindow.Y + _layoutExtent.Y + _expectedViewportShift.Y + _unshiftableShift.Y);
-        }
-
-        return visibleWindow;
-    }
 
     public Rect GetLayoutVisibleWindow()
     {
@@ -551,8 +536,6 @@ internal class ViewportManager
             _owner.InvalidateMeasure();
         }
     }
-
-    string GetLayoutId() => _owner?.Layout?.LayoutId ?? string.Empty;
 
     private FAItemsRepeater _owner;
     private bool _ensuredScroller;

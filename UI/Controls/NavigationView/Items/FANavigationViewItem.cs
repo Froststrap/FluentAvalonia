@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Automation.Peers;
@@ -339,14 +339,6 @@ public partial class FANavigationViewItem : FANavigationViewItemBase
     private void OnHasUnrealizedChildrenPropertyChanged()
     {
         UpdateVisualStateForChevron();
-    }
-
-    private void ShowSelectionIndicator(bool vis)
-    {
-        if (SelectionIndicator != null)
-        {
-            SelectionIndicator.Opacity = vis ? 1.0 : 0.0;
-        }
     }
 
     private void UpdateVisualStateForIconAndContent(bool showIcon, bool showContent)

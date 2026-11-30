@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.Core;
+namespace FluentAvalonia.Core;
 
 internal class SimpleObserver<T> : IObserver<T>
 {

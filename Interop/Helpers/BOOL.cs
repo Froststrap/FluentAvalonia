@@ -1,4 +1,4 @@
-﻿// Adapted from TerraFX.Interop.Windows, MIT license
+// Adapted from TerraFX.Interop.Windows, MIT license
 
 namespace FluentAvalonia.Interop.Win32;
 

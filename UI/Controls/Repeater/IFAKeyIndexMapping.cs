@@ -1,4 +1,4 @@
-﻿namespace FluentAvalonia.UI.Controls;
+namespace FluentAvalonia.UI.Controls;
 
 /// <summary>
 /// Provides methods that support mapping between an item's unique identifier and index
@@ -11,11 +11,4 @@ public interface IFAKeyIndexMapping
     /// <param name="index">The index of the item to get the key for</param>
     /// <returns>The unique identifier (key) for the item at the specified _index_</returns>
     string KeyFromIndex(int index);
-
-    /// <summary>
-    /// Retrieves the index of the item that has the specified unique identifier (key)
-    /// </summary>
-    /// <param name="key">The unique identifier (key) of the item to find the index of</param>
-    /// <returns>The index of the item with specified _key_</returns>
-    int IndexFromKey(string key);
 }

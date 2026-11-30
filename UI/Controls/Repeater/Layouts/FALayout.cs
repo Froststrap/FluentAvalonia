@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using FluentAvalonia.Core;
 
 namespace FluentAvalonia.UI.Controls;
@@ -173,13 +173,6 @@ public abstract class FALayout : AvaloniaObject
     /// </summary>
     protected void InvalidateMeasure() =>
         MeasureInvalidated?.Invoke(this, EventArgs.Empty);
-
-    /// <summary>
-    /// Invalidates the arrange state (layout) for all UIElement containers that reference this layout. 
-    /// After the invalidation, the UIElement will have its layout updated, which occurs asynchronously.
-    /// </summary>
-    protected void InvalidateArrange() =>
-        ArrangeInvalidated?.Invoke(this, EventArgs.Empty);
 
     /// <summary>
     /// 

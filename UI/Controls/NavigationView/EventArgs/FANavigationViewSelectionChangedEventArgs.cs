@@ -1,4 +1,4 @@
-﻿using FluentAvalonia.UI.Media.Animation;
+using FluentAvalonia.UI.Media.Animation;
 
 namespace FluentAvalonia.UI.Controls;
 

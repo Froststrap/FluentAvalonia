@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Automation;
@@ -241,12 +241,6 @@ public partial class FAItemsRepeater : Panel
     public Control TryGetElement(int index) =>
         GetElementFromIndexImpl(index);
 
-    public void PinElement(Control element) =>
-        _viewManager.UpdatePin(element, true);
-
-    public void UnpinElement(Control element) =>
-        _viewManager.UpdatePin(element, false);
-
     public Control GetOrCreateElement(int index) =>
         GetOrCreateElementImpl(index);
 
@@ -385,15 +379,6 @@ public partial class FAItemsRepeater : Panel
 
         return element;
     }
-
-    private int Indent()
-    {
-        // Debug thing...Ignore for now...
-        return 4;
-    }
-
-    private IEnumerable<Control> GetChildrenInTabFocusOrder() =>
-        CreateChildrenInTabFocusOrderIterable();
 
     private void OnBringIntoViewRequested(object sender, RequestBringIntoViewEventArgs args)
     {
@@ -668,16 +653,6 @@ public partial class FAItemsRepeater : Panel
         _layoutContext ??= new RepeaterLayoutContext(this);
 
         return _layoutContext;
-    }
-
-    private IEnumerable<Control> CreateChildrenInTabFocusOrderIterable()
-    {
-        var children = Children;
-        if (children.Count == 0)
-        {
-            return new ChildrenInTabFocusOrderIterable(this);
-        }
-        return null;
     }
 
     private FALayout GetEffectiveLayout()
