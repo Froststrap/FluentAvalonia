@@ -35,13 +35,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="tests/**" />
-    <EmbeddedResource Remove="tests/**" />
-    <AvaloniaResource Remove="tests/**" />
-    <None Remove="tests/**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" />
     <PackageReference Include="Avalonia.Skia" />

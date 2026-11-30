@@ -9,8 +9,5 @@
     <File Path="README.md" />
     <File Path="SourceLink.props" />
   </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/FluentAvaloniaTests/FluentAvaloniaTests.csproj" />
-  </Folder>
   <Project Path="FluentAvalonia.csproj" />
 </Solution>
