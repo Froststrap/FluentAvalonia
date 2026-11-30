@@ -106,9 +106,10 @@
         <Setter Property="PlaceholderForeground" Value="{DynamicResource ComboBoxPlaceHolderForeground}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <DataValidationErrors>
                     <Grid ColumnDefinitions="*,32">
                         
+                        <!-- no validation wrapper, focus highlight, drop-down overlay or editable TextBox: Froststrap
+                             uses none of them, and each was built (hidden) in every combo box -->
                         <Border Name="Background"
                                 Grid.Column="0"
                                 Grid.ColumnSpan="2"
@@ -118,13 +119,6 @@
                                 MinWidth="{DynamicResource ComboBoxThemeMinWidth}"
                                 CornerRadius="{TemplateBinding CornerRadius}"/>
 
-                        <Border Name="HighlightBackground"
-                                Grid.Column="0"
-                                Grid.ColumnSpan="2"
-                                BorderThickness="{DynamicResource ComboBoxBackgroundBorderThicknessFocused}"
-                                Opacity="0"
-                                Background="{DynamicResource ComboBoxBackgroundFocused}"
-                                BorderBrush="{DynamicResource ComboBoxBackgroundBorderBrushFocused}" />
 
                         <Border Name="Pill"
                                 Classes="ComboBoxItemPill"
@@ -154,31 +148,7 @@
                                           HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
 
-                        <TextBox Name="PART_EditableTextBox"
-                                 Grid.Column="0"
-                                 Padding="{TemplateBinding Padding}"
-                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                 Foreground="{TemplateBinding Foreground}"
-                                 Background="Transparent"
-                                 Text="{TemplateBinding Text, Mode=TwoWay}"
-                                 PlaceholderText="{TemplateBinding PlaceholderText}"
-                                 BorderThickness="0"
-                                 IsVisible="{TemplateBinding IsEditable}">
-                            <TextBox.Resources>
-                                <SolidColorBrush x:Key="TextControlBackgroundFocused">Transparent</SolidColorBrush>
-                                <SolidColorBrush x:Key="TextControlBackgroundPointerOver">Transparent</SolidColorBrush>
-                                <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
-                            </TextBox.Resources>
-                        </TextBox>
 
-                        <Border Name="DropDownOverlay"
-                                Grid.Column="1"
-                                Background="Transparent"
-                                Margin="-4,4,4,4"
-                                Width="30"
-                                IsVisible="False"
-                                HorizontalAlignment="Right" />
 
                         <ui:FAFontIcon Name="DropDownGlyph"
                                        Foreground="{DynamicResource ComboBoxDropDownGlyphForeground}"
@@ -219,7 +189,6 @@
                             </Border>
                         </Popup>
                     </Grid>
-                </DataValidationErrors>
             </ControlTemplate>
         </Setter>
 

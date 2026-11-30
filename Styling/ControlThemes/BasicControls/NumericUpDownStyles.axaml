@@ -58,7 +58,6 @@
         <Setter Property="Focusable" Value="True"/>
         <Setter Property="Template">
             <ControlTemplate>
-                <DataValidationErrors>
                     <Grid>
                         <ContentPresenter Name="PART_ContentPresenter"
                                           Grid.Column="1"
@@ -91,7 +90,6 @@
                                           Content="&#xE70D;"/>
                         </StackPanel>
                     </Grid>
-                </DataValidationErrors>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:right /template/ StackPanel#PART_SpinnerPanel">
@@ -105,81 +103,7 @@
     <ControlTheme x:Key="NumericUpDownTextBoxTheme"
                   TargetType="TextBox"
                   BasedOn="{StaticResource {x:Type TextBox}}">
-        <Setter Property="Template">
-            <ControlTemplate>
-                <DataValidationErrors>
-                    <Panel>
-                        <Border Name="PART_BorderElement"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding CornerRadius}"
-                                MinWidth="{TemplateBinding MinWidth}"
-                                MinHeight="{TemplateBinding MinHeight}">
-                        </Border>
-
-                        <Border Margin="{TemplateBinding BorderThickness}">
-                            <Grid ColumnDefinitions="Auto,*,Auto" >
-                                <ContentPresenter Grid.Column="0"
-                                                  Grid.ColumnSpan="1"
-                                                  Content="{TemplateBinding InnerLeftContent}"/>
-                                <DockPanel x:Name="PART_InnerDockPanel"
-                                           Grid.Column="1"
-                                           Grid.ColumnSpan="1"
-                                           Cursor="IBeam"
-                                           Margin="{TemplateBinding Padding}">
-                                    <TextBlock Name="PART_FloatingPlaceholder"
-                                               Foreground="{TemplateBinding PlaceholderForeground}"
-                                               FontSize="{TemplateBinding FontSize}"
-                                               IsVisible="False"
-                                               Text="{TemplateBinding PlaceholderText}"
-                                               DockPanel.Dock="Top" />
-                                    <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
-                                                  VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
-                                                  IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
-                                                  AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}">
-                                        <Panel>
-                                            <TextBlock Name="PART_Placeholder"
-                                                       Foreground="{TemplateBinding PlaceholderForeground}"
-                                                       Text="{TemplateBinding PlaceholderText}"
-                                                       TextAlignment="{TemplateBinding TextAlignment}"
-                                                       TextWrapping="{TemplateBinding TextWrapping}"
-                                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                                                <TextBlock.IsVisible>
-                                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                                        <Binding ElementName="PART_TextPresenter" Path="PreeditText" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
-                                                        <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="Text" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
-                                                    </MultiBinding>
-                                                </TextBlock.IsVisible>
-                                            </TextBlock>
-                                            <TextPresenter Name="PART_TextPresenter"
-                                                          Text="{TemplateBinding Text, Mode=TwoWay}"
-                                                          CaretIndex="{TemplateBinding CaretIndex}"
-                                                          SelectionStart="{TemplateBinding SelectionStart}"
-                                                          SelectionEnd="{TemplateBinding SelectionEnd}"
-                                                          TextAlignment="{TemplateBinding TextAlignment}"
-                                                          TextWrapping="{TemplateBinding TextWrapping}"
-                                                          LineHeight="{TemplateBinding LineHeight}"
-                                                          PasswordChar="{TemplateBinding PasswordChar}"
-                                                          RevealPassword="{TemplateBinding RevealPassword}"
-                                                          SelectionBrush="{TemplateBinding SelectionBrush}"
-                                                          SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
-                                                          CaretBrush="{TemplateBinding CaretBrush}"
-                                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                                        </Panel>
-                                    </ScrollViewer>
-                                </DockPanel>
-                                <ContentPresenter Grid.Column="2"
-                                                  Grid.ColumnSpan="1"
-                                                  Content="{TemplateBinding InnerRightContent}"/>
-                            </Grid>
-                        </Border>
-                    </Panel>
-                </DataValidationErrors>
-            </ControlTemplate>
-        </Setter>
+        <!-- uses the TextBox template it's based on; these pad its ScrollViewer clear of the spin buttons -->
 
         <Style Selector="^ /template/ ScrollViewer">
             <Setter Property="Padding" Value="68 0 0 0" />
