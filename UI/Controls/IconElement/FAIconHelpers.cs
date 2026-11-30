@@ -143,17 +143,6 @@ public static class FAIconHelpers
             return CreateImageIconFromImageIconSource(iis);
         }
 
-        if (_customConverters != null)
-        {
-            var type = src.GetType();
-            if (_customConverters.TryGetValue(type, out var value))
-            {
-                return value(src);
-            }
-        }
-
         return null;
     }
-
-    private static Dictionary<Type, Func<FAIconSource, FAIconElement>> _customConverters;
 }

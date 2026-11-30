@@ -21,7 +21,7 @@ public class FABitmapIconSource : FAIconSource, IDisposable
         FABitmapIcon.UriSourceProperty.AddOwner<FABitmapIconSource>();
 
     /// <summary>
-    /// Defines the <see cref="ShowAsMonochrome"/> property
+    /// Defines the <see cref="ShowAsMonochromeProperty"/> property
     /// </summary>
     public static readonly StyledProperty<bool> ShowAsMonochromeProperty =
         FABitmapIcon.ShowAsMonochromeProperty.AddOwner<FABitmapIconSource>();

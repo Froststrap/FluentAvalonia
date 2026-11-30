@@ -24,5 +24,4 @@ public class FAUISettings
 
     private static readonly FAUISettings s_Instance;
     private bool _areAnimationsEnabled = true;
-    private bool _useTabViewDragReorderPreview = true;
 }

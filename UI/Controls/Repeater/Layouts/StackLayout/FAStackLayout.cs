@@ -20,7 +20,7 @@ public class FAStackLayout : FAVirtualizingLayout, IFlowLayoutAlgorithmDelegates
     }
 
     /// <summary>
-    /// Defines the <see cref="Spacing"/> property
+    /// Defines the Spacing property
     /// </summary>
     public static readonly StyledProperty<double> SpacingProperty =
         StackPanel.SpacingProperty.AddOwner<FAStackLayout>();

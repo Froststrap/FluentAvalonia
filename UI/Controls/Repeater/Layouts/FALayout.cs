@@ -41,11 +41,6 @@ public abstract class FALayout : AvaloniaObject
     /// </summary>
     public event TypedEventHandler<FALayout, EventArgs> MeasureInvalidated;
 
-    /// <summary>
-    /// Occurs when the arrange state(layout) has been invalidated.
-    /// </summary>
-    public event TypedEventHandler<FALayout, EventArgs> ArrangeInvalidated;
-
     private static FAVirtualizingLayoutContext GetVirtualizingLayoutContext(FALayoutContext context)
     {
         if (context is FAVirtualizingLayoutContext vlc)

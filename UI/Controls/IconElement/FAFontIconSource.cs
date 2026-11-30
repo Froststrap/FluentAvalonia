@@ -16,7 +16,7 @@ public class FAFontIconSource : FAIconSource
         TextElement.FontFamilyProperty.AddOwner<FAFontIconSource>();
 
     /// <summary>
-    /// Defines the <see cref="FontSize"/> property
+    /// Defines the FontSize property
     /// </summary>
     public static readonly StyledProperty<double> FontSizeProperty =
         TextElement.FontSizeProperty.AddOwner<FAFontIconSource>();

@@ -553,7 +553,6 @@ public partial class FAItemsRepeater : Panel
         {
             oldValue.UninitializeForContext(GetLayoutContext());
             newValue.MeasureInvalidated -= InvalidateMeasureForLayout;
-            newValue.ArrangeInvalidated -= InvalidateArrangeForLayout;
             _stackLayoutMeasureCounter = 0;
 
             // Walk through all the elements and make sure they are cleared
@@ -574,7 +573,6 @@ public partial class FAItemsRepeater : Panel
         {
             newValue.InitializeForContext(GetLayoutContext());
             newValue.MeasureInvalidated += InvalidateMeasureForLayout;
-            newValue.ArrangeInvalidated += InvalidateArrangeForLayout;
 
             if (_ownsTransitionProvider)
             {
@@ -631,10 +629,6 @@ public partial class FAItemsRepeater : Panel
         InvalidateMeasure();
     }
 
-    private void InvalidateArrangeForLayout(FALayout sender, EventArgs args)
-    {
-        InvalidateArrange();
-    }
 
     private void EnsureDefaultLayoutState()
     {
