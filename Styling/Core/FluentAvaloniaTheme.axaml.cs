@@ -21,6 +21,16 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
     /// <summary>
     /// Create new instance of <see cref="FluentAvaloniaTheme"/>.
     /// </summary>
+    static FluentAvaloniaTheme()
+    {
+        // the TextBox theme only builds the InnerLeftContent/InnerRightContent presenters for TextBoxes with this class
+        TextBox.InnerLeftContentProperty.Changed.AddClassHandler<TextBox>(static (box, _) => UpdateInnerContentClass(box));
+        TextBox.InnerRightContentProperty.Changed.AddClassHandler<TextBox>(static (box, _) => UpdateInnerContentClass(box));
+    }
+
+    private static void UpdateInnerContentClass(TextBox box)
+        => box.Classes.Set("fa-inner-content", box.InnerLeftContent is not null || box.InnerRightContent is not null);
+
     public FluentAvaloniaTheme()
     {
         MergedDictionaries = new AvaloniaList<IResourceDictionary>();

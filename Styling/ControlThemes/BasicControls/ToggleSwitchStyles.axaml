@@ -65,20 +65,13 @@
                         </Panel>
                     </Canvas>
 
-                    <ContentPresenter x:Name="PART_OffContentPresenter"
+                    <!-- one presenter for both labels: it shows OffContent and the :checked style below swaps in OnContent,
+                         instead of two stacked presenters (and two labels) per toggle with one of them faded out -->
+                    <ContentPresenter x:Name="PART_ContentPresenter"
                                       Grid.RowSpan="3"
                                       Grid.Column="2"
                                       Content="{TemplateBinding OffContent}"
                                       ContentTemplate="{TemplateBinding OffContentTemplate}"
-                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-
-                    <ContentPresenter x:Name="PART_OnContentPresenter"
-                                      Grid.RowSpan="3"
-                                      Grid.Column="2"
-                                      Opacity="0"
-                                      Content="{TemplateBinding OnContent}"
-                                      ContentTemplate="{TemplateBinding OnContentTemplate}"
                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                 </Grid>
@@ -118,11 +111,9 @@
             <Style Selector="^ /template/ Ellipse#Knob">
                 <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOn}" />
             </Style>
-            <Style Selector="^ /template/ ContentPresenter#PART_OffContentPresenter">
-                <Setter Property="Opacity" Value="0" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#PART_OnContentPresenter">
-                <Setter Property="Opacity" Value="1" />
+            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Content" Value="{Binding OnContent, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter Property="ContentTemplate" Value="{Binding OnContentTemplate, RelativeSource={RelativeSource TemplatedParent}}" />
             </Style>
         </Style>
 
