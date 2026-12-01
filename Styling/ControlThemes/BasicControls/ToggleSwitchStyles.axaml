@@ -26,14 +26,15 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
+                <!-- sized to the 20px switch itself: the old 10px rows above and below (plus a 4px top margin) made a
+                     44px box that made every settings row holding a toggle 6px taller than the others -->
                 <Grid Background="{TemplateBinding Background}"
-                      Margin="0,4,0,0"
                       ColumnDefinitions="40,12,Auto"
-                      RowDefinitions="10,20,10"
+                      MinHeight="20"
                       TemplatedControl.IsTemplateFocusTarget="True">
 
                     <Border x:Name="Track"
-                            Grid.Row="1"
+                            Height="20"
                             CornerRadius="10"
                             Background="{DynamicResource ToggleSwitchFillOff}"
                             BorderBrush="{DynamicResource ToggleSwitchStrokeOff}"
@@ -47,7 +48,7 @@
                     </Border>
 
                     <Canvas x:Name="PART_SwitchKnob"
-                            Grid.Row="1"
+                            VerticalAlignment="Center"
                             HorizontalAlignment="Left"
                             Width="20" Height="20">
                         <Panel x:Name="PART_MovingKnobs" Width="20" Height="20">
@@ -68,7 +69,6 @@
                     <!-- one presenter for both labels: it shows OffContent and the :checked style below swaps in OnContent,
                          instead of two stacked presenters (and two labels) per toggle with one of them faded out -->
                     <ContentPresenter x:Name="PART_ContentPresenter"
-                                      Grid.RowSpan="3"
                                       Grid.Column="2"
                                       Content="{TemplateBinding OffContent}"
                                       ContentTemplate="{TemplateBinding OffContentTemplate}"
