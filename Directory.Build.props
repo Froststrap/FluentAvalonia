@@ -14,5 +14,9 @@
     <None Include="$(MSBuildThisFileDirectory)Assets/FAIcon.png" Pack="true" Visible="false" PackagePath=""/>
   </ItemGroup>
 
-  <Import Project="$(MSBuildThisFileDirectory)SourceLink.props"/>
+  <PropertyGroup>
+    <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+    <ContinuousIntegrationBuild Condition="'$(TF_BUILD)' == 'true' or '$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <DebugType Condition="'$(ContinuousIntegrationBuild)' == 'true'">embedded</DebugType>
+  </PropertyGroup>
 </Project>

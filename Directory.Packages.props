@@ -10,7 +10,5 @@
     <PackageVersion Include="Avalonia.Controls.ColorPicker" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Xaml.Interactivity" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Build.Tasks.Git" Version="10.0.401" />
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.203" />
   </ItemGroup>
 </Project>

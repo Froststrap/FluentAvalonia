@@ -33,10 +33,6 @@
     <PackageReference Include="Avalonia.Controls.ColorPicker" />
     <PackageReference Include="Avalonia.Skia" />
     <PackageReference Include="Avalonia.Xaml.Interactivity" />
-    <PackageReference Include="Microsoft.Build.Tasks.Git">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
   </ItemGroup>
 
 </Project>

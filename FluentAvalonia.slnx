@@ -7,7 +7,6 @@
     <File Path="LICENSE" />
     <File Path="nuget.config" />
     <File Path="README.md" />
-    <File Path="SourceLink.props" />
   </Folder>
   <Project Path="FluentAvalonia.csproj" />
 </Solution>
