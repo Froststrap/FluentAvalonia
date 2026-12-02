@@ -18,15 +18,9 @@
 
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-  </PropertyGroup>
   <ItemGroup>
     <!-- FAIcon.png is the NuGet package icon, not a runtime asset -->
     <AvaloniaResource Include="Assets/*.*" Exclude="Assets/FAIcon.png" />
@@ -45,7 +39,4 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
-    <InternalsVisibleTo Include="FAControlsGallery" />
-  </ItemGroup>
 </Project>
