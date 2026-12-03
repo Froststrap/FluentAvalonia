@@ -10,4 +10,3 @@ public delegate void TypedEventHandler<TSender, TResult>(TSender sender, TResult
 /// <summary>
 /// Event handler for selection changed events
 /// </summary>
-public delegate void SelectionChangedEventHandler(object sender, SelectionChangedEventArgs args);
