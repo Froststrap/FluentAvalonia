@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                     x:CompileBindings="True">
 
     <Design.PreviewWith>
@@ -26,135 +27,105 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <!-- sized to the 20px switch itself: the old 10px rows above and below (plus a 4px top margin) made a
-                     44px box that made every settings row holding a toggle 6px taller than the others -->
-                <Grid Background="{TemplateBinding Background}"
-                      ColumnDefinitions="40,12,Auto"
-                      MinHeight="20"
-                      TemplatedControl.IsTemplateFocusTarget="True">
-
-                    <Border x:Name="Track"
-                            Height="20"
-                            CornerRadius="10"
-                            Background="{DynamicResource ToggleSwitchFillOff}"
-                            BorderBrush="{DynamicResource ToggleSwitchStrokeOff}"
-                            BorderThickness="{DynamicResource ToggleSwitchOuterBorderStrokeThickness}">
-                        <Border.Transitions>
-                            <Transitions>
-                                <BrushTransition Duration="00:00:00.167" Property="BorderBrush" />
-                                <BrushTransition Duration="00:00:00.167" Property="Background" />
-                            </Transitions>
-                        </Border.Transitions>
-                    </Border>
-
-                    <Canvas x:Name="PART_SwitchKnob"
-                            VerticalAlignment="Center"
-                            HorizontalAlignment="Left"
-                            Width="20" Height="20">
-                        <Panel x:Name="PART_MovingKnobs" Width="20" Height="20">
-                            <Ellipse x:Name="Knob"
-                                     Fill="{DynamicResource ToggleSwitchKnobFillOff}"
-                                     Width="12"
-                                     Height="12">
-                                <Ellipse.Transitions>
-                                    <Transitions>
-                                        <DoubleTransition Duration="00:00:00.167" Easing="0,0 0,1" Property="Width" />
-                                        <DoubleTransition Duration="00:00:00.167" Easing="0,0 0,1" Property="Height" />
-                                    </Transitions>
-                                </Ellipse.Transitions>
-                            </Ellipse>
-                        </Panel>
+                <ui:FAToggleSwitchTrack Name="Track"
+                                        Label="{TemplateBinding OffContent}"
+                                        TrackFill="{DynamicResource ToggleSwitchFillOff}"
+                                        TrackStroke="{DynamicResource ToggleSwitchStrokeOff}"
+                                        TrackStrokeThickness="{DynamicResource ToggleSwitchOuterBorderStrokeThickness}"
+                                        KnobFill="{DynamicResource ToggleSwitchKnobFillOff}"
+                                        TemplatedControl.IsTemplateFocusTarget="True">
+                    <Canvas Name="PART_SwitchKnob" Width="20" Height="20">
+                        <Panel Name="PART_MovingKnobs" Width="20" Height="20" Background="Transparent" />
                     </Canvas>
-
-                    <!-- one presenter for both labels: it shows OffContent and the :checked style below swaps in OnContent,
-                         instead of two stacked presenters (and two labels) per toggle with one of them faded out -->
-                    <ContentPresenter x:Name="PART_ContentPresenter"
-                                      Grid.Column="2"
-                                      Content="{TemplateBinding OffContent}"
-                                      ContentTemplate="{TemplateBinding OffContentTemplate}"
-                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                </Grid>
+                </ui:FAToggleSwitchTrack>
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Duration="00:00:00.167" Property="TrackStroke" />
+                    <BrushTransition Duration="00:00:00.167" Property="TrackFill" />
+                    <DoubleTransition Duration="00:00:00.167" Easing="0,0 0,1" Property="KnobWidth" />
+                    <DoubleTransition Duration="00:00:00.167" Easing="0,0 0,1" Property="KnobHeight" />
+                </Transitions>
+            </Setter>
+        </Style>
+
         <Style Selector="^:pointerover">
-            <Style Selector="^ /template/ Border#Track">
-                <Setter Property="Background" Value="{DynamicResource ToggleSwitchFillOffPointerOver}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOffPointerOver}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOffPointerOver}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOffPointerOver}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#Knob">
-                <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOffPointerOver}" />
-                <Setter Property="Width" Value="14" />
-                <Setter Property="Height" Value="14" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOffPointerOver}" />
+                <Setter Property="KnobWidth" Value="14" />
+                <Setter Property="KnobHeight" Value="14" />
             </Style>
         </Style>
 
         <Style Selector="^:pressed">
-            <Style Selector="^ /template/ Border#Track">
-                <Setter Property="Background" Value="{DynamicResource ToggleSwitchFillOffPressed}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOffPressed}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOffPressed}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOffPressed}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#Knob">
-                <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOffPressed}" />
-                <Setter Property="Width" Value="17" />
-                <Setter Property="Height" Value="14" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOffPressed}" />
+                <Setter Property="KnobWidth" Value="17" />
+                <Setter Property="KnobHeight" Value="14" />
             </Style>
         </Style>
 
         <Style Selector="^:checked">
-            <Style Selector="^ /template/ Border#Track">
-                <Setter Property="Background" Value="{DynamicResource ToggleSwitchFillOn}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOn}" />
-                <Setter Property="BorderThickness" Value="{DynamicResource ToggleSwitchOnStrokeThickness}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOn}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOn}" />
+                <Setter Property="TrackStrokeThickness" Value="{DynamicResource ToggleSwitchOnStrokeThickness}" />
+                <Setter Property="Label" Value="{Binding OnContent, RelativeSource={RelativeSource TemplatedParent}}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#Knob">
-                <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOn}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
-                <Setter Property="Content" Value="{Binding OnContent, RelativeSource={RelativeSource TemplatedParent}}" />
-                <Setter Property="ContentTemplate" Value="{Binding OnContentTemplate, RelativeSource={RelativeSource TemplatedParent}}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOn}" />
             </Style>
         </Style>
 
         <Style Selector="^:checked:pointerover">
-            <Style Selector="^ /template/ Border#Track">
-                <Setter Property="Background" Value="{DynamicResource ToggleSwitchFillOnPointerOver}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOnPointerOver}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOnPointerOver}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOnPointerOver}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#Knob">
-                <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOnPointerOver}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOnPointerOver}" />
             </Style>
         </Style>
 
         <Style Selector="^:checked:pressed">
-            <Style Selector="^ /template/ Border#Track">
-                <Setter Property="Background" Value="{DynamicResource ToggleSwitchFillOnPressed}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOnPressed}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOnPressed}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOnPressed}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#Knob">
-                <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOnPressed}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOnPressed}" />
             </Style>
         </Style>
 
         <Style Selector="^:disabled">
             <Setter Property="Foreground" Value="{DynamicResource ToggleSwitchHeaderForegroundDisabled}" />
-            <Style Selector="^ /template/ Border#Track">
-                <Setter Property="Background" Value="{DynamicResource ToggleSwitchFillOffPressed}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOffDisabled}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOffPressed}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOffDisabled}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#Knob">
-                <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOffDisabled}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOffDisabled}" />
             </Style>
         </Style>
 
         <Style Selector="^:checked:disabled">
-            <Style Selector="^ /template/ Border#Track">
-                <Setter Property="Background" Value="{DynamicResource ToggleSwitchFillOnDisabled}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ToggleSwitchStrokeOnDisabled}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOnDisabled}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOnDisabled}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#Knob">
-                <Setter Property="Fill" Value="{DynamicResource ToggleSwitchKnobFillOnDisabled}" />
+            <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
+                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOnDisabled}" />
             </Style>
         </Style>
     </ControlTheme>
