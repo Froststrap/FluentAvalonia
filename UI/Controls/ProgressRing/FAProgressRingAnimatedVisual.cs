@@ -22,13 +22,14 @@ public sealed class FAProgressRingAnimatedVisual : Control
         base.OnAttachedToVisualTree(e);
 
         var parent = this.FindAncestorOfType<FAProgressRing>();
-
-        bool indeterminate = parent.IsIndeterminate;
-        _handler = new CustomCompHandler(parent.Minimum, parent.Maximum, parent.Value,
-            parent.IsActive, parent.Background, parent.Foreground);
+        ringActive = parent.IsActive;
+        attached = true;
 
         if (_sfc == null)
         {
+            _handler = new CustomCompHandler(parent.Minimum, parent.Maximum, parent.Value,
+                false, parent.Background, parent.Foreground);
+
             var vis = ElementComposition.GetElementVisual(this);
             var comp = vis.Compositor;
 
@@ -39,7 +40,20 @@ public sealed class FAProgressRingAnimatedVisual : Control
             ElementComposition.SetElementChildVisual(this, _sfc);
         }
 
-        _sfc.SendHandlerMessage(new HandlerMessage(HandlerMessageType.Indeterminate, indeterminate));
+        _sfc.SendHandlerMessage(new HandlerMessage(HandlerMessageType.Indeterminate, parent.IsIndeterminate));
+        UpdateRunning();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        attached = false;
+        UpdateRunning();
+    }
+
+    private void UpdateRunning()
+    {
+        _sfc?.SendHandlerMessage(new HandlerMessage(HandlerMessageType.Active, attached && ringActive));
     }
 
     protected override void OnSizeChanged(SizeChangedEventArgs e)
@@ -69,7 +83,8 @@ public sealed class FAProgressRingAnimatedVisual : Control
 
     internal void SetActive(bool active)
     {
-        _sfc?.SendHandlerMessage(new HandlerMessage(HandlerMessageType.Active, active));
+        ringActive = active;
+        UpdateRunning();
     }
 
     internal void SetIndeterminate(bool indeterminate)
@@ -103,6 +118,8 @@ public sealed class FAProgressRingAnimatedVisual : Control
 
     private CustomCompHandler _handler;
     private CompositionCustomVisual _sfc;
+    private bool ringActive = true;
+    private bool attached;
 
     private enum HandlerMessageType
     {
@@ -166,6 +183,13 @@ public sealed class FAProgressRingAnimatedVisual : Control
             if (!_active)
                 return;
 
+            _renderedSinceUpdate = true;
+            if (_paused)
+            {
+                _paused = false;
+                RegisterForNextAnimationFrameUpdate();
+            }
+
             var feat = drawingContext.TryGetFeature<ISkiaSharpApiLeaseFeature>();
             using var lease = feat.Lease();
 
@@ -178,8 +202,7 @@ public sealed class FAProgressRingAnimatedVisual : Control
             if (needsOpacityLayer)
             {
                 _layerPaint.Color = SKColors.White.WithAlpha((byte)(255 * opacity));
-                // Save the current canvas state and create a new layer
-                dc.SaveLayer(_layerPaint);
+                dc.SaveLayer(_layerBounds, _layerPaint);
             }
 
             if (_background.HasValue)
@@ -200,6 +223,13 @@ public sealed class FAProgressRingAnimatedVisual : Control
 
         public override void OnAnimationFrameUpdate()
         {
+            if (!_renderedSinceUpdate)
+            {
+                _paused = true;
+                return;
+            }
+
+            _renderedSinceUpdate = false;
             Invalidate();
             Update();
 
@@ -319,7 +349,7 @@ public sealed class FAProgressRingAnimatedVisual : Control
                                 // Increasing, animate to new value
                                 _value = next;
                                 _isAnimatingToValue = true;
-                                RegisterForNextAnimationFrameUpdate();
+                                StartAnimating();
                                 return;
                             }
                         }
@@ -329,7 +359,7 @@ public sealed class FAProgressRingAnimatedVisual : Control
                         _active = (bool)hm.Data;
                         if (_active && _indeterminate)
                         {
-                            RegisterForNextAnimationFrameUpdate();
+                            StartAnimating();
                             return;
                         }
                         else
@@ -342,7 +372,7 @@ public sealed class FAProgressRingAnimatedVisual : Control
                         _indeterminate = (bool)hm.Data;
                         if (_indeterminate && _active)
                         {
-                            RegisterForNextAnimationFrameUpdate();
+                            StartAnimating();
                             return;
                         }
                         else
@@ -383,12 +413,22 @@ public sealed class FAProgressRingAnimatedVisual : Control
             }
         }
 
+        private void StartAnimating()
+        {
+            _renderedSinceUpdate = true;
+            _paused = false;
+            RegisterForNextAnimationFrameUpdate();
+        }
+
+        private bool _renderedSinceUpdate = true;
+        private bool _paused;
         private TimeSpan? _lastTime;
         private float _duration = 2;
         private readonly SKPaint _paint;
         private readonly SKPath _path;
         private readonly SKPaint _layerPaint;
         private readonly SKRect _visualBounds = new SKRect(10, 10, 70, 70);
+        private readonly SKRect _layerBounds = new SKRect(0, 0, 80, 80);
 
         private SKColor? _background;
         private SKColor _foreground;
