@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:ui="using:FluentAvalonia.UI.Controls"
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
+                    xmlns:icn="clr-namespace:LucideAvalonia.Enum;assembly=LucideAvalonia"
                     xmlns:aconv="using:Avalonia.Controls.Converters"
                     x:CompileBindings="True">
     <Design.PreviewWith>
@@ -26,7 +27,6 @@
     -->
     <x:Double x:Key="ScrollBarThumbStrokeThickness">1</x:Double>
     <!-- Upped this from 8-12, Fluent icons are smaller than MDL2 -->
-    <x:Double x:Key="ScrollBarButtonArrowIconFontSize">16</x:Double>
 
     <CornerRadius x:Key="ScrollBarCornerRadius">3</CornerRadius>
     <!-- WinUI uses a converter that multiplies 'ScrollBarCornerRadius' by 2, but this is easier-->
@@ -105,20 +105,21 @@
                         BorderBrush="{DynamicResource ScrollBarButtonBorderBrush}"
                         CornerRadius="{DynamicResource ScrollBarCornerRadius}"
                         Padding="-1">
-                    <ui:FAFontIcon FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                 Name="ArrowGlyph"
-                                 FontSize="{DynamicResource ScrollBarButtonArrowIconFontSize}"
-                                 Foreground="{DynamicResource ScrollBarButtonArrowForeground}"
-                                 Glyph="{TemplateBinding Content}"
-                                 RenderTransform="none"
-                                 RenderTransformOrigin="50%,50%">
-                        <ui:FAFontIcon.Transitions>
+                    <ic:Lucide Name="ArrowGlyph"
+                               Width="10"
+                               Height="10"
+                               Foreground="{DynamicResource ScrollBarButtonArrowForeground}"
+                               StrokeBrush="{Binding $self.Foreground}"
+                               Icon="{TemplateBinding Content}"
+                               RenderTransform="none"
+                               RenderTransformOrigin="50%,50%">
+                        <ic:Lucide.Transitions>
                             <Transitions>
                                 <TransformOperationsTransition Duration="00:00:00.016"
                                                                Property="RenderTransform" />
                             </Transitions>
-                        </ui:FAFontIcon.Transitions>
-                    </ui:FAFontIcon>
+                        </ic:Lucide.Transitions>
+                    </ic:Lucide>
                 </Border>
             </ControlTemplate>
         </Setter>
@@ -129,14 +130,14 @@
             </Transitions>
         </Setter>
 
-        <Style Selector="^:pointerover /template/ ui|FAFontIcon">
+        <Style Selector="^:pointerover /template/ ic|Lucide">
             <Setter Property="Foreground" Value="{DynamicResource ScrollBarButtonArrowForegroundPointerOver}" />
         </Style>
-        <Style Selector="^:pressed /template/ ui|FAFontIcon">
+        <Style Selector="^:pressed /template/ ic|Lucide">
             <Setter Property="RenderTransform" Value="scale(0.875)" />
             <Setter Property="Foreground" Value="{DynamicResource ScrollBarButtonArrowForegroundPressed}" />
         </Style>
-        <Style Selector="^:disabled /template/ ui|FAFontIcon">
+        <Style Selector="^:disabled /template/ ic|Lucide">
             <Setter Property="Foreground" Value="{DynamicResource ScrollBarButtonArrowForegroundDisabled}" />
         </Style>
     </ControlTheme>
@@ -182,7 +183,7 @@
                                               Focusable="False"
                                               MinWidth="{DynamicResource ScrollBarSize}"
                                               Height="{DynamicResource ScrollBarSize}"
-                                              Content="&#xEDDB;"
+                                              Content="{x:Static icn:LucideIconNames.ChevronUp}"
                                               Interval="50"
                                               AutomationProperties.Name="Line up"/>
 
@@ -230,7 +231,7 @@
                                               Height="{DynamicResource ScrollBarSize}"
                                               Interval="50"
                                               Opacity="0"
-                                              Content="&#xEDDC;"
+                                              Content="{x:Static icn:LucideIconNames.ChevronDown}"
                                               AutomationProperties.Name="Line down"/>
 
                             </Grid>
@@ -278,7 +279,7 @@
                                               Focusable="False"
                                               MinHeight="{DynamicResource ScrollBarSize}"
                                               Width="{DynamicResource ScrollBarSize}"
-                                              Content="&#xEDD9;"
+                                              Content="{x:Static icn:LucideIconNames.ChevronLeft}"
                                               Interval="50"
                                               AutomationProperties.Name="Column left"/>
 
@@ -324,7 +325,7 @@
                                               Height="{DynamicResource ScrollBarSize}"
                                               Interval="50"
                                               Opacity="0"
-                                              Content="&#xEDDA;"
+                                              Content="{x:Static icn:LucideIconNames.ChevronRight}"
                                               AutomationProperties.Name="Column right"/>
 
                             </Grid>

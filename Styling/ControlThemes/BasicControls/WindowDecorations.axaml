@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:ui="using:FluentAvalonia.UI.Controls">
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
+                    xmlns:icn="clr-namespace:LucideAvalonia.Enum;assembly=LucideAvalonia">
 
     <ControlTheme x:Key="FluentDrawnCaptionButton" TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource CaptionButtonBackground}" />
@@ -8,7 +9,6 @@
         <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForeground}"/>
         <Setter Property="Width" Value="46"/>
         <Setter Property="VerticalAlignment" Value="Stretch"/>
-        <Setter Property="FontFamily" Value="{StaticResource SymbolThemeFontFamily}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="IsTabStop" Value="False" />
@@ -17,9 +17,11 @@
             <ControlTemplate>
                 <Border Background="{TemplateBinding Background}">
                     <Viewbox Width="{TemplateBinding FontSize}" Height="{TemplateBinding FontSize}">
-                        <ui:FAFontIcon Name="ButtonIcon"
-                                       FontFamily="{TemplateBinding FontFamily}"
-                                       Glyph="{TemplateBinding Content}" />
+                        <ic:Lucide Name="ButtonIcon"
+                                   Width="24"
+                                   Height="24"
+                                   StrokeBrush="{Binding $self.Foreground}"
+                                   Icon="{TemplateBinding Content}" />
                     </Viewbox>
                 </Border>
             </ControlTemplate>
@@ -30,7 +32,7 @@
             <Style Selector="^ /template/ Border">
                 <Setter Property="Background" Value="{DynamicResource CaptionButtonBackgroundInactive}" />
             </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#ButtonIcon">
+            <Style Selector="^ /template/ ic|Lucide#ButtonIcon">
                 <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForegroundInactive}" />
             </Style>
         </Style>
@@ -39,7 +41,7 @@
             <Style Selector="^ /template/ Border">
                 <Setter Property="Background" Value="{DynamicResource CaptionButtonBackgroundPointerOver}" />
             </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#ButtonIcon">
+            <Style Selector="^ /template/ ic|Lucide#ButtonIcon">
                 <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForegroundPointerOver}" />
             </Style>
         </Style>
@@ -48,7 +50,7 @@
             <Style Selector="^ /template/ Border">
                 <Setter Property="Background" Value="{DynamicResource CaptionButtonBackgroundPressed}" />
             </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#ButtonIcon">
+            <Style Selector="^ /template/ ic|Lucide#ButtonIcon">
                 <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForegroundPressed}" />
             </Style>
         </Style>
@@ -57,13 +59,13 @@
             <Style Selector="^:pointerover /template/ Border">
                 <Setter Property="Background" Value="#e81123" />
             </Style>
-            <Style Selector="^:pointerover /template/ ui|FAFontIcon">
+            <Style Selector="^:pointerover /template/ ic|Lucide">
                 <Setter Property="Foreground" Value="White" />
             </Style>
             <Style Selector="^:pressed /template/ Border">
                 <Setter Property="Background" Value="#f1707a" />
             </Style>
-            <Style Selector="^:pressed /template/ ui|FAFontIcon">
+            <Style Selector="^:pressed /template/ ic|Lucide">
                 <Setter Property="Foreground" Value="White" />
             </Style>
         </Style>
@@ -118,21 +120,21 @@
                                 <Button Name="PART_FullScreenButton"
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="FullScreenButton"
-                                        Content="&#xE740;"
+                                        Content="{x:Static icn:LucideIconNames.Maximize}"
                                         Classes="CaptionButton"
                                         Classes.inactive="{Binding !$parent[Window].IsActive}"/>
                                 
                                 <Button Name="PART_MinimizeButton"
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="MinimizeButton"
-                                        Content="&#xE738;"                                        
+                                        Content="{x:Static icn:LucideIconNames.Minus}"                                        
                                         Classes="CaptionButton"
                                         Classes.inactive="{Binding !$parent[Window].IsActive}"/>
                                 
                                 <Button Name="PART_MaximizeButton"
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="MaximizeButton"
-                                        Content="&#xE739;"
+                                        Content="{x:Static icn:LucideIconNames.Square}"
                                         Classes="CaptionButton"
                                         Classes.inactive="{Binding !$parent[Window].IsActive}" />
                                                                 
@@ -141,7 +143,7 @@
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="CloseButton"
                                         FontSize="16"
-                                        Content="&#xE711;"
+                                        Content="{x:Static icn:LucideIconNames.X}"
                                         Classes.inactive="{Binding !$parent[Window].IsActive}"/>
                             </StackPanel>
                         </Panel>
@@ -163,14 +165,14 @@
                                 <Button Name="PART_PopoverFullScreenButton"
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="FullScreenButton"
-                                        Content="&#xE73F;"
+                                        Content="{x:Static icn:LucideIconNames.Minimize}"
                                         Classes="CaptionButton"
                                         Classes.inactive="{Binding !$parent[Window].IsActive}"/>
                                 <Button Name="PART_PopoverCloseButton"
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="CloseButton"
                                         FontSize="16"
-                                        Content="&#xE711;"
+                                        Content="{x:Static icn:LucideIconNames.X}"
                                         Classes="Close CaptionButton"
                                         Classes.inactive="{Binding !$parent[Window].IsActive}"/>
                             </StackPanel>

@@ -4,7 +4,6 @@ namespace FluentAvalonia.Core;
 // a bunch of duplicate strings everywhere
 public static class FASharedPseudoclasses
 {
-    public const string s_pcIcon = ":icon";
     public const string s_pcHidden = ":hidden";
 
     public const string s_cAccent = "accent";

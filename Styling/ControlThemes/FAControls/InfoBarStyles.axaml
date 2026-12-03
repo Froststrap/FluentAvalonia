@@ -1,5 +1,6 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                     xmlns:uip="clr-namespace:FluentAvalonia.UI.Controls.Primitives;assembly=FluentAvalonia"
                     x:CompileBindings="True">
@@ -19,11 +20,7 @@
                 <ui:FAInfoBar IsOpen="True" Title="Title" Message="Message" Severity="Success" />
 
                 <ui:FAInfoBar IsOpen="True" Title="Title" Background="DarkSlateBlue" Message="Message" Severity="Success" Foreground="Red" />
-
-                <ui:FAInfoBar IsOpen="True" Title="Custom Icon" Message="akls;df">
-                    <ui:FAInfoBar.IconSource>
-                        <ui:FASymbolIconSource Symbol="Add" />
-                    </ui:FAInfoBar.IconSource>
+                <ui:FAInfoBar IsOpen="True" Title="Action" Message="akls;df">
                 </ui:FAInfoBar>
 
                 <ui:FAInfoBar IsOpen="True" Title="Title" Message="Action Button">
@@ -49,26 +46,8 @@
     <x:Double x:Key="InfoBarCloseButtonGlyphSize">16</x:Double>
     <!-- This negative margin makes the link visually line up with the title/message -->
     <Thickness x:Key="InfoBarHyperlinkButtonMargin">-12,0,0,0</Thickness>
-    <!-- Glyph code points updated for FluentIcons
-    In doing so, the background glyph also updates to work with icons in FluentIcons
-    which don't match Segoe MDL2 Assets
-
-    We also have to set them in code b/c setting them in style handlers like WinUI
-    does wasn't working. The style was applying (per DevTools) but the Text was showing
-    as null. I suspect this is because Text on TextBlock is a DirectProperty and is
-    probably just not playing nice with the styling system???
-    -->
-    <!--<x:String x:Key="InfoBarInformationalBackgroundGlyph">&#xF4AC;</x:String>-->
-    <!--<x:String x:Key="InfoBarErrorBackgroundGlyph">&#xF3F1;</x:String>-->
-    <!--<x:String x:Key="InfoBarWarningBackgroundGlyph">&#xF882;</x:String>-->
-    <!--<x:String x:Key="InfoBarSuccessBackgroundGlyph">&#xF29A;</x:String>-->
-
-    <!--<x:String x:Key="InfoBarInformationalIconGlyph">&#xF4A5;</x:String>-->
-    <!--<x:String x:Key="InfoBarErrorIconGlyph">&#xF3F2;</x:String>-->
-    <!--<x:String x:Key="InfoBarWarningIconGlyph">&#xF86A;</x:String>-->
-    <!--<x:String x:Key="InfoBarSuccessIconGlyph">&#xF29A;</x:String>-->
     <Thickness x:Key="InfoBarContentRootPadding">16,0,0,0</Thickness>
-    <Thickness x:Key="InfoBarIconMargin">0,16</Thickness>
+    <Thickness x:Key="InfoBarIconMargin">0,16,12,16</Thickness>
     <x:Double x:Key="InfoBarIconFontSize">16</x:Double>
     <Thickness x:Key="InfoBarPanelMargin">0,0,16,0</Thickness>
     <Thickness x:Key="InfoBarPanelHorizontalOrientationPadding">0,0,0,0</Thickness>
@@ -79,7 +58,6 @@
     <Thickness x:Key="InfoBarMessageVerticalOrientationMargin">0,4,0,0</Thickness>
     <Thickness x:Key="InfoBarActionHorizontalOrientationMargin">16,8,0,0</Thickness>
     <Thickness x:Key="InfoBarActionVerticalOrientationMargin">0,12,0,0</Thickness>
-    <ui:FASymbol x:Key="InfoBarCloseButtonSymbol">Dismiss</ui:FASymbol>
 
 
     <ControlTheme x:Key="InfoBarCloseButtonStyle"
@@ -123,28 +101,13 @@
                               ColumnDefinitions="Auto,*,Auto"
                               RowDefinitions="Auto,Auto">
 
-                            <Panel Name="StandardIconArea"
-                                   IsVisible="False">
-                                <Ellipse Name="IconBackground"
-                                         Width="16" Height="16"
-                                         VerticalAlignment="Center"
-                                         Margin="{StaticResource InfoBarIconMargin}"/>
-
-                                <ui:FAFontIcon VerticalAlignment="Center"
-                                               FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                               Name="StandardIcon"
-                                               Margin="{DynamicResource InfoBarIconMargin}"/>
-                            </Panel>
-
-                            <Viewbox Name="UserIconBox"
-                                     IsVisible="False"
-                                     Grid.Column="0"
-                                     VerticalAlignment="Top"
-                                     MaxWidth="{DynamicResource InfoBarIconFontSize}"
-                                     MaxHeight="{DynamicResource InfoBarIconFontSize}"
-                                     Margin="{DynamicResource InfoBarIconMargin}">
-                                <ui:FAIconSourceElement IconSource="{TemplateBinding IconSource}" />
-                            </Viewbox>
+                            <ic:Lucide Name="StandardIcon"
+                                       IsVisible="False"
+                                       Width="{StaticResource InfoBarIconFontSize}"
+                                       Height="{StaticResource InfoBarIconFontSize}"
+                                       VerticalAlignment="Center"
+                                       Margin="{StaticResource InfoBarIconMargin}"
+                                       StrokeBrush="{Binding $self.Foreground}" />
 
                             <WrapPanel Grid.Column="1"
                                    Margin="0,8"
@@ -153,6 +116,8 @@
                                 <TextBlock Name="Title"
                                            Foreground="{DynamicResource InfoBarTitleForeground}"
                                            Text="{TemplateBinding Title}"
+                                           IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                           Margin="0,0,12,0"
                                            TextWrapping="Wrap"
                                            VerticalAlignment="Center"
                                            FontWeight="{StaticResource InfoBarTitleFontWeight}"
@@ -161,7 +126,6 @@
                                 <TextBlock x:Name="Message"
                                            Foreground="{DynamicResource InfoBarMessageForeground}"
                                            Text="{TemplateBinding Message}"
-                                           Margin="12,0,0,0"
                                            TextWrapping="Wrap"
                                            VerticalAlignment="Center"
                                            FontWeight="{StaticResource InfoBarMessageFontWeight}"
@@ -200,7 +164,7 @@
                                          Height="{StaticResource InfoBarCloseButtonGlyphSize}"
                                          HorizontalAlignment="Center"
                                          VerticalAlignment="Center">
-                                    <ui:FASymbolIcon Symbol="{StaticResource InfoBarCloseButtonSymbol}" />
+                                    <ic:Lucide Icon="X" Width="16" Height="16" StrokeBrush="{Binding $self.Foreground}" />
                                 </Viewbox>
                             </Button>
                         </Grid>
@@ -213,13 +177,9 @@
             <Style Selector="^ /template/ Border#ContentRoot">
                 <Setter Property="Background" Value="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#IconBackground">
-                <Setter Property="Fill" Value="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
-            </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#StandardIcon">
-                <Setter Property="Glyph" Value="&#x0069;" />
-                <Setter Property="FontSize" Value="10" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconForeground}" />
+            <Style Selector="^ /template/ ic|Lucide#StandardIcon">
+                <Setter Property="Icon" Value="Info" />
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
             </Style>
         </Style>
 
@@ -227,14 +187,9 @@
             <Style Selector="^ /template/ Border#ContentRoot">
                 <Setter Property="Background" Value="{DynamicResource InfoBarErrorSeverityBackgroundBrush}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#IconBackground">
-                <Setter Property="Fill" Value="{DynamicResource InfoBarErrorSeverityIconBackground}" />
-            </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#StandardIcon">
-                <Setter Property="Glyph" Value="&#xE10A;" />
-                <Setter Property="FontSize" Value="10" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconForeground}" />
-                <Setter Property="Margin" Value="0,19,14,0" />
+            <Style Selector="^ /template/ ic|Lucide#StandardIcon">
+                <Setter Property="Icon" Value="CircleX" />
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarErrorSeverityIconBackground}" />
             </Style>
         </Style>
 
@@ -242,13 +197,9 @@
             <Style Selector="^ /template/ Border#ContentRoot">
                 <Setter Property="Background" Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#IconBackground">
-                <Setter Property="Fill" Value="{DynamicResource InfoBarWarningSeverityIconBackground}" />
-            </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#StandardIcon">
-                <Setter Property="Glyph" Value="&#x0021;" />
-                <Setter Property="FontSize" Value="10" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconForeground}" />
+            <Style Selector="^ /template/ ic|Lucide#StandardIcon">
+                <Setter Property="Icon" Value="TriangleAlert" />
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarWarningSeverityIconBackground}" />
             </Style>
         </Style>
 
@@ -256,34 +207,15 @@
             <Style Selector="^ /template/ Border#ContentRoot">
                 <Setter Property="Background" Value="{DynamicResource InfoBarSuccessSeverityBackgroundBrush}" />
             </Style>
-            <Style Selector="^ /template/ Ellipse#IconBackground">
-                <Setter Property="Fill" Value="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
-            </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#StandardIcon">
-                <Setter Property="Glyph" Value="&#xE10B;" />
-                <Setter Property="FontSize" Value="10" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconForeground}" />
-                <Setter Property="Margin" Value="0,19,14,0" />
+            <Style Selector="^ /template/ ic|Lucide#StandardIcon">
+                <Setter Property="Icon" Value="CircleCheck" />
+                <Setter Property="Foreground" Value="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
             </Style>
         </Style>
 
 
-        <Style Selector="^:standardIcon">
-            <Style Selector="^ /template/ Panel#StandardIconArea">
-                <Setter Property="IsVisible" Value="True" />
-            </Style>
-            <Style Selector="^ /template/ Viewbox#UserIconBox">
-                <Setter Property="IsVisible" Value="False" />
-            </Style>
-        </Style>
-
-        <Style Selector="^:icon">
-            <Style Selector="^ /template/ Panel#StandardIconArea">
-                <Setter Property="IsVisible" Value="False" />
-            </Style>
-            <Style Selector="^ /template/ Viewbox#UserIconBox">
-                <Setter Property="IsVisible" Value="True" />
-            </Style>
+        <Style Selector="^:standardIcon /template/ ic|Lucide#StandardIcon">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
 
         <!-- CloseButton, visible is default -->

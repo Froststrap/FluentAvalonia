@@ -15,10 +15,10 @@ namespace FluentAvalonia.UI.Controls;
 /// </summary>
 [PseudoClasses(FASharedPseudoclasses.s_pcHidden, s_pcCloseHidden)]
 [PseudoClasses(s_pcSuccess, s_pcWarning, s_pcError, s_pcInformational)]
-[PseudoClasses(FASharedPseudoclasses.s_pcIcon, s_pcStandardIcon)]
+[PseudoClasses(s_pcStandardIcon)]
 [PseudoClasses(s_pcForegroundSet, s_pcNoBannerContent)]
 [TemplatePart(s_tpCloseButton, typeof(Button))]
-[TemplatePart(s_tpStandardIcon, typeof(FAFontIcon))]
+[TemplatePart(s_tpStandardIcon, typeof(Control))]
 public partial class FAInfoBar : ContentControl
 {
     /// <summary>
@@ -44,12 +44,6 @@ public partial class FAInfoBar : ContentControl
     /// </summary>
     public static readonly StyledProperty<FAInfoBarSeverity> SeverityProperty =
         AvaloniaProperty.Register<FAInfoBar, FAInfoBarSeverity>(nameof(Severity));
-
-    /// <summary>
-    /// Defines the <see cref="IconSource"/> property
-    /// </summary>
-    public static readonly StyledProperty<FAIconSource> IconSourceProperty =
-        AvaloniaProperty.Register<FAInfoBar, FAIconSource>(nameof(IconSource));
 
     /// <summary>
     /// Defines the <see cref="IsIconVisible"/> property
@@ -85,7 +79,7 @@ public partial class FAInfoBar : ContentControl
     /// Defines the <see cref="CloseButtonTheme"/> property
     /// </summary>
     public static readonly StyledProperty<ControlTheme> CloseButtonThemeProperty =
-        AvaloniaProperty.Register<FAInfoBadge, ControlTheme>(nameof(CloseButtonTheme));
+        AvaloniaProperty.Register<FAInfoBar, ControlTheme>(nameof(CloseButtonTheme));
 
     /// <summary>
     /// Gets or sets a value that indicates whether the InfoBar is open.
@@ -122,15 +116,6 @@ public partial class FAInfoBar : ContentControl
     {
         get => GetValue(SeverityProperty);
         set => SetValue(SeverityProperty, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the graphic content to appear alongside the title and message in the InfoBar.
-    /// </summary>
-    public FAIconSource IconSource
-    {
-        get => GetValue(IconSourceProperty);
-        set => SetValue(IconSourceProperty, value);
     }
 
     /// <summary>

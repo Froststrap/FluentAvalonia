@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     x:CompileBindings="True">
     <Design.PreviewWith>
         <Border Padding="50">
@@ -150,18 +150,18 @@
 
 
 
-                        <ui:FAFontIcon Name="DropDownGlyph"
-                                       Foreground="{DynamicResource ComboBoxDropDownGlyphForeground}"
-                                       MinHeight="{DynamicResource ComboBoxMinHeight}"
-                                       Grid.Row="1"
-                                       Grid.Column="1"
-                                       IsHitTestVisible="False"
-                                       Margin="0 0 14 0"
-                                       FontFamily="{DynamicResource SymbolThemeFontFamily}"
-                                       FontSize="12"
-                                       Glyph="&#xE70D;"
-                                       HorizontalAlignment="Right"
-                                       VerticalAlignment="Center" />
+                        <ic:Lucide Name="DropDownGlyph"
+                                   Icon="ChevronDown"
+                                   Width="12"
+                                   Height="12"
+                                   Foreground="{DynamicResource ComboBoxDropDownGlyphForeground}"
+                                   StrokeBrush="{Binding $self.Foreground}"
+                                   Grid.Row="1"
+                                   Grid.Column="1"
+                                   IsHitTestVisible="False"
+                                   Margin="0 0 14 0"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center" />
 
                         <Popup Name="PART_Popup"
                                WindowManagerAddShadowHint="False"
@@ -228,7 +228,7 @@
                 <Setter Property="Background" Value="{DynamicResource ComboBoxBackgroundDisabled}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrushDisabled}" />
             </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#DropDownGlyph">
+            <Style Selector="^ /template/ ic|Lucide#DropDownGlyph">
                 <Setter Property="Foreground" Value="{DynamicResource ComboBoxDropDownGlyphForegroundDisabled}" />
             </Style>
         </Style>
@@ -243,7 +243,7 @@
             <Style Selector="^ /template/ TextBlock#PlaceholderTextBlock">
                 <Setter Property="Foreground" Value="{DynamicResource ComboBoxPlaceHolderForegroundFocused}" />
             </Style>
-            <Style Selector="^ /template/ ui|FAFontIcon#DropDownGlyph">
+            <Style Selector="^ /template/ ic|Lucide#DropDownGlyph">
                 <Setter Property="Foreground" Value="{DynamicResource ComboBoxDropDownGlyphForegroundFocused}" />
             </Style>
         </Style>

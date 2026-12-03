@@ -1,11 +1,11 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="using:Avalonia.Controls"
                     xmlns:converters="using:Avalonia.Controls.Converters"
                     xmlns:primitives="using:Avalonia.Controls.Primitives"
                     xmlns:pc="clr-namespace:Avalonia.Controls.Primitives.Converters;assembly=Avalonia.Controls.ColorPicker"
                     xmlns:globalization="clr-namespace:System.Globalization;assembly=mscorlib"
-                    xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     x:CompileBindings="True">
 
   <pc:ContrastBrushConverter x:Key="ContrastBrushConverter" />
@@ -275,10 +275,11 @@
                      IsVisible="{TemplateBinding IsColorSpectrumVisible}">
               <TabItem.Header>
                 <Border Height="{DynamicResource ColorViewTabStripHeight}">
-                  <ui:FAFontIcon UseLayoutRounding="False"
-                               IsHitTestVisible="False"
-                               FontFamily="{DynamicResource SymbolThemeFontFamily}"
-                               Glyph="&#xE76D;" />
+                  <ic:Lucide Icon="Rainbow"
+                             Width="16"
+                             Height="16"
+                             IsHitTestVisible="False"
+                             StrokeBrush="{Binding $self.Foreground}" />
                 </Border>
               </TabItem.Header>
               <Grid RowDefinitions="*"
@@ -341,10 +342,11 @@
                      IsVisible="{TemplateBinding IsColorPaletteVisible}">
               <TabItem.Header>
                 <Border Height="{DynamicResource ColorViewTabStripHeight}">
-                  <ui:FAFontIcon UseLayoutRounding="False"
-                               IsHitTestVisible="False"
-                               FontFamily="{DynamicResource SymbolThemeFontFamily}"
-                               Glyph="&#xE790;" />
+                  <ic:Lucide Icon="Palette"
+                             Width="16"
+                             Height="16"
+                             IsHitTestVisible="False"
+                             StrokeBrush="{Binding $self.Foreground}" />
                 </Border>
               </TabItem.Header>
               <ListBox Theme="{StaticResource ColorViewPaletteListBoxTheme}"
@@ -377,10 +379,11 @@
                      IsVisible="{TemplateBinding IsColorComponentsVisible}">
               <TabItem.Header>
                 <Border Height="{DynamicResource ColorViewTabStripHeight}">
-                  <ui:FAFontIcon UseLayoutRounding="False"
-                               IsHitTestVisible="False"
-                               FontFamily="{DynamicResource SymbolThemeFontFamily}"
-                               Glyph="&#xE9E9;" />
+                  <ic:Lucide Icon="SlidersHorizontal"
+                             Width="16"
+                             Height="16"
+                             IsHitTestVisible="False"
+                             StrokeBrush="{Binding $self.Foreground}" />
                 </Border>
               </TabItem.Header>
               <Grid ColumnDefinitions="Auto,Auto,*"

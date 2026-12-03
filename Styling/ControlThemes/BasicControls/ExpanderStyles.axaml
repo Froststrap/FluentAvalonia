@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:ui="using:FluentAvalonia.UI.Controls"
                     x:CompileBindings="True">
     <Design.PreviewWith>
@@ -32,10 +33,6 @@
     <!-- Header -->
     <Thickness x:Key="ExpanderHeaderPadding">16,0,0,0</Thickness>
     <Thickness x:Key="ExpanderChevronMargin">20,0,8,0</Thickness>
-    <x:String x:Key="ExpanderChevronUpGlyph">&#xE70E;</x:String>
-    <x:String x:Key="ExpanderChevronDownGlyph">&#xE70D;</x:String>
-    <x:String x:Key="ExpanderChevronLeftGlyph">&#xE76B;</x:String>
-    <x:String x:Key="ExpanderChevronRightGlyph">&#xE76C;</x:String>
     <x:Double x:Key="ExpanderChevronButtonSize">32</x:Double>
 
     <!-- Content -->
@@ -90,19 +87,20 @@
                                 BorderThickness="{DynamicResource ExpanderChevronBorderThickness}"
                                 Background="{DynamicResource ExpanderChevronBackground}">
 
-                            <TextBlock Name="ExpandCollapseChevron"
-                                       FontFamily="{DynamicResource SymbolThemeFontFamily}"
-                                       FontSize="15"
+                            <ic:Lucide Name="ExpandCollapseChevron"
+                                       Width="12"
+                                       Height="12"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        Foreground="{DynamicResource ExpanderChevronForeground}"
+                                       StrokeBrush="{Binding $self.Foreground}"
                                        RenderTransform="none">
-                                <TextBlock.Transitions>
+                                <ic:Lucide.Transitions>
                                     <Transitions>
                                         <TransformOperationsTransition Duration="00:00:00.167" Property="RenderTransform" />
                                     </Transitions>
-                                </TextBlock.Transitions>
-                            </TextBlock>
+                                </ic:Lucide.Transitions>
+                            </ic:Lucide>
                         </Border>
                     </Grid>
                 </Border>
@@ -120,7 +118,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource ExpanderChevronBorderPointerOverBrush}" />
                 <Setter Property="Background" Value="{DynamicResource ExpanderChevronPointerOverBackground}" />
             </Style>
-            <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
+            <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
                 <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPointerOverForeground}" />
             </Style>
         </Style>
@@ -136,7 +134,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource ExpanderChevronBorderPressedBrush}" />
                 <Setter Property="Background" Value="{DynamicResource ExpanderChevronPressedBackground}" />
             </Style>
-            <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
+            <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
                 <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPressedForeground}" />
             </Style>
         </Style>
@@ -152,12 +150,12 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource ExpanderDisabledBorderBrush}" />
                 <Setter Property="Background" Value="{DynamicResource ExpanderChevronBackground}" />
             </Style>
-            <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
+            <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
                 <Setter Property="Foreground" Value="{DynamicResource ExpanderHeaderDisabledForeground}" />
             </Style>
         </Style>
 
-        <Style Selector="^[Tag=expanded] /template/ TextBlock#ExpandCollapseChevron">
+        <Style Selector="^[Tag=expanded] /template/ ic|Lucide#ExpandCollapseChevron">
             <Setter Property="RenderTransform" Value="rotate(180deg)" />
         </Style>
 
@@ -172,7 +170,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource ExpanderChevronBorderBrush}" />
                 <Setter Property="Background" Value="{DynamicResource ExpanderChevronBackground}" />
             </Style>
-            <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
+            <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
                 <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronForeground}" />
             </Style>
 
@@ -187,7 +185,7 @@
                     <Setter Property="BorderBrush" Value="{DynamicResource ExpanderChevronBorderPointerOverBrush}" />
                     <Setter Property="Background" Value="{DynamicResource ExpanderChevronPointerOverBackground}" />
                 </Style>
-                <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
+                <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
                     <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPointerOverForeground}" />
                 </Style>
             </Style>
@@ -203,7 +201,7 @@
                     <Setter Property="BorderBrush" Value="{DynamicResource ExpanderChevronBorderPressedBrush}" />
                     <Setter Property="Background" Value="{DynamicResource ExpanderChevronPressedBackground}" />
                 </Style>
-                <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
+                <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
                     <Setter Property="Foreground" Value="{DynamicResource ExpanderChevronPressedForeground}" />
                 </Style>
             </Style>
@@ -219,7 +217,7 @@
                     <Setter Property="BorderBrush" Value="{DynamicResource ExpanderDisabledBorderBrush}" />
                     <Setter Property="Background" Value="{DynamicResource ExpanderChevronBackground}" />
                 </Style>
-                <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
+                <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
                     <Setter Property="Foreground" Value="{DynamicResource ExpanderDisabledForeground}" />
                 </Style>
             </Style>
@@ -227,26 +225,26 @@
     </ControlTheme>
 
     <ControlTheme x:Key="ExpanderToggleButtonUpTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
-        <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
-            <Setter Property="Text" Value="{StaticResource ExpanderChevronUpGlyph}" />
+        <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
+            <Setter Property="Icon" Value="ChevronUp" />
         </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="ExpanderToggleButtonDownTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
-        <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
-            <Setter Property="Text" Value="{StaticResource ExpanderChevronDownGlyph}" />
+        <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
+            <Setter Property="Icon" Value="ChevronDown" />
         </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="ExpanderToggleButtonLeftTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
-        <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
-            <Setter Property="Text" Value="{StaticResource ExpanderChevronLeftGlyph}" />
+        <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
+            <Setter Property="Icon" Value="ChevronLeft" />
         </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="ExpanderToggleButtonRightTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
-        <Style Selector="^ /template/ TextBlock#ExpandCollapseChevron">
-            <Setter Property="Text" Value="{StaticResource ExpanderChevronRightGlyph}" />
+        <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
+            <Setter Property="Icon" Value="ChevronRight" />
         </Style>
     </ControlTheme>
 

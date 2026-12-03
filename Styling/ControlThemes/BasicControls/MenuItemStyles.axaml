@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:ui="using:FluentAvalonia.UI.Controls"
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:sys="clr-namespace:System;assembly=netstandard"
                     x:CompileBindings="True">
 
@@ -133,14 +133,15 @@
                                        HorizontalAlignment="Right"
                                        VerticalAlignment="Center" />
                             
-                            <ui:FASymbolIcon Name="PART_ChevronPath"
-                                           Height="16"
-                                           Symbol="ChevronRight"
-                                           Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
-                                           VerticalAlignment="Center"
-                                           Grid.Column="4"
-                                           FontSize="18"
-                                           Foreground="{DynamicResource MenuFlyoutSubItemChevron}"/>
+                            <ic:Lucide Name="PART_ChevronPath"
+                                       Icon="ChevronRight"
+                                       Width="12"
+                                       Height="12"
+                                       Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
+                                       VerticalAlignment="Center"
+                                       Grid.Column="4"
+                                       Foreground="{DynamicResource MenuFlyoutSubItemChevron}"
+                                       StrokeBrush="{Binding $self.Foreground}" />
                         </Grid>
                     </Border>
                     
@@ -185,7 +186,7 @@
             <Style Selector="^ /template/ TextBlock#PART_InputGestureText">
                 <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForegroundPointerOver}" />
             </Style>
-            <Style Selector="^ /template/ ui|FASymbolIcon#PART_ChevronPath">
+            <Style Selector="^ /template/ ic|Lucide#PART_ChevronPath">
                 <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronPointerOver}" />
             </Style>
         </Style>
@@ -199,7 +200,7 @@
             <Style Selector="^ TextBlock#PART_InputGestureText">
                 <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForegroundPressed}" />
             </Style>
-            <Style Selector="^ ui|FASymbolIcon#PART_ChevronPath">
+            <Style Selector="^ ic|Lucide#PART_ChevronPath">
                 <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronPressed}" />
             </Style>
         </Style>
@@ -215,16 +216,16 @@
             <Style Selector="^ /template/ TextBlock#PART_InputGestureText">
                 <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForegroundDisabled}" />
             </Style>
-            <Style Selector="^ /template/ ui|FASymbolIcon#PART_ChevronPath">
+            <Style Selector="^ /template/ ic|Lucide#PART_ChevronPath">
                 <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronDisabled}" />
             </Style>
         </Style>
         
-        <Style Selector="^:open /template/ ui|FASymbolIcon#PART_ChevronPath">
+        <Style Selector="^:open /template/ ic|Lucide#PART_ChevronPath">
             <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronSubMenuOpened}" />
         </Style>
 
-        <Style Selector="^:empty /template/ ui|FASymbolIcon#PART_ChevronPath">
+        <Style Selector="^:empty /template/ ic|Lucide#PART_ChevronPath">
             <Setter Property="IsVisible" Value="False" />
         </Style>
 
@@ -240,7 +241,7 @@
             <Setter Property="IsVisible" Value="True" />
             <Setter Property="Content">
                 <Template>
-                    <ui:FASymbolIcon Symbol="Checkmark" />
+                    <ic:Lucide Icon="Check" Width="14" Height="14" StrokeBrush="{Binding $self.Foreground}" />
                 </Template>
             </Setter>
         </Style>

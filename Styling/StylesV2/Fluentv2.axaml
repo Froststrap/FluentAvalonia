@@ -830,7 +830,7 @@
             <StaticResource x:Key="InfoBarErrorSeverityIconBackground" ResourceKey="SystemFillColorCriticalBrush" />
             <StaticResource x:Key="InfoBarWarningSeverityIconBackground" ResourceKey="SystemFillColorCautionBrush" />
             <StaticResource x:Key="InfoBarSuccessSeverityIconBackground" ResourceKey="SystemFillColorSuccessBrush" />
-            <StaticResource x:Key="InfoBarInformationalSeverityIconBackground" ResourceKey="SystemFillColorAttentionBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityIconBackground" ResourceKey="AccentFillColorDefaultBrush" />
 
             <StaticResource x:Key="InfoBarInformationalSeverityIconForeground" ResourceKey="TextFillColorInverseBrush" />
 
@@ -883,19 +883,6 @@
             <x:String x:Key="SplitViewPaneAnimationOpenPreDuration">00:00:00.19999</x:String>
             <x:String x:Key="SplitViewPaneAnimationCloseDuration">00:00:00.1</x:String>
             <CornerRadius x:Key="SplitViewPaneRootCornerRadius">0</CornerRadius>
-
-            <!-- InfoBadge -->
-            <StaticResource x:Key="InfoBadgeForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush"/>
-            <StaticResource x:Key="InfoBadgeBackground" ResourceKey="AccentFillColorDefaultBrush"/>
-
-            <x:Double x:Key="InfoBadgeMinHeight">4</x:Double>
-            <x:Double x:Key="InfoBadgeMinWidth">4</x:Double>
-            <x:Double x:Key="InfoBadgeMaxHeight">16</x:Double>
-            <x:Double x:Key="InfoBadgeValueFontSize">11</x:Double>
-            <Thickness x:Key="InfoBadgePadding">0,0,0,0</Thickness>
-            <Thickness x:Key="IconInfoBadgeFontIconMargin">4,0,4,2</Thickness>
-            <Thickness x:Key="ValueInfoBadgeTextMargin">4,0,4,2</Thickness>
-            <Thickness x:Key="IconInfoBadgeIconMargin">4,4,4,4</Thickness>
 
             <!-- TABVIEW -->
 
@@ -1755,7 +1742,7 @@
             <StaticResource x:Key="InfoBarErrorSeverityIconBackground" ResourceKey="SystemFillColorCriticalBrush" />
             <StaticResource x:Key="InfoBarWarningSeverityIconBackground" ResourceKey="SystemFillColorCautionBrush" />
             <StaticResource x:Key="InfoBarSuccessSeverityIconBackground" ResourceKey="SystemFillColorSuccessBrush" />
-            <StaticResource x:Key="InfoBarInformationalSeverityIconBackground" ResourceKey="SystemFillColorAttentionBrush" />
+            <StaticResource x:Key="InfoBarInformationalSeverityIconBackground" ResourceKey="AccentFillColorDefaultBrush" />
 
             <StaticResource x:Key="InfoBarInformationalSeverityIconForeground" ResourceKey="TextFillColorInverseBrush" />
 
@@ -1810,19 +1797,6 @@
             <x:String x:Key="SplitViewPaneAnimationCloseDuration">00:00:00.1</x:String>
             <CornerRadius x:Key="SplitViewPaneRootCornerRadius">0</CornerRadius>
 
-            <!-- InfoBadge -->
-            <StaticResource x:Key="InfoBadgeForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush"/>
-            <StaticResource x:Key="InfoBadgeBackground" ResourceKey="AccentFillColorDefaultBrush"/>
-
-            <x:Double x:Key="InfoBadgeMinHeight">4</x:Double>
-            <x:Double x:Key="InfoBadgeMinWidth">4</x:Double>
-            <x:Double x:Key="InfoBadgeMaxHeight">16</x:Double>
-            <x:Double x:Key="InfoBadgeValueFontSize">11</x:Double>
-            <Thickness x:Key="InfoBadgePadding">0,0,0,0</Thickness>
-            <Thickness x:Key="IconInfoBadgeFontIconMargin">4,0,4,2</Thickness>
-            <Thickness x:Key="ValueInfoBadgeTextMargin">4,0,4,2</Thickness>
-            <Thickness x:Key="IconInfoBadgeIconMargin">4,4,4,4</Thickness>
-
             <!-- TAB VIEW -->
 
             <!-- TASK DIALOG -->
@@ -1866,14 +1840,6 @@
         </ResourceDictionary>
 
     </ResourceDictionary.ThemeDictionaries>
-
-    <!-- New FluentUI Icons from Microsoft, embedded in assembly - see v1.1.5 PR for details
-    NOTE: Changing this font, will break design of most FluentAvalonia controls
-    This font has been adapted, thanks to robloo to use the FluentSystemIcons font, but
-    match the same unicode code points from WinUI Segoe Fluent
-    -->
-    <!--<FontFamily x:Key="SymbolThemeFontFamily">avares://FluentAvalonia/Fonts#Symbols</FontFamily>
-    <FontFamily x:Key="ContentControlThemeFontFamily">Default</FontFamily>-->
 
     <!-- Updated to new corner radius -->
     <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>

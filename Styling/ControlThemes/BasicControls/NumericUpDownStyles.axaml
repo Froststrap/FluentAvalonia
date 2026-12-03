@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:conv="using:FluentAvalonia.Converters"
                     x:CompileBindings="True">
 
@@ -77,17 +78,17 @@
                                           Theme="{StaticResource ButtonSpinnerButton}"
                                           VerticalContentAlignment="Center"
                                           Foreground="{TemplateBinding Foreground}"
-                                          FontSize="18"
-                                          Margin="4"
-                                          Content="&#xE70E;"/>
+                                          Margin="4">
+                                <ic:Lucide Icon="ChevronUp" Width="14" Height="14" StrokeBrush="{Binding $self.Foreground}" />
+                            </RepeatButton>
 
                             <RepeatButton Name="PART_DecreaseButton"
                                           Theme="{StaticResource ButtonSpinnerButton}"
                                           Foreground="{TemplateBinding Foreground}"
                                           VerticalContentAlignment="Center"
-                                          FontSize="18"
-                                          Margin="0 4 4 4"
-                                          Content="&#xE70D;"/>
+                                          Margin="0 4 4 4">
+                                <ic:Lucide Icon="ChevronDown" Width="14" Height="14" StrokeBrush="{Binding $self.Foreground}" />
+                            </RepeatButton>
                         </StackPanel>
                     </Grid>
             </ControlTemplate>

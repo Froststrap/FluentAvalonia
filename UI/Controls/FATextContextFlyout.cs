@@ -1,6 +1,9 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
+using LucideAvalonia;
+using LucideAvalonia.Enum;
 
 namespace FluentAvalonia.UI.Controls;
 
@@ -24,24 +27,24 @@ public class FATextContextFlyout : MenuFlyout
                 bool masked = tb.PasswordChar != default && !tb.RevealPassword;
 
                 if (editable && !masked)
-                    Add("Cut", FASymbol.Cut, hotkeys?.Cut, tb.CanCut, tb.Cut);
+                    Add("Cut", LucideIconNames.Scissors, hotkeys?.Cut, tb.CanCut, tb.Cut);
                 if (!masked)
-                    Add("Copy", FASymbol.Copy, hotkeys?.Copy, tb.CanCopy, tb.Copy);
+                    Add("Copy", LucideIconNames.Copy, hotkeys?.Copy, tb.CanCopy, tb.Copy);
                 if (editable)
-                    Add("Paste", FASymbol.Paste, hotkeys?.Paste, tb.CanPaste, tb.Paste);
+                    Add("Paste", LucideIconNames.ClipboardPaste, hotkeys?.Paste, tb.CanPaste, tb.Paste);
                 if (editable && (tb.CanUndo || tb.CanRedo))
                 {
                     Items.Add(new Separator());
-                    Add("Undo", FASymbol.Undo, hotkeys?.Undo, tb.CanUndo, tb.Undo);
-                    Add("Redo", FASymbol.Redo, hotkeys?.Redo, tb.CanRedo, tb.Redo);
+                    Add("Undo", LucideIconNames.Undo2, hotkeys?.Undo, tb.CanUndo, tb.Undo);
+                    Add("Redo", LucideIconNames.Redo2, hotkeys?.Redo, tb.CanRedo, tb.Redo);
                 }
                 Items.Add(new Separator());
-                Add("Select All", FASymbol.SelectAll, hotkeys?.SelectAll, !string.IsNullOrEmpty(tb.Text), tb.SelectAll);
+                Add("Select All", LucideIconNames.TextCursorInput, hotkeys?.SelectAll, !string.IsNullOrEmpty(tb.Text), tb.SelectAll);
                 break;
 
             case SelectableTextBlock stb:
-                Add("Copy", FASymbol.Copy, hotkeys?.Copy, stb.SelectionStart != stb.SelectionEnd, stb.Copy);
-                Add("Select All", FASymbol.SelectAll, hotkeys?.SelectAll, true, stb.SelectAll);
+                Add("Copy", LucideIconNames.Copy, hotkeys?.Copy, stb.SelectionStart != stb.SelectionEnd, stb.Copy);
+                Add("Select All", LucideIconNames.TextCursorInput, hotkeys?.SelectAll, true, stb.SelectAll);
                 break;
 
             default:
@@ -52,12 +55,15 @@ public class FATextContextFlyout : MenuFlyout
         base.OnOpening(args);
     }
 
-    private void Add(string header, FASymbol symbol, List<KeyGesture> gestures, bool enabled, Action execute)
+    private void Add(string header, LucideIconNames symbol, List<KeyGesture> gestures, bool enabled, Action execute)
     {
+        var icon = new Lucide { Icon = symbol, Width = 16, Height = 16 };
+        icon.Bind(Lucide.StrokeBrushProperty, icon.GetObservable(Lucide.ForegroundProperty));
+
         var item = new MenuItem
         {
             Header = header,
-            Icon = new FASymbolIcon { Symbol = symbol },
+            Icon = icon,
             InputGesture = gestures is { Count: > 0 } ? gestures[0] : null,
             IsEnabled = enabled,
         };

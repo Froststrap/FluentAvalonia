@@ -37,7 +37,7 @@ public partial class FAInfoBar : ContentControl
             AutomationProperties.SetName(_closeButton, closeButtonName);
         }
 
-        var iconTextBlock = e.NameScope.Find<FAFontIcon>(s_tpStandardIcon);
+        var iconTextBlock = e.NameScope.Find<Control>(s_tpStandardIcon);
         if (iconTextBlock is not null)
         {
             _standardIcon = iconTextBlock;
@@ -51,7 +51,6 @@ public partial class FAInfoBar : ContentControl
         _notifyOpen = false;
 
         UpdateSeverity();
-        UpdateIcon();
         UpdateIconVisibility();
         UpdateCloseButton();
         UpdateForeground();
@@ -77,11 +76,6 @@ public partial class FAInfoBar : ContentControl
         else if (change.Property == SeverityProperty)
         {
             UpdateSeverity();
-        }
-        else if (change.Property == IconSourceProperty)
-        {
-            UpdateIcon();
-            UpdateIconVisibility();
         }
         else if (change.Property == IsIconVisibleProperty)
         {
@@ -250,25 +244,9 @@ public partial class FAInfoBar : ContentControl
         }
     }
 
-    private void UpdateIcon()
-    {
-        // Skip this logic - used an IconSourceElement in the template instead
-        // which automatically handles IconSource -> IconElement for us
-    }
-
     private void UpdateIconVisibility()
     {
-        if (!IsIconVisible)
-        {
-            PseudoClasses.Set(FASharedPseudoclasses.s_pcIcon, false);
-            PseudoClasses.Set(s_pcStandardIcon, false);
-        }
-        else
-        {
-            bool hasUserIcon = IconSource != null;
-            PseudoClasses.Set(FASharedPseudoclasses.s_pcIcon, hasUserIcon);
-            PseudoClasses.Set(s_pcStandardIcon, !hasUserIcon);
-        }
+        PseudoClasses.Set(s_pcStandardIcon, IsIconVisible);
     }
 
     private void UpdateCloseButton()
@@ -302,7 +280,7 @@ public partial class FAInfoBar : ContentControl
     }
 
     private Button _closeButton;
-    private FAFontIcon _standardIcon;
+    private Control _standardIcon;
 
     private bool _appliedTemplate;
     private bool _notifyOpen;
