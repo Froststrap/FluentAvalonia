@@ -259,7 +259,6 @@ public partial class FluentAvaloniaTheme : Styles, IResourceProvider
         // override these elsewhere if desired
 
         Resources.Add("CheckBoxPadding", new Thickness(8, 5, 0, 5));
-        Resources.Add("ComboBoxPadding", new Thickness(12, 5, 0, 5));
         Resources.Add("ComboBoxItemThemePadding", new Thickness(11, 5, 11, 5));
         // Note that this is a theme resource, but as of now is the same for all three themes
         Resources.Add("TextControlThemePadding", new Thickness(10, 5, 6, 5));
