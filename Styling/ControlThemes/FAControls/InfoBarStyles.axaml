@@ -42,8 +42,8 @@
     <x:Double x:Key="InfoBarMessageFontSize">14</x:Double>
     <FontWeight x:Key="InfoBarMessageFontWeight">Normal</FontWeight>
     <x:Double x:Key="InfoBarMinHeight">48</x:Double>
-    <x:Double x:Key="InfoBarCloseButtonSize">38</x:Double>
-    <x:Double x:Key="InfoBarCloseButtonGlyphSize">16</x:Double>
+    <x:Double x:Key="InfoBarCloseButtonSize">32</x:Double>
+    <x:Double x:Key="InfoBarCloseButtonGlyphSize">12</x:Double>
     <!-- This negative margin makes the link visually line up with the title/message -->
     <Thickness x:Key="InfoBarHyperlinkButtonMargin">-12,0,0,0</Thickness>
     <Thickness x:Key="InfoBarContentRootPadding">16,0,0,0</Thickness>
@@ -160,12 +160,12 @@
                                     CommandParameter="{TemplateBinding CloseButtonCommandParameter}"
                                     Theme="{TemplateBinding CloseButtonTheme}">
 
-                                <Viewbox Width="{StaticResource InfoBarCloseButtonGlyphSize}"
-                                         Height="{StaticResource InfoBarCloseButtonGlyphSize}"
-                                         HorizontalAlignment="Center"
-                                         VerticalAlignment="Center">
-                                    <ic:Lucide Icon="X" Width="16" Height="16" StrokeBrush="{Binding $self.Foreground}" />
-                                </Viewbox>
+                                <ic:Lucide Icon="X"
+                                           Width="{StaticResource InfoBarCloseButtonGlyphSize}"
+                                           Height="{StaticResource InfoBarCloseButtonGlyphSize}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           StrokeBrush="{Binding $self.Foreground}" />
                             </Button>
                         </Grid>
                     </Panel>
