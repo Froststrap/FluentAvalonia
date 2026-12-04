@@ -2,21 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ui="using:FluentAvalonia.UI.Controls"
                     x:CompileBindings="True">
-    <Design.PreviewWith>
-        <Border Padding="50">
-            <StackPanel Spacing="5">
-                <Button Content="Button" />
-                <Button Content="Button" Classes="accent" />
-                <Button Content="Button" IsEnabled="False" />
-                <Border Background="Gray" Height="1" />
-
-                <!-- NOTE: Designer bug, using StaticResource here requires a rebuild for
-                the changes to display. DynamicResource will respond without rebuilding -->
-                <Button Content="TransparentButton" Theme="{DynamicResource TransparentButton}" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
-
     <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource ButtonBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource ButtonForeground}" />
@@ -77,7 +62,6 @@
                 <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundDisabled}" />
             </Style>
         </Style>
-
 
         <!--Accent Button-->
         <Style Selector="^.accent">

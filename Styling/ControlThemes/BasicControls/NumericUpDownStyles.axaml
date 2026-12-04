@@ -3,47 +3,7 @@
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:conv="using:FluentAvalonia.Converters"
                     x:CompileBindings="True">
-
     <conv:FANUDSpinLocationConverter x:Key="NUDSpinLocationConverter" />
-
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <StackPanel Spacing="20" Width="400">
-                <NumericUpDown Minimum="0"
-                               Value="28393255555555"
-                               Maximum="1454350"
-                               ShowButtonSpinner="True"
-                               Increment="0.5"
-                               PlaceholderText="Enter text" />
-                <NumericUpDown Minimum="0"
-                               Value="28393255555555"
-                               Maximum="10"
-                               Increment="0.5"
-                               ButtonSpinnerLocation="Left"
-                               TextAlignment="Right"
-                               PlaceholderText="Enter text" />
-                <NumericUpDown Minimum="0"
-                               Value="28393255555555"
-                               Maximum="1454350"
-                               ShowButtonSpinner="True"
-                               Increment="0.5"
-                               TextAlignment="Right"
-                               PlaceholderText="Enter text" />
-                <NumericUpDown Minimum="0"
-                               Maximum="1454350"
-                               ShowButtonSpinner="True"
-                               Increment="0.5"
-                               PlaceholderText="Enter text" />
-                <NumericUpDown Minimum="0"
-                               Maximum="1454350"
-                               ShowButtonSpinner="True"
-                               Increment="0.5"
-                               TextAlignment="Right"
-                               PlaceholderText="Enter text"
-                               PlaceholderForeground="Red"/>
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
 
     <ControlTheme x:Key="NumericUpDownSpinnerTheme" TargetType="ButtonSpinner">
         <Setter Property="Foreground" Value="{DynamicResource TextControlForeground}" />
@@ -168,5 +128,4 @@
             </ControlTemplate>
         </Setter>
     </ControlTheme>
-
 </ResourceDictionary>

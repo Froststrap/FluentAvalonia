@@ -1,18 +1,5 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
-    <Design.PreviewWith>
-        <Grid>
-            <Border>
-                <Image Stretch="Uniform" HorizontalAlignment="Left"
-                       Cursor="Arrow"
-                       Name="PART_HandlePathIcon"
-                       Height="{DynamicResource TextSelectHandleSize}"
-                       Source="{DynamicResource TextSelectionHandleDrawing}">
-                </Image>
-            </Border>
-        </Grid>
-    </Design.PreviewWith>
     <x:Double x:Key="TextSelectHandleSize">32</x:Double>
 
     <DrawingImage x:Key="TextSelectionHandleDrawing">
@@ -114,5 +101,4 @@
             <Setter Property="HorizontalAlignment" Value="Right" />
         </Style>
     </ControlTheme>
-
 </ResourceDictionary>

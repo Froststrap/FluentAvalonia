@@ -2,7 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="using:Avalonia.Controls"
                     x:CompileBindings="True">
-
   <ControlTheme x:Key="{x:Type ColorSpectrum}"
                 TargetType="ColorSpectrum">
     <Setter Property="Template">
@@ -59,7 +58,6 @@
                            HorizontalAlignment="Stretch"
                            VerticalAlignment="Stretch" />
                   <ToolTip.Tip>
-                    <!-- Set in code-behind -->
                   </ToolTip.Tip>
                 </Panel>
               </Canvas>
@@ -81,7 +79,6 @@
       </Setter.Value>
     </Setter>
 
-    <!-- Normal -->
     <!-- Separating this allows easier customization in applications -->
     <Style Selector="^ /template/ Ellipse#BorderEllipse,
                      ^ /template/ Rectangle#BorderRectangle">
@@ -127,7 +124,5 @@
       <Setter Property="Width" Value="48" />
       <Setter Property="Height" Value="48" />
     </Style>
-
   </ControlTheme>
-
 </ResourceDictionary>

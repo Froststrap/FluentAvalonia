@@ -3,18 +3,6 @@
                     xmlns:converters="using:Avalonia.Controls.Converters"
                     x:CompileBindings="True">
 
-<!--
-Note the following changes from upstream Avalonia:
- 1. ColorViewTabBackgroundCornerRadius was modified to match Fluent v2 ControlCornerRadius
- 2. All PathIcon controls for tab headers were replaced by FontIcon using the symbol font
- 3. The content-area background and border brushes were modified to match Fluent v2 content overlays
- 4. The selector/thumb brushes used in upstream Avalonia Fluent v1 no longer exist
-    - SystemControlBackgroundChromeWhiteBrush -> ColorControlLightSelectorBrush (new resource)
-    - SystemControlBackgroundChromeBlackHighBrush -> ColorControlDarkSelectorBrush (new resource)
-    - SystemControlForegroundBaseHighBrush -> ColorControlDefaultSelectorBrush (new resource)
- 5. ColorViewColorModelRadioButtonTheme and ColorViewTabItemTheme modified to match Fluent v2
--->
-
   <!-- Shared Resources -->
   <VisualBrush x:Key="ColorControlCheckeredBackgroundBrush"
                TileMode="Tile"
@@ -49,7 +37,6 @@ Note the following changes from upstream Avalonia:
   <converters:CornerRadiusToDoubleConverter x:Key="BottomRightCornerRadiusConverter" Corner="BottomRight" />
 
   <ResourceDictionary.MergedDictionaries>
-
     <!-- Primitives -->
     <ResourceInclude Source="/Styling/ControlThemes/BasicControls/ColorPicker/ColorPreviewer.axaml" />
     <ResourceInclude Source="/Styling/ControlThemes/BasicControls/ColorPicker/ColorSlider.axaml" />
@@ -57,7 +44,5 @@ Note the following changes from upstream Avalonia:
 
     <!-- Controls -->
     <ResourceInclude Source="/Styling/ControlThemes/BasicControls/ColorPicker/ColorView.axaml" />
-
   </ResourceDictionary.MergedDictionaries>
-
 </ResourceDictionary>

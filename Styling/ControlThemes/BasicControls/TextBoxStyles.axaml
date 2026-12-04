@@ -2,17 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                     x:CompileBindings="True">
-    <Design.PreviewWith>
-        <Border Padding="50">
-            <StackPanel Spacing="5">
-                <TextBox />
-                <TextBox Text="Hello Down there"/>
-                <TextBox PlaceholderText="Placeholder" />
-                <TextBox Text="Test" IsEnabled="False" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
-
     <ui:FATextContextFlyout x:Key="DefaultTextBoxContextFlyout" />
 
     <!-- Single-line text boxes never show scroll bars, so their ScrollViewer is just the presenter

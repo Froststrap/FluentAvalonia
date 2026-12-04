@@ -1,24 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="using:System">
-
-    <Design.PreviewWith>
-        <Border Width="400" Height="400">
-            <SplitView DisplayMode="Inline"
-                       IsPaneOpen="True">
-                <SplitView.Pane>
-                    <Border Background="Green" />
-                </SplitView.Pane>
-                <SplitView.Content>
-                    <Border Background="Blue" />
-                </SplitView.Content>
-            </SplitView>
-        </Border>
-    </Design.PreviewWith>
-
     <!-- Not used here (directly) since they're strings, but preserving for reference-->
         <sys:TimeSpan x:Key="SplitViewPaneAnimationOpenDuration">00:00:00.2</sys:TimeSpan>
-        <sys:TimeSpan x:Key="SplitViewPaneAnimationOpenPreDuration">00:00:00.19999</sys:TimeSpan>
         <sys:TimeSpan x:Key="SplitViewPaneAnimationCloseDuration">00:00:00.1</sys:TimeSpan>
 
     <ControlTheme x:Key="{x:Type SplitView}" TargetType="SplitView">
@@ -61,7 +45,6 @@
                                        Fill="Transparent"
                                        IsVisible="False"/>
                         </Panel>
-
                     </Grid>
                 </ControlTemplate>
             </Setter>
@@ -143,7 +126,6 @@
                                               ContentTemplate="{TemplateBinding ContentTemplate}" />
                             <Rectangle Name="LightDismissLayer"/>
                         </Panel>
-
                     </Grid>
                 </ControlTemplate>
             </Setter>
@@ -249,5 +231,4 @@
             <Setter Property="IsVisible" Value="True"/>
         </Style>
     </ControlTheme>
-
 </ResourceDictionary>

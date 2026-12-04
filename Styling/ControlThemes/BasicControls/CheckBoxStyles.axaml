@@ -2,25 +2,12 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     x:CompileBindings="True">
-    <Design.PreviewWith>
-        <Border Padding="50">
-            <StackPanel Spacing="5">
-                <CheckBox Content="CheckBox" />
-                <CheckBox Content="CheckBox" IsChecked="True" />
-                <CheckBox Content="CheckBox" IsChecked="{x:Null}" />
-                <CheckBox Content="CheckBox" IsEnabled="False" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
-
     <Thickness x:Key="CheckBoxBorderThickness">1</Thickness>
     <x:Double x:Key="CheckBoxSize">20</x:Double>
     <x:Double x:Key="CheckBoxGlyphSize">12</x:Double>
     <x:Double x:Key="CheckBoxHeight">32</x:Double>
-    <x:Double x:Key="CheckBoxMinWidth">120</x:Double>
     <!-- This was amended to add 8px padding to the right, as I've removed the forced MinWidth-->
     <Thickness x:Key="CheckBoxPadding">8,5,8,0</Thickness>
-    <Thickness x:Key="CheckBoxFocusVisualMargin">-7,-3,-7,-3</Thickness>
 
     <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
         <Setter Property="Background" Value="{DynamicResource CheckBoxBackgroundUnchecked}" />
@@ -62,7 +49,6 @@
                                        StrokeBrush="{Binding $self.Foreground}"
                                        Opacity="0"
                                        FlowDirection="LeftToRight" />
-
                         </Grid>
 
                         <ContentPresenter Name="ContentPresenter"
@@ -133,7 +119,6 @@
             </Style>
         </Style>
 
-
         <Style Selector="^:checked">
             <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxForegroundChecked}" />
@@ -152,7 +137,6 @@
                 <Setter Property="Icon" Value="Check" />
             </Style>
 
-
             <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxForegroundCheckedPointerOver}" />
             </Style>
@@ -169,7 +153,6 @@
                 <Setter Property="Opacity" Value="1" />
             </Style>
 
-
             <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxForegroundCheckedPressed}" />
             </Style>
@@ -185,7 +168,6 @@
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxCheckGlyphForegroundCheckedPressed}"/>
                 <Setter Property="Opacity" Value="1" />
             </Style>
-
 
             <Style Selector="^:disabled /template/ ContentPresenter#ContentPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxForegroundCheckedDisabled}" />
@@ -222,7 +204,6 @@
                 <Setter Property="Icon" Value="Minus" />
             </Style>
 
-
             <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxForegroundIndeterminatePointerOver}" />
             </Style>
@@ -240,7 +221,6 @@
                 <Setter Property="Icon" Value="Minus" />
             </Style>
 
-
             <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxForegroundIndeterminatePressed}" />
             </Style>
@@ -257,7 +237,6 @@
                 <Setter Property="Opacity" Value="1" />
                 <Setter Property="Icon" Value="Minus" />
             </Style>
-
 
             <Style Selector="^:disabled /template/ ContentPresenter#ContentPresenter">
                 <Setter Property="Foreground" Value="{DynamicResource CheckBoxForegroundIndeterminateDisabled}" />

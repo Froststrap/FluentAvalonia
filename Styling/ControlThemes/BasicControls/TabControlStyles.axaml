@@ -3,28 +3,6 @@
                     xmlns:local="using:FluentAvalonia.UI.Controls"
                     xmlns:conv="using:Avalonia.Data.Converters"
                     x:CompileBindings="True">
-
-    <Design.PreviewWith>
-        <Border Width="420" Padding="20">
-            <TabControl>
-                <TabItem Header="Arch">
-                    <local:TabItemHelper.Icon>
-                        <PathIcon Data="M6 3v18l14 -9z" />
-                    </local:TabItemHelper.Icon>
-                    <Border Height="120">
-                        <TextBlock Text="Content" FontSize="20" Margin="12" />
-                    </Border>
-                </TabItem>
-                <TabItem Header="Leaf">
-                    <Border Height="120">
-                        <TextBlock Text="Second tab" Margin="12" />
-                    </Border>
-                </TabItem>
-                <TabItem Header="Disabled" IsEnabled="False" />
-            </TabControl>
-        </Border>
-    </Design.PreviewWith>
-
     <ControlTheme x:Key="{x:Type TabControl}" TargetType="TabControl">
         <Setter Property="Margin" Value="0" />
         <Setter Property="Padding" Value="12" />
@@ -144,5 +122,4 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
         </Style>
     </ControlTheme>
-
 </ResourceDictionary>

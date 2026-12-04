@@ -1,7 +1,6 @@
 ﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     x:CompileBindings="True">
-
   <!-- Note that the Slider thumb should generally follow the overall Slider dimensions.
        Therefore, there are not currently separate resources to control it. -->
   <x:Double x:Key="ColorSliderSize">20</x:Double>
@@ -193,7 +192,5 @@
     <Style Selector="^:light-selector /template/ Thumb#ColorSliderThumb">
       <Setter Property="BorderBrush" Value="{DynamicResource ColorControlLightSelectorBrush}" />
     </Style>
-
   </ControlTheme>
-
 </ResourceDictionary>

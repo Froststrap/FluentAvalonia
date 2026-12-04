@@ -7,7 +7,6 @@
                     xmlns:globalization="clr-namespace:System.Globalization;assembly=mscorlib"
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     x:CompileBindings="True">
-
   <pc:ContrastBrushConverter x:Key="ContrastBrushConverter" />
   <converters:ColorToDisplayNameConverter x:Key="ColorToDisplayNameConverter" />
   <converters:DoNothingForNullConverter x:Key="DoNothingForNullConverter" />
@@ -222,7 +221,6 @@
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     </Style>
-
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type ColorView}"
@@ -394,7 +392,6 @@
                       Grid.ColumnSpan="3"
                       Grid.Row="0"
                       ColumnDefinitions="1*,12,1*">
-                  <!-- Content RGB/HSV names are hard-coded and considered universal -->
                   <!-- RadioButtons are styled to look like a 'SegmentedControl' or 'ButtonGroup' -->
                   <Grid ColumnDefinitions="1*,1*"
                         IsVisible="{TemplateBinding IsColorModelVisible}">
@@ -434,7 +431,6 @@
                                  HorizontalAlignment="Center"
                                  VerticalAlignment="Center" />
                     </Border>
-                    <!-- Color updated in code-behind -->
                     <!-- Max length must include an optional '#' prefix (#FFFFFFFF) -->
                     <TextBox x:Name="PART_HexTextBox"
                              Grid.Column="1"
@@ -445,7 +441,6 @@
                              CornerRadius="0,4,4,0" />
                   </Grid>
                 </Grid>
-                <!-- Color component editing controls -->
                 <!-- Component 1 RGB:Red HSV:Hue -->
                 <Border Grid.Column="0"
                         Grid.Row="2"
@@ -674,7 +669,6 @@
               </Grid>
             </TabItem>
           </TabControl>
-          <!-- Previewer -->
           <!-- Note that the drop shadow is allowed to extend past the control bounds -->
           <primitives:ColorPreviewer Grid.Row="1"
                                      HsvColor="{Binding HsvColor, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
@@ -684,23 +678,5 @@
         </Grid>
       </ControlTemplate>
     </Setter>
-
-    <!--
-    <Style Selector="^ /template/ primitives|ColorSlider#ColorSpectrumThirdComponentSlider[ColorComponent=Component1]">
-      <Setter Property="IsPerceptive" Value="True" />
-    </Style>
-
-    <Style Selector="^ /template/ primitives|ColorSlider#Component1Slider[ColorModel=Rgba]">
-      <Setter Property="IsPerceptive" Value="False" />
-    </Style>
-    <Style Selector="^ /template/ primitives|ColorSlider#Component2Slider[ColorModel=Rgba]">
-      <Setter Property="IsPerceptive" Value="False" />
-    </Style>
-    <Style Selector="^ /template/ primitives|ColorSlider#Component3Slider[ColorModel=Rgba]">
-      <Setter Property="IsPerceptive" Value="False" />
-    </Style>
-    -->
-
   </ControlTheme>
-
 </ResourceDictionary>

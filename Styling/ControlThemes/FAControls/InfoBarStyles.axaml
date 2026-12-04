@@ -4,39 +4,6 @@
                     xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                     xmlns:uip="clr-namespace:FluentAvalonia.UI.Controls.Primitives;assembly=FluentAvalonia"
                     x:CompileBindings="True">
-
-    <Design.PreviewWith>
-        <Border Padding="40">
-            <StackPanel Spacing="10">
-                <ui:FAInfoBar IsOpen="True" Title="Title1" Message="Message" IsClosable="True" IsIconVisible="True" />
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="Message" IsClosable="False" IsIconVisible="True" />
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="Message" IsClosable="True" IsIconVisible="False" />
-
-                <Border Background="Black" Height="1" />
-
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="Message" Severity="Informational" />
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="Message" Severity="Warning" />
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="Message" Severity="Error" />
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="Message" Severity="Success" />
-
-                <ui:FAInfoBar IsOpen="True" Title="Title" Background="DarkSlateBlue" Message="Message" Severity="Success" Foreground="Red" />
-                <ui:FAInfoBar IsOpen="True" Title="Action" Message="akls;df">
-                </ui:FAInfoBar>
-
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="Action Button">
-                    <ui:FAInfoBar.ActionButton>
-                        <Button Content="Click" />
-                    </ui:FAInfoBar.ActionButton>
-                </ui:FAInfoBar>
-
-                <ui:FAInfoBar IsOpen="True" Title="Title" Message="asdf">
-                    <CheckBox Content="Custom Content" />
-                </ui:FAInfoBar>
-
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
-
     <x:Double x:Key="InfoBarTitleFontSize">14</x:Double>
     <FontWeight x:Key="InfoBarTitleFontWeight">SemiBold</FontWeight>
     <x:Double x:Key="InfoBarMessageFontSize">14</x:Double>
@@ -49,16 +16,6 @@
     <Thickness x:Key="InfoBarContentRootPadding">16,0,0,0</Thickness>
     <Thickness x:Key="InfoBarIconMargin">0,16,12,16</Thickness>
     <x:Double x:Key="InfoBarIconFontSize">16</x:Double>
-    <Thickness x:Key="InfoBarPanelMargin">0,0,16,0</Thickness>
-    <Thickness x:Key="InfoBarPanelHorizontalOrientationPadding">0,0,0,0</Thickness>
-    <Thickness x:Key="InfoBarPanelVerticalOrientationPadding">0,14,0,18</Thickness>
-    <Thickness x:Key="InfoBarTitleHorizontalOrientationMargin">0,14,0,0</Thickness>
-    <Thickness x:Key="InfoBarTitleVerticalOrientationMargin">0,14,0,0</Thickness>
-    <Thickness x:Key="InfoBarMessageHorizontalOrientationMargin">12,14,0,0</Thickness>
-    <Thickness x:Key="InfoBarMessageVerticalOrientationMargin">0,4,0,0</Thickness>
-    <Thickness x:Key="InfoBarActionHorizontalOrientationMargin">16,8,0,0</Thickness>
-    <Thickness x:Key="InfoBarActionVerticalOrientationMargin">0,12,0,0</Thickness>
-
 
     <ControlTheme x:Key="InfoBarCloseButtonStyle"
                   BasedOn="{StaticResource TransparentButton}"
@@ -213,7 +170,6 @@
             </Style>
         </Style>
 
-
         <Style Selector="^:standardIcon /template/ ic|Lucide#StandardIcon">
             <Setter Property="IsVisible" Value="True" />
         </Style>
@@ -227,7 +183,6 @@
         <Style Selector="^:hidden /template/ Border#ContentRoot">
             <Setter Property="IsVisible" Value="False" />
         </Style>
-
 
         <Style Selector="^:foregroundset">
             <Style Selector="^ /template/ TextBlock#Title">

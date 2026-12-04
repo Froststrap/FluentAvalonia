@@ -41,7 +41,6 @@
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TransitioningContentControlStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ColorPicker/ColorPickerStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/PathIcon.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/HyperlinkButtonStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/FocusAdornerStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TextSelectionHandleStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/WindowDecorations.axaml" />
@@ -55,5 +54,4 @@
     </Styles.Resources>
 
     <StyleInclude Source="/Styling/ControlThemes/BasicControls/UserControlStyles.axaml" />
-
 </Styles>

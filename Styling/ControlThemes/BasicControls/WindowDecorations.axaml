@@ -2,7 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:icn="clr-namespace:LucideAvalonia.Enum;assembly=LucideAvalonia">
-
     <ControlTheme x:Key="FluentDrawnCaptionButton" TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource CaptionButtonBackground}" />
         <Setter Property="BorderBrush" Value="{x:Null}" />
@@ -26,7 +25,6 @@
                 </Border>
             </ControlTemplate>
         </Setter>
-
 
         <Style Selector="^.inactive">
             <Style Selector="^ /template/ Border">
@@ -69,7 +67,6 @@
                 <Setter Property="Foreground" Value="White" />
             </Style>
         </Style>
-
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type WindowDrawnDecorations}" TargetType="WindowDrawnDecorations">
@@ -92,7 +89,6 @@
                                    Background="Transparent"
                                    IsVisible="{TemplateBinding HasTitleBar}"
                                    WindowDecorationProperties.ElementRole="TitleBar" />
-
                         </Panel>
                     </WindowDrawnDecorationsContent.Underlay>
 
@@ -178,7 +174,6 @@
                             </StackPanel>
                         </Panel>
                     </WindowDrawnDecorationsContent.FullscreenPopover>
-
                 </WindowDrawnDecorationsContent>
             </WindowDrawnDecorationsTemplate>
         </Setter>

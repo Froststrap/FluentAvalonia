@@ -3,25 +3,6 @@
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:sys="clr-namespace:System;assembly=netstandard"
                     x:CompileBindings="True">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <StackPanel Spacing="20">
-                <ButtonSpinner />
-                <ButtonSpinner ButtonSpinnerLocation="Right"
-                               Content="Right disabled inline spinner"
-                               AllowSpin="False">
-                    <DataValidationErrors.Error>
-                        <sys:Exception />
-                    </DataValidationErrors.Error>
-                </ButtonSpinner>
-                <ButtonSpinner ButtonSpinnerLocation="Left"
-                               Content="Left spinner" />
-                <ButtonSpinner ShowButtonSpinner="False"
-                               Content="Hide spinner" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
-
     <ControlTheme x:Key="ButtonSpinnerButton" 
                   BasedOn="{StaticResource TransparentRepeatButton}"
                   TargetType="RepeatButton">

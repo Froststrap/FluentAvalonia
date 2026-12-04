@@ -2,21 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ui="using:FluentAvalonia.UI.Controls"
                     x:CompileBindings="True">
-    <Design.PreviewWith>
-        <Border Padding="50">
-            <StackPanel Spacing="5">
-                <RepeatButton Content="Button" Width="303" />
-                <RepeatButton Content="Button" IsEnabled="False" />
-
-                <Border Background="Gray" Height="1" />
-
-                <!-- NOTE: Designer bug, using StaticResource here requires a rebuild for
-                the changes to display. DynamicResource will respond without rebuilding -->
-                <RepeatButton Content="TransparentRepeatButton" Theme="{DynamicResource TransparentRepeatButton}" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
-
     <ControlTheme x:Key="{x:Type RepeatButton}" TargetType="RepeatButton">
         <Setter Property="Background" Value="{DynamicResource RepeatButtonBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource RepeatButtonForeground}" />
