@@ -8,95 +8,12 @@
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     x:CompileBindings="True">
   <pc:ContrastBrushConverter x:Key="ContrastBrushConverter" />
-  <converters:ColorToDisplayNameConverter x:Key="ColorToDisplayNameConverter" />
-  <converters:DoNothingForNullConverter x:Key="DoNothingForNullConverter" />
   <globalization:NumberFormatInfo x:Key="ColorViewComponentNumberFormat" NumberDecimalDigits="0" />
   <x:Double x:Key="ColorViewTabStripHeight">48</x:Double>
   <x:Double x:Key="ColorViewComponentLabelWidth">30</x:Double>
   <x:Double x:Key="ColorViewComponentTextInputWidth">80</x:Double>
   <!-- This radius should follow ControlCornerRadius -->
   <CornerRadius x:Key="ColorViewTabBackgroundCornerRadius">4</CornerRadius>
-
-  <ControlTheme x:Key="ColorViewPaletteListBoxTheme"
-                TargetType="ListBox">
-    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
-    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-    <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Border Name="border"
-                ClipToBounds="{TemplateBinding ClipToBounds}"
-                Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{TemplateBinding CornerRadius}">
-          <ScrollViewer Name="PART_ScrollViewer"
-                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
-                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
-                        IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
-                        IsDeferredScrollingEnabled="{TemplateBinding (ScrollViewer.IsDeferredScrollingEnabled)}"
-                        AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}">
-            <ItemsPresenter Name="PART_ItemsPresenter"
-                            ItemsPanel="{TemplateBinding ItemsPanel}"
-                            Margin="{TemplateBinding Padding}" />
-          </ScrollViewer>
-        </Border>
-      </ControlTemplate>
-    </Setter>
-  </ControlTheme>
-
-  <ControlTheme x:Key="ColorViewPaletteListBoxItemTheme"
-                TargetType="ListBoxItem">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    <Setter Property="Template">
-      <ControlTemplate TargetType="{x:Type ListBoxItem}">
-        <Grid UseLayoutRounding="False">
-          <ContentPresenter Name="PART_ContentPresenter"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            ContentTemplate="{TemplateBinding ContentTemplate}"
-                            Content="{TemplateBinding Content}"
-                            Padding="{TemplateBinding Padding}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
-          <Rectangle x:Name="BorderRectangle"
-                     IsHitTestVisible="False"
-                     StrokeThickness="3"
-                     HorizontalAlignment="Stretch"
-                     VerticalAlignment="Stretch" />
-        </Grid>
-      </ControlTemplate>
-    </Setter>
-
-    <Style Selector="^ /template/ Rectangle#BorderRectangle">
-      <Setter Property="Stroke" Value="{DynamicResource SystemControlHighlightListAccentLowBrush}" />
-      <Setter Property="Opacity" Value="0" />
-    </Style>
-
-    <Style Selector="^:pointerover /template/ Rectangle#BorderRectangle"
-           x:DataType="Color">
-      <Setter Property="Stroke" Value="{Binding Converter={StaticResource ContrastBrushConverter}}" />
-      <Setter Property="Opacity" Value="0.5" />
-    </Style>
-
-    <Style Selector="^:selected /template/ Rectangle#BorderRectangle"
-           x:DataType="Color">
-      <!-- The below and above lines really should be:
-             'Value="{Binding Converter={StaticResource ContrastBrushConverter}, ConverterParameter={DynamicResource TextControlForeground}}"'
-           However, DynamicResource and Binding is not currently supported in Avalonia for converter parameters.
-           This means certain colors with transparency less than 50% may have a selection border that is difficult
-           to see over top of the default control/window background. Since palettes do not usually have transparency
-           it is considered better to disable this functionality rather than work around it with a multi-value
-           converter. This should be revisited if Avalonia supports the above code in the future. -->
-      <Setter Property="Stroke" Value="{Binding Converter={StaticResource ContrastBrushConverter}}" />
-      <Setter Property="Opacity" Value="1" />
-    </Style>
-  </ControlTheme>
 
   <!-- Based on the Fluent ToggleButton ControlTheme -->
   <ControlTheme x:Key="ColorViewColorModelRadioButtonTheme"
@@ -228,9 +145,6 @@
     <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
     <!-- Alpha position should match CSS (and default slider order) instead of XAML/WinUI -->
     <Setter Property="HexInputAlphaPosition" Value="Trailing" />
-    <Setter Property="Palette">
-      <controls:FluentColorPalette />
-    </Setter>
     <Setter Property="Template">
       <ControlTemplate TargetType="{x:Type ColorView}">
         <Grid RowDefinitions="Auto,Auto">
@@ -315,62 +229,7 @@
                                           Shape="{TemplateBinding ColorSpectrumShape}"
                                           HorizontalAlignment="Stretch"
                                           VerticalAlignment="Stretch" />
-                <primitives:ColorSlider x:Name="ColorSpectrumAlphaSlider"
-                                        AutomationProperties.Name="Alpha Component"
-                                        Grid.Column="2"
-                                        Orientation="Vertical"
-                                        ColorModel="Hsva"
-                                        ColorComponent="Alpha"
-                                        HsvColor="{Binding HsvColor, ElementName=ColorSpectrum}"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Stretch"
-                                        Margin="12,0,0,0"
-                                        IsEnabled="{TemplateBinding IsAlphaEnabled}">
-                  <primitives:ColorSlider.IsVisible>
-                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                      <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                               Path="IsAlphaVisible" />
-                    </MultiBinding>
-                  </primitives:ColorSlider.IsVisible>
-                </primitives:ColorSlider>
               </Grid>
-            </TabItem>
-            <!-- Palette Tab -->
-            <TabItem Theme="{StaticResource ColorViewTabItemTheme}"
-                     IsVisible="{TemplateBinding IsColorPaletteVisible}">
-              <TabItem.Header>
-                <Border Height="{DynamicResource ColorViewTabStripHeight}">
-                  <ic:Lucide Icon="Palette"
-                             Width="16"
-                             Height="16"
-                             IsHitTestVisible="False"
-                             StrokeBrush="{Binding $self.Foreground}" />
-                </Border>
-              </TabItem.Header>
-              <ListBox Theme="{StaticResource ColorViewPaletteListBoxTheme}"
-                       ItemContainerTheme="{StaticResource ColorViewPaletteListBoxItemTheme}"
-                       ItemsSource="{TemplateBinding PaletteColors}"
-                       SelectedItem="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DoNothingForNullConverter}, Mode=TwoWay}"
-                       UseLayoutRounding="False"
-                       Margin="12">
-                <ListBox.ItemTemplate>
-                  <DataTemplate DataType="{x:Type Color}">
-                    <Border AutomationProperties.Name="{Binding Converter={StaticResource ColorToDisplayNameConverter}}"
-                            ToolTip.Tip="{Binding Converter={StaticResource ColorToDisplayNameConverter}}"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch">
-                      <Border.Background>
-                        <SolidColorBrush Color="{Binding}" />
-                      </Border.Background>
-                    </Border>
-                  </DataTemplate>
-                </ListBox.ItemTemplate>
-                <ListBox.ItemsPanel>
-                  <ItemsPanelTemplate>
-                    <UniformGrid Columns="{Binding $parent[ColorView].PaletteColumnCount}" />
-                  </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-              </ListBox>
             </TabItem>
             <!-- Components Tab -->
             <TabItem Theme="{StaticResource ColorViewTabItemTheme}"
@@ -594,78 +453,6 @@
                                         HorizontalAlignment="Stretch"
                                         VerticalAlignment="Center"
                                         IsVisible="{TemplateBinding IsComponentSliderVisible}" />
-                <!-- Alpha Component -->
-                <Border Grid.Column="0"
-                        Grid.Row="5"
-                        Width="{DynamicResource ColorViewComponentLabelWidth}"
-                        Height="{Binding ElementName=AlphaComponentNumericUpDown, Path=Bounds.Height}"
-                        Background="{DynamicResource TextControlBackgroundDisabled}"
-                        BorderBrush="{DynamicResource TextControlBorderBrush}"
-                        BorderThickness="1,1,0,1"
-                        CornerRadius="4,0,0,4"
-                        VerticalAlignment="Center"
-                        IsEnabled="{TemplateBinding IsAlphaEnabled}">
-                  <TextBlock x:Name="AlphaComponentTextBlock"
-                             Foreground="{DynamicResource TextControlForegroundDisabled}"
-                             FontWeight="SemiBold"
-                             Text="A"
-                             HorizontalAlignment="Center"
-                             VerticalAlignment="Center" />
-                  <Border.IsVisible>
-                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                      <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                               Path="IsAlphaVisible" />
-                      <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                               Path="IsComponentTextInputVisible" />
-                    </MultiBinding>
-                  </Border.IsVisible>
-                </Border>
-                <NumericUpDown x:Name="AlphaComponentNumericUpDown"
-                               Grid.Column="1"
-                               Grid.Row="5"
-                               AllowSpin="True"
-                               ShowButtonSpinner="False"
-                               Height="32"
-                               Width="{DynamicResource ColorViewComponentTextInputWidth}"
-                               CornerRadius="0,4,4,0"
-                               Margin="0,0,12,0"
-                               VerticalAlignment="Center"
-                               NumberFormat="{StaticResource ColorViewComponentNumberFormat}"
-                               Minimum="{Binding Minimum, ElementName=AlphaComponentSlider}"
-                               Maximum="{Binding Maximum, ElementName=AlphaComponentSlider}"
-                               Value="{Binding Value, ElementName=AlphaComponentSlider}"
-                               IsEnabled="{TemplateBinding IsAlphaEnabled}">
-                  <NumericUpDown.IsVisible>
-                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                      <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                               Path="IsAlphaVisible" />
-                      <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                               Path="IsComponentTextInputVisible" />
-                    </MultiBinding>
-                  </NumericUpDown.IsVisible>
-                </NumericUpDown>
-                <primitives:ColorSlider x:Name="AlphaComponentSlider"
-                                        Grid.Column="2"
-                                        Grid.Row="5"
-                                        Orientation="Horizontal"
-                                        IsRoundingEnabled="True"
-                                        IsSnapToTickEnabled="True"
-                                        TickFrequency="1"
-                                        ColorComponent="Alpha"
-                                        ColorModel="{TemplateBinding ColorModel, Mode=OneWay}"
-                                        HsvColor="{Binding HsvColor, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                                        HorizontalAlignment="Stretch"
-                                        VerticalAlignment="Center"
-                                        IsEnabled="{TemplateBinding IsAlphaEnabled}">
-                  <primitives:ColorSlider.IsVisible>
-                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                      <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                               Path="IsAlphaVisible" />
-                      <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                               Path="IsComponentSliderVisible" />
-                    </MultiBinding>
-                  </primitives:ColorSlider.IsVisible>
-                </primitives:ColorSlider>
               </Grid>
             </TabItem>
           </TabControl>

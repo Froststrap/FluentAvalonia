@@ -13,9 +13,6 @@
     <!-- Content -->
     <Thickness x:Key="ExpanderContentPadding">16</Thickness>
     <Thickness x:Key="ExpanderContentDownBorderThickness">1,0,1,1</Thickness>
-    <Thickness x:Key="ExpanderContentUpBorderThickness">1,1,1,0</Thickness>
-    <Thickness x:Key="ExpanderContentRightBorderThickness">0,1,1,1</Thickness>
-    <Thickness x:Key="ExpanderContentLeftBorderThickness">1,1,0,1</Thickness>
 
     <!-- Header Toggle Button Style -->
     <ControlTheme TargetType="ToggleButton" x:Key="ExpanderToggleButtonTheme">
@@ -199,27 +196,9 @@
         </Style>
     </ControlTheme>
 
-    <ControlTheme x:Key="ExpanderToggleButtonUpTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
-        <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
-            <Setter Property="Icon" Value="ChevronUp" />
-        </Style>
-    </ControlTheme>
-
     <ControlTheme x:Key="ExpanderToggleButtonDownTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
         <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
             <Setter Property="Icon" Value="ChevronDown" />
-        </Style>
-    </ControlTheme>
-
-    <ControlTheme x:Key="ExpanderToggleButtonLeftTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
-        <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
-            <Setter Property="Icon" Value="ChevronLeft" />
-        </Style>
-    </ControlTheme>
-
-    <ControlTheme x:Key="ExpanderToggleButtonRightTheme" TargetType="ToggleButton" BasedOn="{StaticResource ExpanderToggleButtonTheme}">
-        <Style Selector="^ /template/ ic|Lucide#ExpandCollapseChevron">
-            <Setter Property="Icon" Value="ChevronRight" />
         </Style>
     </ControlTheme>
 
@@ -272,18 +251,6 @@
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:left /template/ ToggleButton#ExpanderHeader">
-            <Setter Property="DockPanel.Dock" Value="Right" />
-            <Setter Property="Theme" Value="{DynamicResource ExpanderToggleButtonLeftTheme}" />
-        </Style>
-        <Style Selector="^:up /template/ ToggleButton#ExpanderHeader">
-            <Setter Property="DockPanel.Dock" Value="Bottom" />
-            <Setter Property="Theme" Value="{DynamicResource ExpanderToggleButtonUpTheme}" />
-        </Style>
-        <Style Selector="^:right /template/ ToggleButton#ExpanderHeader">
-            <Setter Property="DockPanel.Dock" Value="Left" />
-            <Setter Property="Theme" Value="{DynamicResource ExpanderToggleButtonRightTheme}" />
-        </Style>
         <Style Selector="^:down /template/ ToggleButton#ExpanderHeader">
             <Setter Property="DockPanel.Dock" Value="Top" />
             <Setter Property="Theme" Value="{DynamicResource ExpanderToggleButtonDownTheme}" />
@@ -297,39 +264,6 @@
             </Style>
             <Style Selector="^:expanded /template/ Border#ExpanderContent">
                 <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource BottomCornerRadiusFilterConverter}}" />
-            </Style>
-        </Style>
-
-        <Style Selector="^:up">
-            <Setter Property="BorderThickness" Value="{DynamicResource ExpanderContentUpBorderThickness}" />
-
-            <Style Selector="^:expanded /template/ ToggleButton#ExpanderHeader">
-                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource BottomCornerRadiusFilterConverter}}" />
-            </Style>
-            <Style Selector="^:expanded /template/ Border#ExpanderContent">
-                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource TopCornerRadiusFilterConverter}}" />
-            </Style>
-        </Style>
-
-        <Style Selector="^:left">
-            <Setter Property="BorderThickness" Value="{DynamicResource ExpanderContentLeftBorderThickness}" />
-
-            <Style Selector="^:expanded /template/ ToggleButton#ExpanderHeader">
-                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource RightCornerRadiusFilterConverter}}" />
-            </Style>
-            <Style Selector="^:expanded /template/ Border#ExpanderContent">
-                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource LeftCornerRadiusFilterConverter}}" />
-            </Style>
-        </Style>
-
-        <Style Selector="^:right">
-            <Setter Property="BorderThickness" Value="{DynamicResource ExpanderContentRightBorderThickness}" />
-
-            <Style Selector="^:expanded /template/ ToggleButton#ExpanderHeader">
-                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource LeftCornerRadiusFilterConverter}}" />
-            </Style>
-            <Style Selector="^:expanded /template/ Border#ExpanderContent">
-                <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={StaticResource RightCornerRadiusFilterConverter}}" />
             </Style>
         </Style>
 
