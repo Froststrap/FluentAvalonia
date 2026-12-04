@@ -3,21 +3,19 @@
                     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls"
                     xmlns:ia="clr-namespace:Avalonia.Xaml.Interactivity;assembly=Xaml.Behaviors.Interactivity"
                     x:CompileBindings="True">
-    <Thickness x:Key="AutoSuggestListMargin">0 2</Thickness>
-    <Thickness x:Key="AutoSuggestListPadding">-1,0</Thickness>
 
     <ControlTheme TargetType="AutoCompleteBox" x:Key="{x:Type AutoCompleteBox}">
         <Setter Property="controls:AutoCompleteDropdownBehaviourAttacher.IsEnabled" Value="True"/>
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Foreground" Value="{DynamicResource TextControlForeground}" />
-        <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource TextControlBorderThemeThickness}" />
-        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="Padding" Value="{DynamicResource TextControlThemePadding}" />
         <Setter Property="MaxDropDownHeight" Value="285" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-        <Setter Property="PlaceholderForeground" Value="{DynamicResource TextControlPlaceholderForeground}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Grid Name="PART_LayoutRoot">
@@ -48,7 +46,7 @@
                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
                            IsLightDismissEnabled="False">
                         <Border Name="PART_SuggestionsContainer"
-                                Padding="{DynamicResource AutoSuggestListMargin}"
+                                Padding="0 2"
                                 BorderThickness="{DynamicResource AutoSuggestListBorderThemeThickness}"
                                 BorderBrush="{DynamicResource AutoSuggestBoxSuggestionsListBorderBrush}"
                                 Background="{DynamicResource AutoSuggestBoxSuggestionsListBackground}"
@@ -57,7 +55,7 @@
                                      BorderThickness="0"
                                      Background="Transparent"
                                      ItemTemplate="{TemplateBinding ItemTemplate}"
-                                     Margin="{DynamicResource AutoSuggestListPadding}" />
+                                     Margin="-1,0" />
                         </Border>
                     </Popup>
                 </Grid>

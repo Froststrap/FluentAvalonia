@@ -31,10 +31,9 @@
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TabControlStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ToggleSwitchStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/NumericUpDownStyles.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ExpanderStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/FlyoutPresenterStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/TransitioningContentControlStyles.axaml" />
-                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ColorPicker/ColorPickerStyles.axaml" />
+                <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/ColorPickerStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/PathIcon.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/FocusAdornerStyles.axaml" />
                 <MergeResourceInclude Source="/Styling/ControlThemes/BasicControls/WindowDecorations.axaml" />

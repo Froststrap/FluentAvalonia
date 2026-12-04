@@ -41,7 +41,7 @@
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
-        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Template">
@@ -123,7 +123,7 @@
         </Style>
 
         <Style Selector="^:disabled /template/ Border#LayoutRoot">
-            <Setter Property="Opacity" Value="{DynamicResource ListViewItemDisabledThemeOpacity}" />
+            <Setter Property="Opacity" Value="0.3" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

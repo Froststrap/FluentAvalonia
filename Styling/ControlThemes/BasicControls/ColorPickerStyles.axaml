@@ -1,0 +1,218 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:primitives="using:Avalonia.Controls.Primitives"
+                    xmlns:conv="using:Avalonia.Controls.Converters"
+                    xmlns:pc="using:Avalonia.Controls.Primitives.Converters"
+                    x:CompileBindings="True">
+    <!-- Froststrap's colour picker (ColorPickerDialog) is one panel: a box spectrum with a vertical
+         third-component slider, a hex box and the preview with lighter/darker accents.
+         Colours are always opaque, so nothing here draws alpha/checkerboard backgrounds,
+         and there's no ring spectrum, palette, tab strip or per-component (RGB/HSV) inputs. -->
+    <conv:ToBrushConverter x:Key="ToBrushConverter" />
+    <pc:AccentColorConverter x:Key="AccentColorConverter" />
+    <conv:CornerRadiusFilterConverter x:Key="LeftCornerRadiusFilterConverter" Filter="TopLeft, BottomLeft" />
+    <conv:CornerRadiusFilterConverter x:Key="RightCornerRadiusFilterConverter" Filter="TopRight, BottomRight" />
+
+    <ControlTheme x:Key="{x:Type ColorSpectrum}" TargetType="ColorSpectrum">
+        <Setter Property="Template">
+            <ControlTemplate TargetType="{x:Type ColorSpectrum}">
+                <Panel Name="PART_LayoutRoot">
+                    <Panel Name="PART_SizingPanel"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           ClipToBounds="True">
+                        <Rectangle Name="PART_SpectrumRectangle" IsHitTestVisible="False" RadiusX="4" RadiusY="4" />
+                        <Rectangle Name="PART_SpectrumOverlayRectangle" IsHitTestVisible="False" RadiusX="4" RadiusY="4" />
+                        <Canvas Name="PART_InputTarget" Background="Transparent">
+                            <Panel Name="PART_SelectionEllipsePanel" Width="16" Height="16">
+                                <Ellipse Name="FocusEllipse" Margin="-2" StrokeThickness="2" Stroke="#FFFFFFFF"
+                                         IsHitTestVisible="False" IsVisible="False" />
+                                <Ellipse Name="SelectionEllipse" StrokeThickness="2" Stroke="#E4000000"
+                                         IsHitTestVisible="False" />
+                            </Panel>
+                        </Canvas>
+                    </Panel>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:focus-visible /template/ Ellipse#FocusEllipse">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:light-selector">
+            <Style Selector="^ /template/ Ellipse#FocusEllipse">
+                <Setter Property="Stroke" Value="#E4000000" />
+            </Style>
+            <Style Selector="^ /template/ Ellipse#SelectionEllipse">
+                <Setter Property="Stroke" Value="#FFFFFFFF" />
+            </Style>
+        </Style>
+        <Style Selector="^:pointerover /template/ Ellipse#SelectionEllipse">
+            <Setter Property="Opacity" Value="0.75" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Only the vertical orientation is used (next to the spectrum) -->
+    <ControlTheme x:Key="{x:Type ColorSlider}" TargetType="ColorSlider">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="{x:Type ColorSlider}">
+                <Panel>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
+                    <Track Name="PART_Track"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}"
+                           IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                           Orientation="Vertical">
+                        <Track.DecreaseButton>
+                            <RepeatButton Name="PART_DecreaseButton" Focusable="False">
+                                <RepeatButton.Template>
+                                    <ControlTemplate>
+                                        <Border Background="Transparent" Margin="0,-10" />
+                                    </ControlTemplate>
+                                </RepeatButton.Template>
+                            </RepeatButton>
+                        </Track.DecreaseButton>
+                        <Track.IncreaseButton>
+                            <RepeatButton Name="PART_IncreaseButton" Focusable="False">
+                                <RepeatButton.Template>
+                                    <ControlTemplate>
+                                        <Border Background="Transparent" Margin="0,-10" />
+                                    </ControlTemplate>
+                                </RepeatButton.Template>
+                            </RepeatButton>
+                        </Track.IncreaseButton>
+                        <Thumb Name="ColorSliderThumb"
+                               DataContext="{TemplateBinding Value}"
+                               Width="20"
+                               Height="20">
+                            <Thumb.Template>
+                                <ControlTemplate>
+                                    <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="3" CornerRadius="10" />
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </Track>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^ /template/ Thumb#ColorSliderThumb">
+            <Setter Property="BorderBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Style>
+        <Style Selector="^:dark-selector /template/ Thumb#ColorSliderThumb">
+            <Setter Property="BorderBrush" Value="#E4000000" />
+        </Style>
+        <Style Selector="^:light-selector /template/ Thumb#ColorSliderThumb">
+            <Setter Property="BorderBrush" Value="#FFFFFFFF" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Thumb#ColorSliderThumb">
+            <Setter Property="Opacity" Value="0.75" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ColorPreviewer}" TargetType="ColorPreviewer">
+        <Setter Property="Height" Value="50" />
+        <!-- The preview colour's drop shadow is allowed to extend outside the control bounds -->
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="{x:Type ColorPreviewer}">
+                <Grid ColumnDefinitions="40,40,*,40,40">
+                    <Border Name="PART_AccentDecrement2Border"
+                            Tag="-2"
+                            Height="40"
+                            CornerRadius="{TemplateBinding CornerRadius, Converter={StaticResource LeftCornerRadiusFilterConverter}}"
+                            Background="{TemplateBinding HsvColor, Converter={StaticResource AccentColorConverter}, ConverterParameter='-2'}" />
+                    <Border Name="PART_AccentDecrement1Border"
+                            Grid.Column="1"
+                            Tag="-1"
+                            Height="40"
+                            Background="{TemplateBinding HsvColor, Converter={StaticResource AccentColorConverter}, ConverterParameter='-1'}" />
+                    <Border Name="PART_AccentIncrement1Border"
+                            Grid.Column="3"
+                            Tag="1"
+                            Height="40"
+                            Background="{TemplateBinding HsvColor, Converter={StaticResource AccentColorConverter}, ConverterParameter='1'}" />
+                    <Border Name="PART_AccentIncrement2Border"
+                            Grid.Column="4"
+                            Tag="2"
+                            Height="40"
+                            CornerRadius="{TemplateBinding CornerRadius, Converter={StaticResource RightCornerRadiusFilterConverter}}"
+                            Background="{TemplateBinding HsvColor, Converter={StaticResource AccentColorConverter}, ConverterParameter='2'}" />
+                    <!-- Preview colour: last for drop-shadow Z order -->
+                    <Border Grid.Column="2"
+                            BoxShadow="0 0 10 2 #BF000000"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Background="{TemplateBinding HsvColor, Converter={StaticResource ToBrushConverter}}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ColorView}" TargetType="ColorView">
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="{x:Type ColorView}">
+                <Border Width="350"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="12">
+                    <Grid RowDefinitions="260,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="12">
+                        <primitives:ColorSlider Name="ColorSpectrumThirdComponentSlider"
+                                                AutomationProperties.Name="Third Component"
+                                                IsAlphaVisible="False"
+                                                IsPerceptive="True"
+                                                Orientation="Vertical"
+                                                ColorModel="Hsva"
+                                                ColorComponent="{Binding ThirdComponent, ElementName=ColorSpectrum}"
+                                                HsvColor="{Binding HsvColor, ElementName=ColorSpectrum}"
+                                                Margin="0,0,12,0"
+                                                IsVisible="{TemplateBinding IsColorSpectrumSliderVisible}" />
+                        <primitives:ColorSpectrum Name="ColorSpectrum"
+                                                  Grid.Column="1"
+                                                  Components="{TemplateBinding ColorSpectrumComponents}"
+                                                  HsvColor="{Binding HsvColor, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                                  MinHue="{TemplateBinding MinHue}"
+                                                  MaxHue="{TemplateBinding MaxHue}"
+                                                  MinSaturation="{TemplateBinding MinSaturation}"
+                                                  MaxSaturation="{TemplateBinding MaxSaturation}"
+                                                  MinValue="{TemplateBinding MinValue}"
+                                                  MaxValue="{TemplateBinding MaxValue}" />
+
+                        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="30,*"
+                              IsVisible="{TemplateBinding IsHexInputVisible}">
+                            <Border Height="32"
+                                    Background="{DynamicResource ControlFillColorDisabledBrush}"
+                                    BorderBrush="{DynamicResource ControlElevationBorderBrush}"
+                                    BorderThickness="1,1,0,1"
+                                    CornerRadius="4,0,0,4">
+                                <TextBlock Foreground="{DynamicResource TextFillColorDisabledBrush}"
+                                           FontWeight="SemiBold"
+                                           Text="#"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                            <!-- Max length must include an optional '#' prefix (#FFFFFFFF) -->
+                            <TextBox Name="PART_HexTextBox"
+                                     Grid.Column="1"
+                                     AutomationProperties.Name="Hexadecimal Color"
+                                     Height="32"
+                                     MaxLength="9"
+                                     CornerRadius="0,4,4,0" />
+                        </Grid>
+
+                        <primitives:ColorPreviewer Grid.Row="2"
+                                                   Grid.ColumnSpan="2"
+                                                   HsvColor="{Binding HsvColor, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                                   IsVisible="{TemplateBinding IsColorPreviewVisible}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

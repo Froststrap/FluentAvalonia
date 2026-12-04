@@ -2,203 +2,97 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-                    xmlns:uip="clr-namespace:FluentAvalonia.UI.Controls.Primitives;assembly=FluentAvalonia"
                     x:CompileBindings="True">
-    <x:Double x:Key="InfoBarTitleFontSize">14</x:Double>
-    <FontWeight x:Key="InfoBarTitleFontWeight">SemiBold</FontWeight>
-    <x:Double x:Key="InfoBarMessageFontSize">14</x:Double>
-    <FontWeight x:Key="InfoBarMessageFontWeight">Normal</FontWeight>
-    <x:Double x:Key="InfoBarMinHeight">48</x:Double>
-    <x:Double x:Key="InfoBarCloseButtonSize">32</x:Double>
-    <x:Double x:Key="InfoBarCloseButtonGlyphSize">12</x:Double>
-    <!-- This negative margin makes the link visually line up with the title/message -->
-    <Thickness x:Key="InfoBarHyperlinkButtonMargin">-12,0,0,0</Thickness>
-    <Thickness x:Key="InfoBarContentRootPadding">16,0,0,0</Thickness>
-    <Thickness x:Key="InfoBarIconMargin">0,16,12,16</Thickness>
-    <x:Double x:Key="InfoBarIconFontSize">16</x:Double>
-
-    <ControlTheme x:Key="InfoBarCloseButtonStyle"
-                  BasedOn="{StaticResource TransparentButton}"
-                  TargetType="Button">
-        <Setter Property="Width" Value="{StaticResource InfoBarCloseButtonSize}" />
-        <Setter Property="Height" Value="{StaticResource InfoBarCloseButtonSize}" />
-        <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="Margin" Value="5" />
-        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    </ControlTheme>
-
+    <!-- Froststrap's info bars are banner-only: severity icon, title and message.
+         They're never closable and never get an action button or extra content, so the
+         template has no close button, action host or content presenter. -->
     <ControlTheme x:Key="{x:Type ui:FAInfoBar}" TargetType="ui:FAInfoBar">
         <Setter Property="IsTabStop" Value="False" />
-        <Setter Property="CloseButtonTheme" Value="{StaticResource InfoBarCloseButtonStyle}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{DynamicResource InfoBarBorderBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource InfoBarBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-        <Setter Property="BackgroundSizing" Value="InnerBorderEdge" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Name="ContentRoot"
                         VerticalAlignment="Top"
-                        BorderBrush="{DynamicResource InfoBarBorderBrush}"
-                        BorderThickness="{DynamicResource InfoBarBorderThickness}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        BackgroundSizing="{TemplateBinding BackgroundSizing}">
-
-                    <!-- Background is used here so that it overrides the severity status color if set.
-                    Padding="{StaticResource InfoBarContentRootPadding}" applied as margin on grid b/c no Padding
-                    -->
-                    <Panel>
-                        <!-- use separate border for Background b/c no margin -->
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="{TemplateBinding CornerRadius}"/>
-                        <Grid HorizontalAlignment="Stretch"
-                              MinHeight="{DynamicResource InfoBarMinHeight}"
-                              Margin="{StaticResource InfoBarContentRootPadding}"
-                              ColumnDefinitions="Auto,*,Auto"
-                              RowDefinitions="Auto,Auto">
-
+                        BackgroundSizing="InnerBorderEdge">
+                    <!-- inner border so a set Background overrides the severity colour -->
+                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid MinHeight="48" Margin="16,0" ColumnDefinitions="Auto,*">
                             <ic:Lucide Name="StandardIcon"
                                        IsVisible="False"
-                                       Width="{StaticResource InfoBarIconFontSize}"
-                                       Height="{StaticResource InfoBarIconFontSize}"
-                                       VerticalAlignment="Center"
-                                       Margin="{StaticResource InfoBarIconMargin}"
+                                       Width="16"
+                                       Height="16"
+                                       Margin="0,16,12,16"
                                        StrokeBrush="{Binding $self.Foreground}" />
-
-                            <WrapPanel Grid.Column="1"
-                                   Margin="0,8"
-                                   VerticalAlignment="Center"
-                                   Orientation="Horizontal">
+                            <WrapPanel Grid.Column="1" Margin="0,8" VerticalAlignment="Center">
                                 <TextBlock Name="Title"
-                                           Foreground="{DynamicResource InfoBarTitleForeground}"
                                            Text="{TemplateBinding Title}"
                                            IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                            Margin="0,0,12,0"
-                                           TextWrapping="Wrap"
-                                           VerticalAlignment="Center"
-                                           FontWeight="{StaticResource InfoBarTitleFontWeight}"
-                                           FontSize="{StaticResource InfoBarTitleFontSize}" />
-
-                                <TextBlock x:Name="Message"
-                                           Foreground="{DynamicResource InfoBarMessageForeground}"
-                                           Text="{TemplateBinding Message}"
-                                           TextWrapping="Wrap"
-                                           VerticalAlignment="Center"
-                                           FontWeight="{StaticResource InfoBarMessageFontWeight}"
-                                           FontSize="{StaticResource InfoBarMessageFontSize}" />
-
-                               <ContentPresenter Name="ActionHost"
-                                          VerticalAlignment="Center"
-                                          Content="{TemplateBinding ActionButton}"
-                                          HorizontalContentAlignment="Stretch"
-                                          VerticalContentAlignment="Center" />
+                                           FontWeight="SemiBold" />
+                                <TextBlock Name="Message" Text="{TemplateBinding Message}" />
                             </WrapPanel>
-
-                            <ContentPresenter Grid.Column="1"
-                                              Grid.Row="1"
-                                              Content="{TemplateBinding Content}"
-                                              ContentTemplate="{TemplateBinding ContentTemplate}"
-                                              HorizontalContentAlignment="Stretch"
-                                              VerticalContentAlignment="Stretch"
-                                              Name="ContentPresenter">
-                                <ContentPresenter.Styles>
-                                    <Style Selector="HyperlinkButton">
-                                        <Setter Property="Margin" Value="{DynamicResource InfoBarHyperlinkButtonMargin}" />
-                                        <Setter Property="Foreground" Value="{DynamicResource InfoBarHyperlinkeButtonForeground}" />
-                                    </Style>
-                                </ContentPresenter.Styles>
-                            </ContentPresenter>
-
-                            <Button Name="CloseButton"
-                                    VerticalAlignment="Center"
-                                    Grid.Column="2"
-                                    Command="{TemplateBinding CloseButtonCommand}"
-                                    CommandParameter="{TemplateBinding CloseButtonCommandParameter}"
-                                    Theme="{TemplateBinding CloseButtonTheme}">
-
-                                <ic:Lucide Icon="X"
-                                           Width="{StaticResource InfoBarCloseButtonGlyphSize}"
-                                           Height="{StaticResource InfoBarCloseButtonGlyphSize}"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"
-                                           StrokeBrush="{Binding $self.Foreground}" />
-                            </Button>
                         </Grid>
-                    </Panel>
+                    </Border>
                 </Border>
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^ /template/ TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="^:foregroundset /template/ TextBlock">
+            <Setter Property="Foreground" Value="{TemplateBinding Foreground}" />
+        </Style>
+
         <Style Selector="^:informational">
             <Style Selector="^ /template/ Border#ContentRoot">
-                <Setter Property="Background" Value="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBackgroundBrush}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#StandardIcon">
                 <Setter Property="Icon" Value="Info" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarInformationalSeverityIconBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}" />
             </Style>
         </Style>
-
         <Style Selector="^:error">
             <Style Selector="^ /template/ Border#ContentRoot">
-                <Setter Property="Background" Value="{DynamicResource InfoBarErrorSeverityBackgroundBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#StandardIcon">
                 <Setter Property="Icon" Value="CircleX" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarErrorSeverityIconBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
             </Style>
         </Style>
-
         <Style Selector="^:warning">
             <Style Selector="^ /template/ Border#ContentRoot">
-                <Setter Property="Background" Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#StandardIcon">
                 <Setter Property="Icon" Value="TriangleAlert" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarWarningSeverityIconBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
             </Style>
         </Style>
-
         <Style Selector="^:success">
             <Style Selector="^ /template/ Border#ContentRoot">
-                <Setter Property="Background" Value="{DynamicResource InfoBarSuccessSeverityBackgroundBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#StandardIcon">
                 <Setter Property="Icon" Value="CircleCheck" />
-                <Setter Property="Foreground" Value="{DynamicResource InfoBarSuccessSeverityIconBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
             </Style>
         </Style>
 
         <Style Selector="^:standardIcon /template/ ic|Lucide#StandardIcon">
             <Setter Property="IsVisible" Value="True" />
         </Style>
-
-        <!-- CloseButton, visible is default -->
-        <Style Selector="^:closehidden /template/ Button#CloseButton">
-            <Setter Property="IsVisible" Value="False" />
-        </Style>
-
-        <!-- Visible -->
         <Style Selector="^:hidden /template/ Border#ContentRoot">
             <Setter Property="IsVisible" Value="False" />
-        </Style>
-
-        <Style Selector="^:foregroundset">
-            <Style Selector="^ /template/ TextBlock#Title">
-                <Setter Property="Foreground" Value="{TemplateBinding Foreground}" />
-            </Style>
-            <Style Selector="^ /template/ TextBlock#Message">
-                <Setter Property="Foreground" Value="{TemplateBinding Foreground}" />
-            </Style>
-        </Style>
-
-        <Style Selector="^:noBannerContent /template/ ContentPresenter#ContentPresenter">
-            <Setter Property="Grid.Row" Value="0" />
-        </Style>
-
-        <Style Selector="^ /template/ ContentPresenter#ActionHost > :is(Control)">
-            <Setter Property="Margin" Value="16,0,0,0" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

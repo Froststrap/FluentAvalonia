@@ -19,16 +19,16 @@
 
     <ControlTheme TargetType="TextBox" x:Key="{x:Type TextBox}">
         <Setter Property="Foreground" Value="{DynamicResource TextControlForeground}" />
-        <Setter Property="Background" Value="{DynamicResource TextControlBackground}" />
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
         <Setter Property="CaretBrush" Value="{DynamicResource TextControlForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrush}" />
-        <Setter Property="SelectionBrush" Value="{DynamicResource TextControlSelectionHighlightColor}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource AccentFillColorSelectedTextBackgroundBrush}" />
         <Setter Property="SelectionForegroundBrush" Value="{DynamicResource TextOnAccentFillColorSelectedTextBrush}" />
-        <Setter Property="PlaceholderForeground" Value="{DynamicResource TextControlPlaceholderForeground}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource TextControlBorderThemeThickness}" />
-        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
-        <Setter Property="MinHeight" Value="{DynamicResource TextControlThemeMinHeight}" />
-        <Setter Property="MinWidth" Value="{DynamicResource TextControlThemeMinWidth}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="MinWidth" Value="64" />
         <Setter Property="Padding" Value="{DynamicResource TextControlThemePadding}" />
         <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="ContextFlyout" Value="{StaticResource DefaultTextBoxContextFlyout}" />
@@ -103,40 +103,40 @@
 
             <Style Selector="^ /template/ Border#PART_BorderElement">
                 <Setter Property="Background" Value="{DynamicResource TextControlBackgroundDisabled}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushDisabled}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
             </Style>
 
             <Style Selector="^ /template/ TextBlock#PART_Placeholder">
-                <Setter Property="Foreground" Value="{DynamicResource TextControlPlaceholderForegroundDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
             </Style>
         </Style>
 
         <!-- PointerOver State-->
         <Style Selector="^:pointerover">
-            <Setter Property="Foreground" Value="{DynamicResource TextControlForegroundPointerOver}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
 
             <Style Selector="^ /template/ Border#PART_BorderElement">
-                <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushPointerOver}"/>
-                <Setter Property="Background" Value="{DynamicResource TextControlBackgroundPointerOver}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderBrush}"/>
+                <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
             </Style>
 
             <Style Selector="^ /template/ TextBlock#PART_Placeholder">
-                <Setter Property="Foreground" Value="{DynamicResource TextControlPlaceholderForegroundPointerOver}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
             </Style>
         </Style>
 
         <!-- Focused State -->
         <Style Selector="^:focus">
-            <Setter Property="Foreground" Value="{DynamicResource TextControlForegroundFocused}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
 
             <Style Selector="^ /template/ TextBlock#PART_Placeholder">
-                <Setter Property="Foreground" Value="{DynamicResource TextControlPlaceholderForegroundFocused}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
             </Style>
 
             <Style Selector="^ /template/ Border#PART_BorderElement">
-                <Setter Property="Background" Value="{DynamicResource TextControlBackgroundFocused}"/>
-                <Setter Property="BorderBrush" Value="{DynamicResource TextControlBorderBrushFocused}"/>
-                <Setter Property="BorderThickness" Value="{DynamicResource TextControlBorderThemeThicknessFocused}" />
+                <Setter Property="Background" Value="{DynamicResource ControlFillColorInputActiveBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderFocusedBrush}"/>
+                <Setter Property="BorderThickness" Value="1,1,1,2" />
             </Style>
         </Style>
 

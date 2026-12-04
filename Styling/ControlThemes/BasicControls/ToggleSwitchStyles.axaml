@@ -3,7 +3,7 @@
                     xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
                     x:CompileBindings="True">
     <ControlTheme x:Key="{x:Type ToggleSwitch}" TargetType="ToggleSwitch">
-        <Setter Property="Foreground" Value="{DynamicResource ToggleSwitchContentForeground}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -19,10 +19,10 @@
             <ControlTemplate>
                 <ui:FAToggleSwitchTrack Name="Track"
                                         Label="{TemplateBinding OffContent}"
-                                        TrackFill="{DynamicResource ToggleSwitchFillOff}"
-                                        TrackStroke="{DynamicResource ToggleSwitchStrokeOff}"
-                                        TrackStrokeThickness="{DynamicResource ToggleSwitchOuterBorderStrokeThickness}"
-                                        KnobFill="{DynamicResource ToggleSwitchKnobFillOff}"
+                                        TrackFill="{DynamicResource ControlAltFillColorSecondaryBrush}"
+                                        TrackStroke="{DynamicResource ControlStrongStrokeColorDefaultBrush}"
+                                        TrackStrokeThickness="1"
+                                        KnobFill="{DynamicResource TextFillColorSecondaryBrush}"
                                         TemplatedControl.IsTemplateFocusTarget="True">
                     <Canvas Name="PART_SwitchKnob" Width="20" Height="20">
                         <Panel Name="PART_MovingKnobs" Width="20" Height="20" Background="Transparent" />
@@ -44,11 +44,11 @@
 
         <Style Selector="^:pointerover">
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOffPointerOver}" />
-                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOffPointerOver}" />
+                <Setter Property="TrackFill" Value="{DynamicResource ControlAltFillColorTertiary}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ControlStrongStrokeColorDefault}" />
             </Style>
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOffPointerOver}" />
+                <Setter Property="KnobFill" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                 <Setter Property="KnobWidth" Value="14" />
                 <Setter Property="KnobHeight" Value="14" />
             </Style>
@@ -56,11 +56,11 @@
 
         <Style Selector="^:pressed">
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOffPressed}" />
-                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOffPressed}" />
+                <Setter Property="TrackFill" Value="{DynamicResource ControlAltFillColorQuarternary}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ControlStrongStrokeColorDefault}" />
             </Style>
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOffPressed}" />
+                <Setter Property="KnobFill" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                 <Setter Property="KnobWidth" Value="17" />
                 <Setter Property="KnobHeight" Value="14" />
             </Style>
@@ -68,54 +68,54 @@
 
         <Style Selector="^:checked">
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOn}" />
-                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOn}" />
-                <Setter Property="TrackStrokeThickness" Value="{DynamicResource ToggleSwitchOnStrokeThickness}" />
+                <Setter Property="TrackFill" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                <Setter Property="TrackStrokeThickness" Value="0" />
                 <Setter Property="Label" Value="{Binding OnContent, RelativeSource={RelativeSource TemplatedParent}}" />
             </Style>
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOn}" />
+                <Setter Property="KnobFill" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
             </Style>
         </Style>
 
         <Style Selector="^:checked:pointerover">
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOnPointerOver}" />
-                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOnPointerOver}" />
+                <Setter Property="TrackFill" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
             </Style>
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOnPointerOver}" />
+                <Setter Property="KnobFill" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
             </Style>
         </Style>
 
         <Style Selector="^:checked:pressed">
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOnPressed}" />
-                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOnPressed}" />
+                <Setter Property="TrackFill" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
             </Style>
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOnPressed}" />
+                <Setter Property="KnobFill" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
             </Style>
         </Style>
 
         <Style Selector="^:disabled">
-            <Setter Property="Foreground" Value="{DynamicResource ToggleSwitchHeaderForegroundDisabled}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOffPressed}" />
-                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOffDisabled}" />
+                <Setter Property="TrackFill" Value="{DynamicResource ControlAltFillColorQuarternary}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource ControlStrongStrokeColorDisabled}" />
             </Style>
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOffDisabled}" />
+                <Setter Property="KnobFill" Value="{DynamicResource TextFillColorDisabledBrush}" />
             </Style>
         </Style>
 
         <Style Selector="^:checked:disabled">
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="TrackFill" Value="{DynamicResource ToggleSwitchFillOnDisabled}" />
-                <Setter Property="TrackStroke" Value="{DynamicResource ToggleSwitchStrokeOnDisabled}" />
+                <Setter Property="TrackFill" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+                <Setter Property="TrackStroke" Value="{DynamicResource AccentFillColorDisabledBrush}" />
             </Style>
             <Style Selector="^ /template/ ui|FAToggleSwitchTrack#Track">
-                <Setter Property="KnobFill" Value="{DynamicResource ToggleSwitchKnobFillOnDisabled}" />
+                <Setter Property="KnobFill" Value="{DynamicResource TextOnAccentFillColorDisabledBrush}" />
             </Style>
         </Style>
     </ControlTheme>

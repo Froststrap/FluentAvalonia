@@ -3,7 +3,7 @@
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     xmlns:icn="clr-namespace:LucideAvalonia.Enum;assembly=LucideAvalonia">
     <ControlTheme x:Key="FluentDrawnCaptionButton" TargetType="Button">
-        <Setter Property="Background" Value="{DynamicResource CaptionButtonBackground}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForeground}"/>
         <Setter Property="Width" Value="46"/>
@@ -28,10 +28,10 @@
 
         <Style Selector="^.inactive">
             <Style Selector="^ /template/ Border">
-                <Setter Property="Background" Value="{DynamicResource CaptionButtonBackgroundInactive}" />
+                <Setter Property="Background" Value="Transparent" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#ButtonIcon">
-                <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForegroundInactive}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
             </Style>
         </Style>
         
@@ -40,7 +40,7 @@
                 <Setter Property="Background" Value="{DynamicResource CaptionButtonBackgroundPointerOver}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#ButtonIcon">
-                <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForegroundPointerOver}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             </Style>
         </Style>
 
@@ -49,7 +49,7 @@
                 <Setter Property="Background" Value="{DynamicResource CaptionButtonBackgroundPressed}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#ButtonIcon">
-                <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForegroundPressed}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
             </Style>
         </Style>
 
@@ -113,17 +113,10 @@
                                         IsVisible="{TemplateBinding HasTitleBar}"
                                         Orientation="Horizontal"
                                         TextElement.FontSize="10">
-                                <Button Name="PART_FullScreenButton"
-                                        Theme="{StaticResource FluentDrawnCaptionButton}"
-                                        WindowDecorationProperties.ElementRole="FullScreenButton"
-                                        Content="{x:Static icn:LucideIconNames.Maximize}"
-                                        Classes="CaptionButton"
-                                        Classes.inactive="{Binding !$parent[Window].IsActive}"/>
-                                
                                 <Button Name="PART_MinimizeButton"
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="MinimizeButton"
-                                        Content="{x:Static icn:LucideIconNames.Minus}"                                        
+                                        Content="{x:Static icn:LucideIconNames.Minus}"
                                         Classes="CaptionButton"
                                         Classes.inactive="{Binding !$parent[Window].IsActive}"/>
                                 
@@ -158,12 +151,6 @@
                                         Orientation="Horizontal"
                                         Spacing="2"
                                         TextElement.FontSize="10">
-                                <Button Name="PART_PopoverFullScreenButton"
-                                        Theme="{StaticResource FluentDrawnCaptionButton}"
-                                        WindowDecorationProperties.ElementRole="FullScreenButton"
-                                        Content="{x:Static icn:LucideIconNames.Minimize}"
-                                        Classes="CaptionButton"
-                                        Classes.inactive="{Binding !$parent[Window].IsActive}"/>
                                 <Button Name="PART_PopoverCloseButton"
                                         Theme="{StaticResource FluentDrawnCaptionButton}"
                                         WindowDecorationProperties.ElementRole="CloseButton"
@@ -216,12 +203,6 @@
             <Setter Property="IsVisible" Value="False"/>
         </Style>
         <Style Selector="^:not(:has-maximize) /template/ Button#PART_MaximizeButton">
-            <Setter Property="IsVisible" Value="False"/>
-        </Style>
-        <Style Selector="^:not(:has-fullscreen) /template/ Button#PART_FullScreenButton">
-            <Setter Property="IsVisible" Value="False"/>
-        </Style>
-        <Style Selector="^:not(:has-fullscreen) /template/ Button#PART_PopoverFullScreenButton">
             <Setter Property="IsVisible" Value="False"/>
         </Style>
 

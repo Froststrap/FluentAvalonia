@@ -4,7 +4,7 @@
                     x:CompileBindings="True">
     <ControlTheme TargetType="SelectableTextBlock"
                   x:Key="{x:Type SelectableTextBlock}">
-        <Setter Property="SelectionBrush" Value="{DynamicResource TextControlSelectionHighlightColor}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource AccentFillColorSelectedTextBackgroundBrush}" />
 
         <Style Selector="^[IsEnabled=true]">
             <Setter Property="Cursor" Value="IBeam" />
@@ -13,21 +13,11 @@
         </Style>
     </ControlTheme>
 
-    <x:Double x:Key="CaptionTextBlockFontSize">12</x:Double>
-    <x:Double x:Key="BodyTextBlockFontSize">14</x:Double>
-
     <ControlTheme TargetType="TextBlock" x:Key="BaseTextBlockStyle">
-        <Setter Property="FontSize" Value="{StaticResource BodyTextBlockFontSize}" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="TextWrapping" Value="Wrap" />
-    </ControlTheme>
-
-    <ControlTheme TargetType="TextBlock" 
-                  x:Key="CaptionTextBlockStyle"
-                  BasedOn="{StaticResource BaseTextBlockStyle}">
-        <Setter Property="FontSize" Value="{StaticResource CaptionTextBlockFontSize}" />
-        <Setter Property="FontWeight" Value="Normal" />
     </ControlTheme>
 
     <ControlTheme TargetType="TextBlock" 

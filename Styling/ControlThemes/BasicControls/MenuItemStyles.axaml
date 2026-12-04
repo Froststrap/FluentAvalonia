@@ -1,120 +1,74 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
-                    xmlns:sys="clr-namespace:System;assembly=netstandard"
                     x:CompileBindings="True">
-    <!-- Resources in BaseResources.axaml -->
-
-    <ControlTheme x:Key="FluentMenuItemIconTheme"
-                  TargetType="ContentControl">
-        <Setter Property="Width" Value="16" />
-        <Setter Property="Height" Value="16" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Viewbox StretchDirection="DownOnly"
-                         HorizontalAlignment="Center"
-                         VerticalAlignment="Center">
-                    <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />
-                </Viewbox>
-            </ControlTemplate>
-        </Setter>
-    </ControlTheme>
-
+    <!-- Froststrap menus use headers, icons, separators and sub-menus only: no check/radio toggles,
+         input-gesture text or "-" separator headers. -->
     <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
-        <Setter Property="Background" Value="{DynamicResource MenuBarItemBackground}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource MenuBarItemBorderBrush}"/>
-        <Setter Property="BorderThickness" Value="{DynamicResource MenuBarItemBorderThickness}"/>
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-        <!-- Narrow padding should be used for mouse input, when non-narrow one should be used for touch input in future.  -->
-        <Setter Property="Padding" Value="{DynamicResource MenuFlyoutItemThemePaddingNarrow}" />
+        <Setter Property="Padding" Value="11,4,11,5" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Panel>
                     <Border Name="PART_LayoutRoot"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding CornerRadius}"
-                            Margin="{StaticResource MenuFlyoutItemMargin}">
+                            Margin="4,2">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"
-                                                  SharedSizeGroup="ToggleIcon" />
-                                <ColumnDefinition Width="Auto"
-                                                  SharedSizeGroup="MenuItemIcon" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="MenuItemIcon" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto"
-                                                  SharedSizeGroup="MenuItemIGT" />
-                                <ColumnDefinition Width="Auto"
-                                                  SharedSizeGroup="MenuItemChevron" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="MenuItemChevron" />
                             </Grid.ColumnDefinitions>
 
-                            <ContentControl Grid.Column="0"
-                                            x:Name="PART_ToggleIconPresenter"
-                                            IsVisible="False"
-                                            Theme="{StaticResource FluentMenuItemIconTheme}"
-                                            Margin="{DynamicResource MenuIconPresenterMargin}" />
-
                             <Viewbox Name="PART_IconPresenter"
-                                     Margin="{DynamicResource MenuIconPresenterMargin}"
-                                     Theme="{StaticResource FluentMenuItemIconTheme}"
+                                     Margin="0,0,12,0"
                                      StretchDirection="DownOnly"
-                                     HorizontalAlignment="Center"
-                                     VerticalAlignment="Center"
                                      IsVisible="False"
-                                     Width="16" Height="16"
-                                     Grid.Column="1">
-                                <ContentPresenter Content="{TemplateBinding Icon}"/>
+                                     Width="16"
+                                     Height="16">
+                                <ContentPresenter Content="{TemplateBinding Icon}" />
                             </Viewbox>
 
                             <ContentPresenter Name="PART_HeaderPresenter"
+                                              Grid.Column="1"
                                               Content="{TemplateBinding Header}"
                                               ContentTemplate="{TemplateBinding HeaderTemplate}"
                                               VerticalAlignment="Center"
-                                              HorizontalAlignment="Stretch"
-                                              Grid.Column="2"
                                               RecognizesAccessKey="True" />
-                            
-                            <TextBlock Name="PART_InputGestureText"
-                                       Grid.Column="3"
-                                       Classes="CaptionTextBlockStyle"
-                                       Margin="{DynamicResource MenuInputGestureTextMargin}"
-                                       Text="{TemplateBinding InputGesture, Converter={StaticResource KeyGestureConverter}}"
-                                       HorizontalAlignment="Right"
-                                       VerticalAlignment="Center" />
-                            
+
                             <ic:Lucide Name="PART_ChevronPath"
+                                       Grid.Column="2"
                                        Icon="ChevronRight"
                                        Width="12"
                                        Height="12"
-                                       Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
+                                       Margin="24,0,0,0"
                                        VerticalAlignment="Center"
-                                       Grid.Column="4"
-                                       Foreground="{DynamicResource MenuFlyoutSubItemChevron}"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                        StrokeBrush="{Binding $self.Foreground}" />
                         </Grid>
                     </Border>
-                    
+
                     <Popup Name="PART_Popup"
                            WindowManagerAddShadowHint="False"
                            Placement="RightEdgeAlignedTop"
-                           HorizontalOffset="{DynamicResource MenuFlyoutSubItemPopupHorizontalOffset}"
+                           HorizontalOffset="-4"
                            IsLightDismissEnabled="False"
                            IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}">
-                        <Border Background="{DynamicResource MenuFlyoutPresenterBackground}"
-                                BorderBrush="{DynamicResource MenuFlyoutPresenterBorderBrush}"
-                                BorderThickness="{DynamicResource MenuFlyoutPresenterBorderThemeThickness}"
-                                MaxWidth="{DynamicResource FlyoutThemeMaxWidth}"
-                                MinHeight="{DynamicResource MenuFlyoutThemeMinHeight}"
-                                HorizontalAlignment="Stretch"
+                        <Border Background="{DynamicResource AcrylicInAppFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                                BorderThickness="1"
+                                MaxWidth="456"
+                                MinHeight="32"
                                 CornerRadius="{DynamicResource OverlayCornerRadius}"
                                 BackgroundSizing="InnerBorderEdge">
                             <ScrollViewer HorizontalScrollBarVisibility="Auto"
                                           VerticalScrollBarVisibility="Auto">
                                 <ItemsPresenter Name="PART_ItemsPresenter"
                                                 ItemsPanel="{TemplateBinding ItemsPanel}"
-                                                Margin="{DynamicResource MenuFlyoutPresenterThemePadding}"
+                                                Margin="0,2"
                                                 Grid.IsSharedSizeScope="True" />
                             </ScrollViewer>
                         </Border>
@@ -126,104 +80,38 @@
         <Style Selector="^:icon /template/ Viewbox#PART_IconPresenter">
             <Setter Property="IsVisible" Value="True" />
         </Style>
-
-        <Style Selector="^:selected">
-            <Style Selector="^ /template/ Border#PART_LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource MenuFlyoutItemBackgroundPointerOver}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemForegroundPointerOver}" />
-            </Style>
-            <Style Selector="^ /template/ TextBlock#PART_InputGestureText">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForegroundPointerOver}" />
-            </Style>
-            <Style Selector="^ /template/ ic|Lucide#PART_ChevronPath">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronPointerOver}" />
-            </Style>
+        <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
         </Style>
-
-        <!--  Listen for PART_LayoutRoot:pointerover, so it will not be triggered when subitem is pressed  -->
+        <!-- PART_LayoutRoot:pointerover so pressing a sub-item doesn't highlight its parent -->
         <Style Selector="^:pressed /template/ Border#PART_LayoutRoot:pointerover">
-            <Setter Property="Background" Value="{DynamicResource MenuFlyoutItemBackgroundPressed}" />
-            <Style Selector="^ ContentPresenter#PART_HeaderPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemForegroundPressed}" />
-            </Style>
-            <Style Selector="^ TextBlock#PART_InputGestureText">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForegroundPressed}" />
-            </Style>
-            <Style Selector="^ ic|Lucide#PART_ChevronPath">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronPressed}" />
-            </Style>
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
         </Style>
-
         <Style Selector="^:disabled">
             <Style Selector="^ /template/ Border#PART_LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource MenuFlyoutItemBackgroundDisabled}" />
+                <Setter Property="Background" Value="Transparent" />
             </Style>
             <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemForegroundDisabled}" />
-            </Style>
-            <Style Selector="^ /template/ TextBlock#PART_InputGestureText">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForegroundDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#PART_ChevronPath">
-                <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
             </Style>
         </Style>
-        
-        <Style Selector="^:open /template/ ic|Lucide#PART_ChevronPath">
-            <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutSubItemChevronSubMenuOpened}" />
-        </Style>
-
         <Style Selector="^:empty /template/ ic|Lucide#PART_ChevronPath">
             <Setter Property="IsVisible" Value="False" />
         </Style>
-
-        <Style Selector="^:separator">
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Separator/>
-                </ControlTemplate>
-            </Setter>
-        </Style>
-
-        <Style Selector="^:checked:toggle /template/ ContentControl#PART_ToggleIconPresenter">
-            <Setter Property="IsVisible" Value="True" />
-            <Setter Property="Content">
-                <Template>
-                    <ic:Lucide Icon="Check" Width="14" Height="14" StrokeBrush="{Binding $self.Foreground}" />
-                </Template>
-            </Setter>
-        </Style>
-        
-        <Style Selector="^:checked:radio /template/ ContentControl#PART_ToggleIconPresenter">
-            <Setter Property="IsVisible" Value="True" />
-            <Setter Property="Content">
-                <Template>
-                    <Ellipse Fill="{Binding $parent[MenuItem].Foreground}"
-                             Margin="4" Width="4" Height="4" />
-                </Template>
-            </Setter>
-        </Style>
     </ControlTheme>
 
-    <ControlTheme x:Key="{x:Type Separator}"
-                  TargetType="Separator">
+    <ControlTheme x:Key="{x:Type Separator}" TargetType="Separator">
         <Setter Property="Focusable" Value="False" />
-        <Setter Property="Background" Value="{DynamicResource MenuFlyoutSeparatorBackground}" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="Margin" Value="{DynamicResource MenuFlyoutSeparatorThemePadding}" />
-        <Setter Property="Height" Value="{DynamicResource MenuFlyoutSeparatorHeight}" />
+        <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+        <Setter Property="Margin" Value="-4,1" />
+        <Setter Property="Height" Value="1" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Padding="{TemplateBinding Margin}"
-                        Height="{TemplateBinding Height}"
-                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                        VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        Background="{TemplateBinding Background}"/>
+                <Border Background="{TemplateBinding Background}" />
             </ControlTemplate>
         </Setter>
-    </ControlTheme>  
+    </ControlTheme>
 </ResourceDictionary>

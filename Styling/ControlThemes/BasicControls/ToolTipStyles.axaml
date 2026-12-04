@@ -1,19 +1,15 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     x:CompileBindings="True">
-    <Thickness x:Key="ToolTipBorderPadding">9,6,9,8</Thickness>
-    <x:Double x:Key="ToolTipMaxWidth">320</x:Double>
-    <Thickness x:Key="ToolTipBorderThemeThickness">1</Thickness>
-    <x:Double x:Key="ToolTipContentThemeFontSize">12</x:Double>
 
     <ControlTheme x:Key="{x:Type ToolTip}" TargetType="ToolTip">
         <Setter Property="Foreground" Value="{DynamicResource ToolTipForegroundBrush}" />
         <Setter Property="Background" Value="{DynamicResource ToolTipBackgroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ToolTipBorderBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource ToolTipBorderThemeThickness}" />
-        <Setter Property="FontSize" Value="{DynamicResource ToolTipContentThemeFontSize}" />
-        <Setter Property="Padding" Value="{DynamicResource ToolTipBorderPadding}" />
-        <Setter Property="MaxWidth" Value="{DynamicResource ToolTipMaxWidth}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SurfaceStrokeColorFlyoutBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="9,6,9,8" />
+        <Setter Property="MaxWidth" Value="320" />
         <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
         <Setter Property="Transitions">
             <Transitions>

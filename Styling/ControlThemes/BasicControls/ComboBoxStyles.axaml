@@ -2,320 +2,172 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
                     x:CompileBindings="True">
-    <x:Double x:Key="ComboBoxThemeMinWidth">64</x:Double>
-    <x:Double x:Key="ComboBoxItemPillHeight">16</x:Double>
-    <x:Double x:Key="ComboBoxItemPillWidth">3</x:Double>
-    <!---->
-    <x:Double x:Key="ComboBoxMinHeight">32</x:Double>
-    <x:String x:Key="ComboBoxItemScaleAnimationDuration">00:00:00.167</x:String>
-    <Thickness x:Key="ComboBoxBorderThemeThickness">1</Thickness>
-    <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
     <Thickness x:Key="ComboBoxItemThemePadding">11,5,11,7</Thickness>
-    <Thickness x:Key="ComboBoxDropdownBorderPadding">0</Thickness>
-    <Thickness x:Key="ComboBoxDropdownContentMargin">0,4</Thickness>
-    <Thickness x:Key="ComboBoxPadding">12,0,0,0</Thickness>
-    <Thickness x:Key="ComboBoxEditableTextPadding">11,5,32,6</Thickness>
-    <!-- Changed to double to avoid converters -->
-    <x:Double x:Key="ComboBoxItemPillCornerRadius">1.5</x:Double>
-
-    <ControlTheme TargetType="Rectangle" x:Key="ComboBoxItemPill">
-        <Setter Property="HorizontalAlignment" Value="Left" />
-        <Setter Property="Height" Value="{StaticResource ComboBoxItemPillHeight}" />
-        <Setter Property="Width" Value="{StaticResource ComboBoxItemPillWidth}" />
-        <Setter Property="Fill" Value="{DynamicResource ComboBoxItemPillFillBrush}" />
-        <Setter Property="RadiusX" Value="{DynamicResource ComboBoxItemPillCornerRadius}" />
-        <Setter Property="RadiusY" Value="{DynamicResource ComboBoxItemPillCornerRadius}" />
-    </ControlTheme>
 
     <ControlTheme TargetType="ComboBox" x:Key="{x:Type ComboBox}">
-        <Setter Property="Padding" Value="{DynamicResource ComboBoxPadding}" />
+        <Setter Property="Padding" Value="12,0,0,0" />
         <Setter Property="MaxDropDownHeight" Value="504" />
-        <Setter Property="Foreground" Value="{DynamicResource ComboBoxForeground}" />
-        <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrush}" />
-        <Setter Property="BorderThickness" Value="{DynamicResource ComboBoxBorderThemeThickness}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxMinHeight}" />
+        <Setter Property="MinHeight" Value="32" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-        <Setter Property="PlaceholderForeground" Value="{DynamicResource ComboBoxPlaceHolderForeground}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
         <Setter Property="Template">
             <ControlTemplate>
-                    <Grid ColumnDefinitions="*,32">
-                        
-                        <!-- no validation wrapper, focus highlight, drop-down overlay or editable TextBox: Froststrap
-                             uses none of them, and each was built (hidden) in every combo box -->
-                        <Border Name="Background"
-                                Grid.Column="0"
-                                Grid.ColumnSpan="2"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                MinWidth="{DynamicResource ComboBoxThemeMinWidth}"
-                                CornerRadius="{TemplateBinding CornerRadius}"/>
+                <Grid ColumnDefinitions="*,32">
+                    <Border Name="Background"
+                            Grid.ColumnSpan="2"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            MinWidth="64"
+                            CornerRadius="{TemplateBinding CornerRadius}" />
 
-                        <Border Name="Pill"
-                                Classes="ComboBoxItemPill"
-                                Margin="1 0 0 0"
-                                Opacity="0"/>
+                    <TextBlock Name="PlaceholderTextBlock"
+                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                               Margin="{TemplateBinding Padding}"
+                               Text="{TemplateBinding PlaceholderText}"
+                               Foreground="{TemplateBinding PlaceholderForeground}"
+                               IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}" />
 
-                        <TextBlock x:Name="PlaceholderTextBlock"
-                                   Grid.Column="0"
-                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                   Margin="{TemplateBinding Padding}"
-                                   Text="{TemplateBinding PlaceholderText}"
-                                   Foreground="{TemplateBinding PlaceholderForeground}">
-                            <TextBlock.IsVisible>
-                                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                    <Binding Path="SelectionBoxItem" RelativeSource="{RelativeSource TemplatedParent}" Converter="{x:Static ObjectConverters.IsNull}" />
-                                    <Binding Path="!IsEditable" RelativeSource="{RelativeSource TemplatedParent}" />
-                                </MultiBinding>
-                            </TextBlock.IsVisible>
-                        </TextBlock>
+                    <ContentPresenter Name="ContentPresenter"
+                                      Content="{TemplateBinding SelectionBoxItem}"
+                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                      Margin="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
 
-                        <ContentPresenter Name="ContentPresenter"
-                                          Content="{TemplateBinding SelectionBoxItem}"
-                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                          Grid.Column="0"
-                                          Margin="{TemplateBinding Padding}"
-                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    <ic:Lucide Name="DropDownGlyph"
+                               Grid.Column="1"
+                               Icon="ChevronDown"
+                               Width="12"
+                               Height="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               StrokeBrush="{Binding $self.Foreground}"
+                               IsHitTestVisible="False"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
 
-                        <ic:Lucide Name="DropDownGlyph"
-                                   Icon="ChevronDown"
-                                   Width="12"
-                                   Height="12"
-                                   Foreground="{DynamicResource ComboBoxDropDownGlyphForeground}"
-                                   StrokeBrush="{Binding $self.Foreground}"
-                                   Grid.Column="1"
-                                   IsHitTestVisible="False"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center" />
-
-                        <Popup Name="PART_Popup"
-                               WindowManagerAddShadowHint="False"
-                               IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
-                               MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
-                               MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                               PlacementTarget="Background"
-                               IsLightDismissEnabled="True"
-                               InheritsTransform="True">
-                            <Border Name="PopupBorder"
-                                    Background="{DynamicResource ComboBoxDropDownBackground}"
-                                    BorderBrush="{DynamicResource ComboBoxDropDownBorderBrush}"
-                                    BorderThickness="{DynamicResource ComboBoxDropdownBorderThickness}"
-                                    Padding="{DynamicResource ComboBoxDropdownBorderPadding}"
-                                    HorizontalAlignment="Stretch"
-                                    CornerRadius="{DynamicResource OverlayCornerRadius}"
-                                    BackgroundSizing="InnerBorderEdge">
-                                <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                                              VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
-                                              IsDeferredScrollingEnabled="{TemplateBinding (ScrollViewer.IsDeferredScrollingEnabled)}">
-                                    <ItemsPresenter Name="PART_ItemsPresenter"
-                                                    Margin="{DynamicResource ComboBoxDropdownContentMargin}"
-                                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
-                                </ScrollViewer>
-                            </Border>
-                        </Popup>
-                    </Grid>
+                    <Popup Name="PART_Popup"
+                           WindowManagerAddShadowHint="False"
+                           IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                           MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                           MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                           PlacementTarget="Background"
+                           IsLightDismissEnabled="True"
+                           InheritsTransform="True">
+                        <Border Background="{DynamicResource AcrylicInAppFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource OverlayCornerRadius}"
+                                BackgroundSizing="InnerBorderEdge">
+                            <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                          VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                          IsDeferredScrollingEnabled="{TemplateBinding (ScrollViewer.IsDeferredScrollingEnabled)}">
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                Margin="0,4"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:pointerover">
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxForegroundPointerOver}" />
-            </Style>
-            <Style Selector="^ /template/ TextBlock#PlaceholderTextBlock">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxPlaceHolderForegroundPointerOver}" />
-            </Style>
-            <Style Selector="^ /template/ Border#Background">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxBackgroundPointerOver}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrushPointerOver}" />
-            </Style>
+        <Style Selector="^:pointerover /template/ Border#Background">
+            <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
         </Style>
-
         <Style Selector="^:pressed">
-            <Style Selector="^ /template/ TextBlock#PlaceholderTextBlock">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxPlaceHolderForegroundPressed}" />
+            <Style Selector="^ /template/ Border#Background">
+                <Setter Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
             </Style>
             <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxForegroundPressed}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
             </Style>
-            <Style Selector="^ /template/ Border#Background">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxBackgroundPressed}" />
+            <Style Selector="^ /template/ TextBlock#PlaceholderTextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
             </Style>
         </Style>
-
         <Style Selector="^:disabled">
-            <Style Selector="^ /template/ TextBlock#PlaceholderTextBlock">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxHeaderForegroundDisabled}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxHeaderForegroundDisabled}" />
-            </Style>
             <Style Selector="^ /template/ Border#Background">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxBackgroundDisabled}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrushDisabled}" />
+                <Setter Property="Background" Value="{DynamicResource ControlFillColorDisabledBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#ContentPresenter, ^ /template/ TextBlock#PlaceholderTextBlock">
+                <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
             </Style>
             <Style Selector="^ /template/ ic|Lucide#DropDownGlyph">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxDropDownGlyphForegroundDisabled}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
             </Style>
         </Style>
-
-        <Style Selector="^:focus-visible">
-            <Style Selector="^ /template/ Border#Pill">
-                <Setter Property="Opacity" Value="1" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxForegroundFocused}" />
-            </Style>
-            <Style Selector="^ /template/ TextBlock#PlaceholderTextBlock">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxPlaceHolderForegroundFocused}" />
-            </Style>
-            <Style Selector="^ /template/ ic|Lucide#DropDownGlyph">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxDropDownGlyphForegroundFocused}" />
-            </Style>
-        </Style>
-
         <Style Selector="^:error /template/ Border#Background">
-            <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
         </Style>
     </ControlTheme>
 
     <ControlTheme TargetType="ComboBoxItem" x:Key="{x:Type ComboBoxItem}">
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
-        <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForeground}" />
-        <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Padding" Value="{DynamicResource ComboBoxItemThemePadding}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-        <Setter Property="FocusAdorner">
-            <FocusAdornerTemplate>
-                <Border BorderThickness="{DynamicResource SystemControlFocusVisualPrimaryThickness}"
-                        BorderBrush="{DynamicResource SystemControlFocusVisualPrimaryBrush}"
-                        Margin="-3">
-                    <Border BorderThickness="{DynamicResource SystemControlFocusVisualSecondaryThickness}"
-                            BorderBrush="{DynamicResource SystemControlFocusVisualSecondaryBrush}" />
-                </Border>
-            </FocusAdornerTemplate>
-        </Setter>
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Name="LayoutRoot"
                         Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        Margin="5,2,5,2"
+                        Margin="5,2"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         TemplatedControl.IsTemplateFocusTarget="True">
                     <Panel>
                         <Rectangle Name="Pill"
-                                   Theme="{StaticResource ComboBoxItemPill}"
-                                   Opacity="0"/>
-
+                                   HorizontalAlignment="Left"
+                                   Width="3"
+                                   Height="16"
+                                   RadiusX="1.5"
+                                   RadiusY="1.5"
+                                   Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                                   IsVisible="False" />
                         <ContentPresenter Name="ContentPresenter"
                                           Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
                                           Foreground="{TemplateBinding Foreground}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          Margin="{TemplateBinding Padding}"
-                                          Background="{x:Null}"
-                                          BorderBrush="{x:Null}"
-                                          CornerRadius="{TemplateBinding CornerRadius}"
-                                          BorderThickness="0"/>
+                                          Margin="{TemplateBinding Padding}" />
                     </Panel>
                 </Border>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:pointerover">
-            <Style Selector="^ /template/ Border#LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackgroundPointerOver}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxItemBorderBrushPointerOver}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundPointerOver}" />
-            </Style>
+        <Style Selector="^:pointerover /template/ Border#LayoutRoot, ^:selected /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
         </Style>
-
-        <Style Selector="^:pressed">
-            <Style Selector="^ /template/ Border#LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackgroundPressed}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxItemBorderBrushPressed}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundPressed}" />
-            </Style>
+        <Style Selector="^:pressed /template/ Border#LayoutRoot, ^:selected:pointerover /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
         </Style>
-
-        <Style Selector="^:disabled">
-            <Style Selector="^ /template/ Border#LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackgroundDisabled}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxItemBorderBrushDisabled}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundDisabled}" />
-            </Style>
+        <Style Selector="^:selected:pressed /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
         </Style>
-
-        <Style Selector="^:selected">
-            <Style Selector="^ /template/ Rectangle#Pill">
-                <Setter Property="Opacity" Value="1" />
-            </Style>
-            <Style Selector="^ /template/ Border#LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackgroundSelected}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxItemBorderBrushSelected}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundSelected}" />
-            </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
         </Style>
-
-        <!-- WinUI styles not implemented: SelectedUnfocused  -->
-        
-        <Style Selector="^:selected:disabled">
-            <Style Selector="^ /template/ Rectangle#Pill">
-                <Setter Property="Opacity" Value="1" />
-            </Style>
-            <Style Selector="^ /template/ Border#LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackgroundSelectedDisabled}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxItemBorderBrushSelectedDisabled}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundSelectedDisabled}" />
-            </Style>
+        <Style Selector="^:disabled /template/ ContentPresenter#ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
         </Style>
-
-        <Style Selector="^:selected:pointerover">
-            <Style Selector="^ /template/ Rectangle#Pill">
-                <Setter Property="Opacity" Value="1" />
-            </Style>
-            <Style Selector="^ /template/ Border#LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackgroundSelectedPointerOver}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxItemBorderBrushSelectedPointerOver}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundSelectedPointerOver}" />
-            </Style>
+        <Style Selector="^:selected /template/ Rectangle#Pill">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
-
-        <Style Selector="^:selected:pressed">
-            <Style Selector="^ /template/ Rectangle#Pill">
-                <Setter Property="Opacity" Value="1" />
-                <Setter Property="RenderTransform" Value="scaleY(0.625)" />
-            </Style>
-            <Style Selector="^ /template/ Border#LayoutRoot">
-                <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackgroundSelectedPressed}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxItemBorderBrushSelectedPressed}" />
-            </Style>
-            <Style Selector="^ /template/ ContentPresenter#ContentPresenter">
-                <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundSelectedPressed}" />
-            </Style>
+        <Style Selector="^:selected:pressed /template/ Rectangle#Pill">
+            <Setter Property="RenderTransform" Value="scaleY(0.625)" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>
