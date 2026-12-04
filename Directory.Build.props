@@ -6,13 +6,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Version>3.1.0</Version>
     <AssemblyVersion>3.1.0.0</AssemblyVersion>
-    <PackageIcon>FAIcon.png</PackageIcon>
   </PropertyGroup>
-
-  <!-- Add Package Icon -->
-  <ItemGroup Label="PackageIcon">
-    <None Include="$(MSBuildThisFileDirectory)Assets/FAIcon.png" Pack="true" Visible="false" PackagePath=""/>
-  </ItemGroup>
 
   <PropertyGroup>
     <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
