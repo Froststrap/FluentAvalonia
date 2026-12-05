@@ -6,43 +6,29 @@
     <GridLength x:Key="SliderPreContentMargin">14</GridLength>
     <GridLength x:Key="SliderPostContentMargin">14</GridLength>
 
-<ControlTheme x:Key="SliderThumbStyle" TargetType="Thumb">
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+    <!-- Single accent dot that grows on hover and shrinks a little while dragging -->
+    <ControlTheme x:Key="SliderThumbStyle" TargetType="Thumb">
+        <Setter Property="Background" Value="{DynamicResource SliderThumbFillBrush}" />
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
-            <Setter.Value>
-<ControlTemplate>
-    <Border Margin="-2"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            Background="{DynamicResource ControlSolidFillColorDefaultBrush}"
-            CornerRadius="10">
-        <Ellipse Name="SliderInnerThumb"
-                 Fill="{TemplateBinding Background}"
-                 Width="12"
-                 Height="12"
-                 RenderTransform="scaleX(0.86) scaleY(0.86)">
-            <Ellipse.Transitions>
-                <Transitions>
-                    <TransformOperationsTransition Property="RenderTransform" Duration="00:00:00.167" Easing="0,0 0,1" />
-                </Transitions>
-            </Ellipse.Transitions>
-        </Ellipse>
-    </Border>
-</ControlTemplate>
-            </Setter.Value>
+            <ControlTemplate>
+                <Ellipse Name="SliderInnerThumb"
+                         Fill="{TemplateBinding Background}"
+                         RenderTransform="scale(0.78)">
+                    <Ellipse.Transitions>
+                        <Transitions>
+                            <TransformOperationsTransition Property="RenderTransform" Duration="00:00:00.167" Easing="0,0 0,1" />
+                        </Transitions>
+                    </Ellipse.Transitions>
+                </Ellipse>
+            </ControlTemplate>
         </Setter>
 
         <Style Selector="^:pointerover /template/ Ellipse#SliderInnerThumb">
-            <Setter Property="RenderTransform" Value="scaleX(1.167) scaleY(1.167)" />
+            <Setter Property="RenderTransform" Value="scale(1)" />
         </Style>
         <Style Selector="^:pressed /template/ Ellipse#SliderInnerThumb">
-            <Setter Property="RenderTransform" Value="scaleX(0.71) scaleY(0.71)" />
-        </Style>
-        <Style Selector="^:disabled /template/ Ellipse#SliderInnerThumb">
-            <Setter Property="RenderTransform" Value="scaleX(1.167) scaleY(1.167)" />
+            <Setter Property="RenderTransform" Value="scale(0.89)" />
         </Style>
     </ControlTheme>
     
@@ -147,10 +133,6 @@
                 <Setter Property="Background" Value="{DynamicResource ControlStrongFillColorDefaultBrush}" />
             </Style>
 
-            <Style Selector="^ /template/ Thumb">
-                <Setter Property="Background" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
-            </Style>
-
             <Style Selector="^ /template/ Grid#SliderContainer">
                 <Setter Property="Background" Value="{DynamicResource ControlFillColorTransparent}" />
             </Style>
@@ -163,10 +145,6 @@
         <Style Selector="^:pressed">
             <Style Selector="^ /template/ RepeatButton#PART_IncreaseButton">
                 <Setter Property="Background" Value="{DynamicResource ControlStrongFillColorDefaultBrush}" />
-            </Style>
-
-            <Style Selector="^ /template/ Thumb">
-                <Setter Property="Background" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
             </Style>
 
             <Style Selector="^ /template/ Grid#SliderContainer">
