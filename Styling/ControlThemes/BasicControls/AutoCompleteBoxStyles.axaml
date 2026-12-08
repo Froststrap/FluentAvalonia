@@ -55,7 +55,13 @@
                                      BorderThickness="0"
                                      Background="Transparent"
                                      ItemTemplate="{TemplateBinding ItemTemplate}"
-                                     Margin="-1,0" />
+                                     Margin="-1,0">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="Focusable" Value="False" />
+                                    </Style>
+                                </ListBox.Styles>
+                            </ListBox>
                         </Border>
                     </Popup>
                 </Grid>
