@@ -23,6 +23,10 @@
                            ClipToBounds="True">
                         <Rectangle Name="PART_SpectrumRectangle" IsHitTestVisible="False" RadiusX="4" RadiusY="4" />
                         <Rectangle Name="PART_SpectrumOverlayRectangle" IsHitTestVisible="False" RadiusX="4" RadiusY="4" />
+                        <!-- Only the box shape is used, but ColorSpectrum skips building and drawing the
+                             spectrum entirely unless both ring parts exist, so they stay (hidden) -->
+                        <Ellipse Name="PART_SpectrumEllipse" IsHitTestVisible="False" IsVisible="False" />
+                        <Ellipse Name="PART_SpectrumOverlayEllipse" IsHitTestVisible="False" IsVisible="False" />
                         <Canvas Name="PART_InputTarget" Background="Transparent">
                             <Panel Name="PART_SelectionEllipsePanel" Width="16" Height="16">
                                 <Ellipse Name="FocusEllipse" Margin="-2" StrokeThickness="2" Stroke="#FFFFFFFF"
